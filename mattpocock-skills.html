@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="zh-CN" data-register="instrument">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mattpocock-skills · 我的开发工作流</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M18 40V24l14-8 14 8v16l-14 8-14-8Z' fill='none' stroke='%23fbbf24' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2338bdf8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./workflow.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ve-ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+    <linearGradient id="ve-node" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--node-top)"/><stop offset="1" style="stop-color:var(--surface)"/></linearGradient>
+    <pattern id="ve-w-on" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="8" height="8" rx="1.5" style="fill:var(--accent)"/></pattern>
+    <pattern id="ve-w-off" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1.5" y="1.5" width="7" height="7" rx="1.5" style="fill:none;stroke:var(--text-dim)"/></pattern>
+  </defs>
+</svg>
+<main id="workflow">
+  <header class="masthead">
+    <div class="workflow-title"><h1>我的开发工作流</h1><nav class="version-switch" aria-label="选择工作流"><a href="./antigravity-skills.html">antigravity-skills</a><a href="./agent-skiils.html">agent-skiils</a><a href="./mattpocock-skills.html" aria-current="page">mattpocock-skills</a></nav></div>
+    <div class="controls" aria-label="技能筛选">
+      <label>查找技能 <input id="query" type="search" placeholder="名称、场景或工单" autocomplete="off"></label>
+      <button class="control" id="extras" type="button" aria-pressed="false" aria-controls="phases">展开按需技能</button>
+      <a class="control" id="flow-jump" href="#common-flow">常用流程</a>
+      <span id="result" aria-live="polite"></span>
+    </div>
+  </header>
+  <figure id="workflow-map" aria-label="六个开发阶段的技能图">
+    <div class="map-scroll"><div class="phase-grid" id="phases"></div></div>
+    <figcaption hidden>按六个开发阶段查找技能</figcaption>
+  </figure>
+  <figure id="common-flow" aria-labelledby="common-flow-title">
+    <figcaption><h2 id="common-flow-title">常用流程 · hot-event-archive 结论更正</h2><p>用仓库已有的虚构事件演练：维护者保存有来源的更正、核对私有预览，再显式发布。对照同一公开详情页，检查结论何时改变、旧记录是否保留。</p></figcaption>
+    <ol class="flow-steps">
+<li class="flow-step"><h3><span>1</span>澄清需求</h3><div class="flow-skills"><button class="flow-skill" type="button" data-flow-skill="mattpocock-skills:grill-with-docs">grill-with-docs</button></div><p><b>确认读者看到哪一版</b>维护者保存更正并打开私有预览时，读者仍应看到原结论。</p><div class="flow-example"><span class="flow-example-label">调用示例</span><p class="flow-prompt">在 hot-event-archive 中，用 $mattpocock-skills:grill-with-docs 维护者保存更正并打开私有预览时，读者仍应看到原结论。</p><button class="control flow-copy" type="button" aria-live="polite">复制调用示例</button></div></li>
+<li class="flow-step"><h3><span>2</span>整理规格</h3><div class="flow-skills"><button class="flow-skill" type="button" data-flow-skill="mattpocock-skills:to-spec">to-spec</button></div><p><b>写清来源和版本约束</b>更正说明需引用本事件来源；核对后来源变动，应重新核对。</p><div class="flow-example"><span class="flow-example-label">调用示例</span><p class="flow-prompt">在 hot-event-archive 中，用 $mattpocock-skills:to-spec 更正说明需引用本事件来源；核对后来源变动，应重新核对。</p><button class="control flow-copy" type="button" aria-live="polite">复制调用示例</button></div></li>
+<li class="flow-step"><h3><span>3</span>拆分工单</h3><div class="flow-skills"><button class="flow-skill" type="button" data-flow-skill="mattpocock-skills:to-tickets">to-tickets</button></div><p><b>拆成两段验证</b>先验草稿和公开页隔离，再验显式发布后的结论、来源和历史。</p><div class="flow-example"><span class="flow-example-label">调用示例</span><p class="flow-prompt">在 hot-event-archive 中，用 $mattpocock-skills:to-tickets 先验草稿和公开页隔离，再验显式发布后的结论、来源和历史。</p><button class="control flow-copy" type="button" aria-live="polite">复制调用示例</button></div></li>
+<li class="flow-step"><h3><span>4</span>实现切片</h3><div class="flow-skills"><button class="flow-skill" type="button" data-flow-skill="mattpocock-skills:implement">implement</button></div><p><b>复跑更正用例</b>从 scripts/check-correction.mjs 找到虚构事件样本，用 pnpm test:drafts 复验。</p><div class="flow-example"><span class="flow-example-label">调用示例</span><p class="flow-prompt">在 hot-event-archive 中，用 $mattpocock-skills:implement 从 scripts/check-correction.mjs 找到虚构事件样本，用 pnpm test:drafts 复验。</p><button class="control flow-copy" type="button" aria-live="polite">复制调用示例</button></div></li>
+<li class="flow-step"><h3><span>5</span>验证审查</h3><div class="flow-skills"><button class="flow-skill" type="button" data-flow-skill="mattpocock-skills:code-review">code-review</button></div><p><b>比对发布前后</b>在本地预览对照同一事件 URL，核对更正原因、引用链接和既有更新记录。</p><div class="flow-example"><span class="flow-example-label">调用示例</span><p class="flow-prompt">在 hot-event-archive 中，用 $mattpocock-skills:code-review 在本地预览对照同一事件 URL，核对更正原因、引用链接和既有更新记录。</p><button class="control flow-copy" type="button" aria-live="polite">复制调用示例</button></div></li>
+<li class="flow-step"><h3><span>6</span>交付交接</h3><div class="flow-skills"><button class="flow-skill" type="button" data-flow-skill="mattpocock-skills:pr">pr</button></div><p><b>准备审查材料</b>附上项目版本、复验命令和公开页前后对照，写明未覆盖项。</p><div class="flow-example"><span class="flow-example-label">调用示例</span><p class="flow-prompt">在 hot-event-archive 中，用 $mattpocock-skills:pr 附上项目版本、复验命令和公开页前后对照，写明未覆盖项。</p><button class="control flow-copy" type="button" aria-live="polite">复制调用示例</button></div></li>
+</ol>
+  </figure>
+  <aside id="skill-panel" aria-labelledby="panel-title" hidden>
+    <div class="panel-actions">
+      <button class="control" id="copy-example" type="button" aria-live="polite">复制调用示例</button>
+      <button id="panel-toggle" type="button">全部展开</button>
+      <button class="control" id="panel-close" type="button" aria-label="关闭说明">×</button>
+    </div>
+    <textarea id="copy-text" aria-label="调用示例" readonly hidden></textarea>
+    <h2 id="panel-title" tabindex="-1"></h2>
+    <div class="panel-tags" id="panel-tags"></div>
+    <div id="panel-body"></div>
+  </aside>
+</main>
+<script>
+const family = { label: "Matt Pocock Skills", unit: "技能", source: name => "https://github.com/mattpocock/skills/blob/d1478fcb140db0b93c0c8df17bcfd311844749d0/" + ({
+  "ask-matt": "skills/engineering/ask-matt/SKILL.md",
+  "diagnosing-bugs": "skills/engineering/diagnosing-bugs/SKILL.md",
+  "grill-with-docs": "skills/engineering/grill-with-docs/SKILL.md",
+  "triage": "skills/engineering/triage/SKILL.md",
+  "improve-codebase-architecture": "skills/engineering/improve-codebase-architecture/SKILL.md",
+  "setup-matt-pocock-skills": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
+  "tdd": "skills/engineering/tdd/SKILL.md",
+  "to-spec": "skills/engineering/to-spec/SKILL.md",
+  "to-tickets": "skills/engineering/to-tickets/SKILL.md",
+  "wayfinder": "skills/engineering/wayfinder/SKILL.md",
+  "implement": "skills/engineering/implement/SKILL.md",
+  "implement-spec": "skills/engineering/implement-spec/SKILL.md",
+  "prototype": "skills/engineering/prototype/SKILL.md",
+  "research": "skills/engineering/research/SKILL.md",
+  "domain-modeling": "skills/engineering/domain-modeling/SKILL.md",
+  "codebase-design": "skills/engineering/codebase-design/SKILL.md",
+  "code-review": "skills/engineering/code-review/SKILL.md",
+  "pr": "skills/engineering/pr/SKILL.md",
+  "retro": "skills/engineering/retro/SKILL.md",
+  "wizard": "skills/engineering/wizard/SKILL.md",
+  "grill-me": "skills/productivity/grill-me/SKILL.md",
+  "grilling": "skills/productivity/grilling/SKILL.md",
+  "handoff": "skills/productivity/handoff/SKILL.md",
+  "teach": "skills/productivity/teach/SKILL.md",
+  "to-questionnaire": "skills/productivity/to-questionnaire/SKILL.md",
+  "wait-what": "skills/productivity/wait-what/SKILL.md",
+  "writing-for-agents": "skills/productivity/writing-for-agents/SKILL.md"
+})[name] };
+const skills = [
+  [
+    "mattpocock-skills:grill-with-docs",
+    "追问需求，记录决策",
+    "已有仓库，关键业务边界还没定",
+    "借助项目词汇表和架构决策追问；确定的领域约定按仓库规则落档。",
+    "读现有词汇和决策｜按依赖逐轮确认选择｜记录稳定术语或决策",
+    "用 grill-with-docs 对照项目文档问清普通进展更新与结论更正的区别，以及两者各自需要的证据。",
+    [
+      "mattpocock-skills:domain-modeling",
+      "mattpocock-skills:to-spec"
+    ]
+  ],
+  [
+    "mattpocock-skills:to-spec",
+    "把共识整理成规格",
+    "需求已谈清，需要正式规格和验收条件",
+    "把已有共识整理成规格，和用户核对测试入口，并按授权发布。",
+    "核对仓库、词汇和约束｜写清行为、范围和验收｜按授权发布到项目工单系统",
+    "用 to-spec 整理更正说明、同事件来源、私有预览和显式发布的验收条件。",
+    [
+      "mattpocock-skills:to-tickets"
+    ]
+  ],
+  [
+    "mattpocock-skills:to-tickets",
+    "拆可独立验收的切片",
+    "规格跨度较大，需分层交付",
+    "按用户可验证的行为拆垂直切片，明确阻塞关系。",
+    "查已有工单和项目结构｜提出可独立验收的切片｜确认拆法并按授权写入依赖",
+    "用 to-tickets 把更正回归拆为来源校验、发布后快照与历史核对两张工单，标明前置条件。",
+    [
+      "mattpocock-skills:implement",
+      "mattpocock-skills:implement-spec"
+    ]
+  ],
+  [
+    "mattpocock-skills:ask-matt",
+    "按问题找技能",
+    "有目标，但想不起从哪个技能开始",
+    "根据任务状态推荐路径，并查对应技能原文。",
+    "说清目标和已有材料｜判断所处阶段｜核对候选技能的前提",
+    "用 ask-matt 判断一条“预览看到更正，公开页还是旧版”的反馈应先核对规格还是诊断缺陷。",
+    [
+      "mattpocock-skills:diagnosing-bugs"
+    ]
+  ],
+  [
+    "mattpocock-skills:grilling",
+    "按依赖追问决策",
+    "一个决定会改变后续问题",
+    "按依赖分轮确认选择。能从项目查明的事实先查证。",
+    "列出决定及依赖｜先问前置已确定的事项｜根据回答更新下一轮",
+    "用 grilling 先确认作者何时算完成核对，再讨论来源在预览后发生变化时如何处理。",
+    [
+      "mattpocock-skills:to-spec"
+    ]
+  ],
+  [
+    "mattpocock-skills:grill-me",
+    "快速检验方案",
+    "没有仓库上下文，手上已有一个想法",
+    "调用追问流程检验方案，适合先谈清问题再进入仓库。",
+    "描述计划和目标｜逐轮回答前置问题｜整理达成的共识",
+    "用 grill-me 追问读者为什么需要看到更正原因和原始公告，整理展示更新历史的目标。",
+    [
+      "mattpocock-skills:grill-with-docs"
+    ]
+  ],
+  [
+    "mattpocock-skills:to-questionnaire",
+    "整理待确认问题",
+    "关键选择需要由暂时不在场的人回答",
+    "把未决问题、背景和选项整理成可填写的问卷。",
+    "筛出影响实现的未知项｜写清每个选项的后果｜交给能作决定的人填写",
+    "用 to-questionnaire 为维护者整理更正来源、说明和发布日期的待确认问题，附上现有后台行为。",
+    [
+      "mattpocock-skills:to-spec"
+    ]
+  ],
+  [
+    "mattpocock-skills:research",
+    "查原始资料并留档",
+    "关键技术事实需要文档或实验支撑",
+    "查可信的一手资料，区分原文、推断和仍待验证的部分。",
+    "把未知改成具体问题｜读官方文档或原始资料｜写成可回查的研究笔记",
+    "用 research 查证 D1 条件更新的行为，并用项目当前的本地预览与发布用例核对。",
+    [
+      "mattpocock-skills:prototype"
+    ]
+  ],
+  [
+    "mattpocock-skills:triage",
+    "分流并补齐工单",
+    "新反馈、旧票或外部改动需要判定归属",
+    "核对原请求、复现情况与验收缺口，按项目的标签和状态流转。",
+    "定位 Linear 工单或历史原票｜复现并检查范围｜按授权更新状态或补代理简报",
+    "用 triage 根据保存、预览和发布的时间顺序，分流“读者未看到新结论”的反馈。",
+    [
+      "mattpocock-skills:to-tickets",
+      "mattpocock-skills:diagnosing-bugs"
+    ]
+  ],
+  [
+    "mattpocock-skills:wayfinder",
+    "规划跨会话工作",
+    "目标横跨多个会话，关键决策还没形成",
+    "把决策和依赖建成工单地图，逐个解决当前可推进的决策。",
+    "定终点和未决事项｜按授权建地图及子项｜逐个解决无阻塞的决策",
+    "用 wayfinder 为跨会话改进更正流程列出待决事项、依赖和每一步可用的证据。",
+    [
+      "mattpocock-skills:research",
+      "mattpocock-skills:to-spec"
+    ]
+  ],
+  [
+    "mattpocock-skills:prototype",
+    "先跑一个可丢弃原型",
+    "对交互或状态的判断需要实际操作",
+    "围绕一个设计问题做可运行原型，把观察结果带回原任务。",
+    "定一个必须靠操作回答的问题｜隔离实现并实测关键路径｜记录观察和取舍",
+    "用 prototype 用虚构事件制作更正记录的展示原型，观察读者能否找到原因和来源。",
+    [
+      "mattpocock-skills:handoff"
+    ]
+  ],
+  [
+    "mattpocock-skills:domain-modeling",
+    "统一领域词汇与决策",
+    "同一业务概念有多个叫法｜新增稳定决策",
+    "梳理业务概念和关系，按仓库规范维护词汇表或决策记录。",
+    "读 GLOSSARY.md 和相关决策｜确认词义与边界｜把稳定结论写回对应文件",
+    "用 domain-modeling 统一更正草稿、已发布快照、普通更新和结论更正四个术语。",
+    [
+      "mattpocock-skills:to-spec",
+      "mattpocock-skills:codebase-design"
+    ]
+  ],
+  [
+    "mattpocock-skills:codebase-design",
+    "找合适的接口和测试入口",
+    "模块让调用方知道过多细节｜测试难以落在公共行为上",
+    "用模块、接口和测试接入点的共同词汇讨论责任与依赖。",
+    "列调用方要知道的细节｜比较收拢行为后的公开接口｜检查测试能否走公开行为",
+    "用 codebase-design 对照后台保存与公开详情读取路径，说明来源校验与历史渲染分别由哪层负责。",
+    [
+      "mattpocock-skills:tdd"
+    ]
+  ],
+  [
+    "mattpocock-skills:improve-codebase-architecture",
+    "调查可收拢的模块",
+    "多个地方重复协调，想系统梳理重构机会",
+    "扫描代码找可收拢的职责，做可视化报告，再追问用户选择的方向。",
+    "读领域词汇与已采纳决策｜找高成本调用关系并画图｜选一个机会讨论边界",
+    "用 improve-codebase-architecture 检查预览与发布之间的版本检查是否分散，按调用方与回归成本比较调整方案。",
+    [
+      "mattpocock-skills:codebase-design"
+    ]
+  ],
+  [
+    "mattpocock-skills:implement",
+    "按工单实现一个改动",
+    "工单验收明确且前置已满足",
+    "按工单限定范围实现，走适用的测试和审查。提交遵循项目授权。",
+    "读取正文、评论和依赖｜在商定入口实现并验证｜审查改动，按授权提交",
+    "用 implement 接手已确认的来源校验工单，用同事件和跨事件两个样本复验保存结果。",
+    [
+      "mattpocock-skills:tdd",
+      "mattpocock-skills:code-review"
+    ]
+  ],
+  [
+    "mattpocock-skills:tdd",
+    "先让行为测试失败",
+    "需要修复已复现缺陷｜关键行为值得回归测试",
+    "从可观察行为写失败用例，做最小修复，再整理实现。",
+    "从公开入口写一条红灯用例｜最小修改让它转绿｜整理实现并复验",
+    "用 tdd 从旧预览提交发布应被拒绝的行为开始，检查失败响应和公开快照。",
+    [
+      "mattpocock-skills:code-review"
+    ]
+  ],
+  [
+    "mattpocock-skills:diagnosing-bugs",
+    "复现并定位致错机制",
+    "有错误、偶发问题或性能回退",
+    "先建立可重复的反馈，再用假设和对照定位原因，复跑原路径。",
+    "把现象缩成可重复的路径｜列假设并用日志或对照排除｜修复后走原路径",
+    "用 diagnosing-bugs 复现更正来源改名后发布被拒绝的情况，分清预期保护与实现缺陷。",
+    [
+      "mattpocock-skills:tdd"
+    ]
+  ],
+  [
+    "mattpocock-skills:implement-spec",
+    "按依赖集成多个工单",
+    "完整规格已拆出多个有依赖的实施工单",
+    "按阻塞关系推进。需要隔离时按授权用独立工作树，在集成分支验证整套规格。",
+    "查可领取的工单和依赖｜按边界实现并逐项验证｜集成后检查规格与证据",
+    "用 implement-spec 按规格集成来源校验和公开更新历史两个切片，在原事件 URL 上复验。",
+    [
+      "mattpocock-skills:code-review",
+      "mattpocock-skills:pr"
+    ]
+  ],
+  [
+    "mattpocock-skills:code-review",
+    "分开审规范和需求",
+    "分支或拉取请求准备交付",
+    "从固定基线审两遍，一遍对照仓库约定，一遍对照工单与验收。",
+    "固定基线和范围｜分别对照规范与需求｜并列报告发现和证据",
+    "用 code-review 对照更正规格审查差异，核查公开快照切换前后的结论、来源与旧历史。",
+    [
+      "mattpocock-skills:pr"
+    ]
+  ],
+  [
+    "mattpocock-skills:pr",
+    "写拉取请求正文",
+    "改动已成形，需要让审查者知道看哪里",
+    "根据差异写目的、范围和验证，把工单与依赖放到审查者能找到的位置。",
+    "读当前差异与验收证据｜说明目的、范围和验证｜按项目约定关联 Linear 工单",
+    "用 pr 起草更正流程 PR，附上本地复验入口、发布前后对照和未覆盖的场景。",
+    []
+  ],
+  [
+    "mattpocock-skills:handoff",
+    "写下一次的恢复入口",
+    "要换会话、交给协作者，或从原型回到原任务",
+    "压缩当前上下文，保留状态、证据、风险和下一步。",
+    "固定当前分支与状态｜写下证据指针和未决问题｜给出一条可执行的恢复步骤",
+    "用 handoff 整理本地虚构事件、当前版本、预览入口与剩余断言，让接手人能继续复验。",
+    []
+  ],
+  [
+    "mattpocock-skills:wizard",
+    "把人工步骤做成向导",
+    "一次性配置中存在必须由人操作的步骤",
+    "把确需人工完成的动作做成交互式 Bash 向导，给出清晰的输入和完成反馈。",
+    "区分自动步骤与人工步骤｜为人工步骤写提示和校验｜走一遍正常与取消路径",
+    "用 wizard 为本地草稿后台首次设置维护者凭据设计交互向导，核对取消路径并避免回显令牌。",
+    []
+  ],
+  [
+    "mattpocock-skills:retro",
+    "复盘本次开发过程",
+    "一次工作已收尾，想识别可保留和可改进的做法",
+    "回看本轮做法与结果，归纳下一次可采取的改动。",
+    "回看目标和实际过程｜区分偶发和重复问题｜留下可执行的改进",
+    "用 retro 复盘一次更正回归，找出最早能发现跨事件来源引用的验证步骤。",
+    []
+  ],
+  [
+    "mattpocock-skills:teach",
+    "用项目代码学一个概念",
+    "想在当前仓库学会一种做法",
+    "从当前工作区的实例出发，按读者的理解节奏讲解。",
+    "确认要学的概念｜找仓库内的对应实例｜让读者解释或应用一遍",
+    "用 teach 用项目的已发布快照解释为什么保存更正草稿不会立刻改变公开详情。",
+    [
+      "mattpocock-skills:wait-what"
+    ]
+  ],
+  [
+    "mattpocock-skills:wait-what",
+    "换一种方式重新解释",
+    "刚才的解释没讲明白",
+    "回到读者卡住的点，用另一种表达重新讲一遍。",
+    "找出未理解的关系｜换一个具体入口或例子｜用短解释重新建立上下文",
+    "用 wait-what 按保存、预览、发布的时间顺序，重新解释何时公开版本才会变化。",
+    []
+  ],
+  [
+    "mattpocock-skills:writing-for-agents",
+    "写可执行的代理规则",
+    "需要修改代理说明或编写技能",
+    "把约束、触发条件与验证入口写给只读到局部上下文的执行者。",
+    "确认作用域与读者｜写清具体入口和完成标准｜删掉重复或难执行的指令",
+    "用 writing-for-agents 将公开版本与来源校验规则写成代理可执行的验收步骤，附上项目自带的测试入口。",
+    []
+  ],
+  [
+    "mattpocock-skills:setup-matt-pocock-skills",
+    "配置工单与领域文档",
+    "新仓库第一次采用这套工程技能",
+    "配置工单系统、分流标签和领域文档布局。已有约定时先核对。",
+    "识别项目工单入口｜对齐标签和领域文件布局｜检查技能能找到配置",
+    "用 setup-matt-pocock-skills 核对项目的工单入口与领域文档位置，让技能能找到更正规格和草稿测试。",
+    [
+      "mattpocock-skills:triage",
+      "mattpocock-skills:domain-modeling"
+    ]
+  ]
+];
+const phases = [
+  {
+    "title": "定义任务",
+    "color": "#ffc43d",
+    "sub": "工单与验收",
+    "icon": "<circle cx='12' cy='12' r='9'/><path d='m15.5 8.5-2 5-5 2 2-5z'/>",
+    "sections": [
+      [
+        "把共识写进工单",
+        [
+          "mattpocock-skills:grill-with-docs",
+          "写规格",
+          "mattpocock-skills:to-spec",
+          "拆切片",
+          "mattpocock-skills:to-tickets"
+        ]
+      ],
+      [
+        "澄清、调查与分流",
+        [
+          "mattpocock-skills:ask-matt",
+          "mattpocock-skills:grilling"
+        ],
+        [
+          "mattpocock-skills:grill-me",
+          "mattpocock-skills:to-questionnaire"
+        ],
+        [
+          "mattpocock-skills:research"
+        ],
+        [
+          "mattpocock-skills:triage",
+          "mattpocock-skills:wayfinder"
+        ]
+      ]
+    ],
+    "extraAt": 1
+  },
+  {
+    "title": "设计方案",
+    "color": "#b49aff",
+    "sub": "边界与取舍",
+    "icon": "<path d='m5 16-1 4 4-1L20 7l-3-3zM15 6l3 3'/>",
+    "sections": [
+      [
+        "跑一遍关键交互",
+        [
+          "mattpocock-skills:prototype"
+        ]
+      ],
+      [
+        "统一词汇和模块边界",
+        [
+          "mattpocock-skills:domain-modeling",
+          "mattpocock-skills:codebase-design"
+        ]
+      ],
+      [
+        "扩大设计调查",
+        [
+          "mattpocock-skills:improve-codebase-architecture"
+        ]
+      ]
+    ],
+    "extraAt": 2
+  },
+  {
+    "title": "实现改动",
+    "color": "#71b2ff",
+    "sub": "复现与最小修改",
+    "icon": "<path d='M14 6a5 5 0 0 0-6 6L3 17a2 2 0 0 0 3 3l5-5a5 5 0 0 0 6-6l-3 3-2-2 3-3z'/>",
+    "sections": [
+      [
+        "实现已确认的范围",
+        [
+          "mattpocock-skills:implement",
+          "先跑红灯",
+          "mattpocock-skills:tdd"
+        ]
+      ],
+      [
+        "复现并定位缺陷",
+        [
+          "mattpocock-skills:diagnosing-bugs"
+        ]
+      ],
+      [
+        "多工单集成",
+        [
+          "mattpocock-skills:implement-spec"
+        ]
+      ]
+    ],
+    "extraAt": 2
+  },
+  {
+    "title": "验证审查",
+    "gate": [
+      "项目验收",
+      "运行适用的静态检查、测试和构建，复跑原触发路径。"
+    ],
+    "color": "#42dca5",
+    "sub": "行为证据与影响",
+    "icon": "<path d='M9 3h6m-5 0v7l-5 9a1 1 0 0 0 1 2h12a1 1 0 0 0 1-2l-5-9V3M8 15h8'/>",
+    "sections": [
+      [
+        "对照项目规范和需求",
+        [
+          "mattpocock-skills:code-review"
+        ]
+      ]
+    ],
+    "extraAt": 1
+  },
+  {
+    "title": "交付合并",
+    "color": "#ffa25d",
+    "sub": "审查与合并",
+    "icon": "<path d='M14 4c3-2 6-2 7-1s1 4-1 7l-6 6-6-6zM8 10H4l-2 4 6 1m6 1v4l-4 2-1-6M5 18l-2 3m13-14h.1'/>",
+    "sections": [
+      [
+        "准备审查材料",
+        [
+          "mattpocock-skills:pr"
+        ]
+      ],
+      [
+        "技术说明与人工操作",
+        [
+          "mattpocock-skills:wizard"
+        ]
+      ]
+    ],
+    "extraAt": 1,
+    "gate": [
+      "项目门禁",
+      "按堆叠依赖核对检查，合并前取得明确授权。"
+    ]
+  },
+  {
+    "title": "维护复盘",
+    "color": "#52d7ed",
+    "sub": "交接与改进",
+    "icon": "<path d='m12 3 8 4v5c0 4-4 7-8 9-4-2-8-5-8-9V7zM8 12l3 3 5-6'/>",
+    "sections": [
+      [
+        "留下恢复入口",
+        [
+          "mattpocock-skills:handoff"
+        ]
+      ],
+      [
+        "复盘与讲解",
+        [
+          "mattpocock-skills:retro"
+        ],
+        [
+          "mattpocock-skills:teach"
+        ],
+        [
+          "mattpocock-skills:wait-what",
+          "mattpocock-skills:writing-for-agents"
+        ]
+      ],
+      [
+        "新仓库配置",
+        [
+          "mattpocock-skills:setup-matt-pocock-skills"
+        ]
+      ]
+    ],
+    "extraAt": 1
+  }
+];
+</script>
+<script src="./workflow.js"></script>
+<script src="./reader.js"></script>
+</body>
+</html>

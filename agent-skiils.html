@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="zh-CN" data-register="instrument">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agent-skiils · 我的开发工作流</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M18 40V24l14-8 14 8v16l-14 8-14-8Z' fill='none' stroke='%23fbbf24' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2338bdf8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./workflow.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ve-ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+    <linearGradient id="ve-node" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--node-top)"/><stop offset="1" style="stop-color:var(--surface)"/></linearGradient>
+    <pattern id="ve-w-on" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="8" height="8" rx="1.5" style="fill:var(--accent)"/></pattern>
+    <pattern id="ve-w-off" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1.5" y="1.5" width="7" height="7" rx="1.5" style="fill:none;stroke:var(--text-dim)"/></pattern>
+  </defs>
+</svg>
+<main id="workflow">
+  <header class="masthead">
+    <div class="workflow-title"><h1>我的开发工作流</h1><nav class="version-switch" aria-label="选择工作流"><a href="./antigravity-skills.html">antigravity-skills</a><a href="./agent-skiils.html" aria-current="page">agent-skiils</a><a href="./mattpocock-skills.html">mattpocock-skills</a></nav></div>
+    <div class="controls" aria-label="技能筛选">
+      <label>查找技能 <input id="query" type="search" placeholder="名称、场景或工单" autocomplete="off"></label>
+      <button class="control" id="extras" type="button" aria-pressed="false" aria-controls="phases">展开按需技能</button>
+      <a class="control" id="flow-jump" href="#common-flow">常用流程</a>
+      <span id="result" aria-live="polite"></span>
+    </div>
+  </header>
+  <figure id="workflow-map" aria-label="六个开发阶段的技能图">
+    <div class="map-scroll"><div class="phase-grid" id="phases"></div></div>
+    <figcaption hidden>按六个开发阶段查找技能</figcaption>
+  </figure>
+  <figure id="common-flow" aria-labelledby="common-flow-title">
+    <figcaption><h2 id="common-flow-title">常用流程 · hot-event-archive 结论更正</h2><p>用仓库已有的虚构事件演练：维护者保存有来源的更正、核对私有预览，再显式发布。对照同一公开详情页，检查结论何时改变、旧记录是否保留。</p></figcaption>
+    <ol class="flow-steps">
+      <li class="flow-step">
+        <h3><span>1</span>澄清需求</h3>
+        <div class="flow-skills"><button class="flow-skill" type="button" data-flow-skill="agent-skills:interview-me">interview-me</button></div>
+        <p><b>确认读者看到哪一版</b>维护者保存更正并打开私有预览时，读者仍应看到原结论。</p>
+        <div class="flow-example">
+          <span class="flow-example-label">调用示例</span>
+          <p class="flow-prompt">在 hot-event-archive 中，用 $agent-skills:interview-me 维护者保存更正并打开私有预览时，读者仍应看到原结论。</p>
+          <button class="control flow-copy" type="button" aria-live="polite">复制调用示例</button>
+        </div>
+      </li>
+      <li class="flow-step">
+        <h3><span>2</span>写规格</h3>
+        <div class="flow-skills"><button class="flow-skill" type="button" data-flow-skill="agent-skills:spec-driven-development">spec-driven-development</button></div>
+        <p><b>写清来源和版本约束</b>更正说明需引用本事件来源；核对后来源变动，应重新核对。</p>
+        <div class="flow-example">
+          <span class="flow-example-label">调用示例</span>
+          <p class="flow-prompt">在 hot-event-archive 中，用 $agent-skills:spec-driven-development 更正说明需引用本事件来源；核对后来源变动，应重新核对。</p>
+          <button class="control flow-copy" type="button" aria-live="polite">复制调用示例</button>
+        </div>
+      </li>
+      <li class="flow-step">
+        <h3><span>3</span>拆工单</h3>
+        <div class="flow-skills"><button class="flow-skill" type="button" data-flow-skill="agent-skills:planning-and-task-breakdown">planning-and-task-breakdown</button></div>
+        <p><b>拆成两段验证</b>先验草稿和公开页隔离，再验显式发布后的结论、来源和历史。</p>
+        <div class="flow-example">
+          <span class="flow-example-label">调用示例</span>
+          <p class="flow-prompt">在 hot-event-archive 中，用 $agent-skills:planning-and-task-breakdown 先验草稿和公开页隔离，再验显式发布后的结论、来源和历史。</p>
+          <button class="control flow-copy" type="button" aria-live="polite">复制调用示例</button>
+        </div>
+      </li>
+      <li class="flow-step">
+        <h3><span>4</span>实现</h3>
+        <div class="flow-skills"><button class="flow-skill" type="button" data-flow-skill="agent-skills:incremental-implementation">incremental-implementation</button><button class="flow-skill" type="button" data-flow-skill="agent-skills:test-driven-development">test-driven-development</button></div>
+        <p><b>复跑更正用例</b>从 scripts/check-correction.mjs 找到虚构事件样本，用 pnpm test:drafts 复验。</p>
+        <div class="flow-example">
+          <span class="flow-example-label">调用示例</span>
+          <p class="flow-prompt">在 hot-event-archive 中，用 $agent-skills:incremental-implementation 从 scripts/check-correction.mjs 找到虚构事件样本，用 pnpm test:drafts 复验。再用 $agent-skills:test-driven-development 先用可失败的行为用例验证来源归属。</p>
+          <button class="control flow-copy" type="button" aria-live="polite">复制调用示例</button>
+        </div>
+      </li>
+      <li class="flow-step">
+        <h3><span>5</span>测试</h3>
+        <div class="flow-skills"><button class="flow-skill" type="button" data-flow-skill="agent-skills:browser-testing-with-devtools">browser-testing-with-devtools</button></div>
+        <p><b>比对发布前后</b>在本地预览对照同一事件 URL，核对更正原因、引用链接和既有更新记录。</p>
+        <div class="flow-example">
+          <span class="flow-example-label">调用示例</span>
+          <p class="flow-prompt">在 hot-event-archive 中，用 $agent-skills:browser-testing-with-devtools 在本地预览对照同一事件 URL，核对更正原因、引用链接和既有更新记录。</p>
+          <button class="control flow-copy" type="button" aria-live="polite">复制调用示例</button>
+        </div>
+      </li>
+      <li class="flow-step">
+        <h3><span>6</span>发布</h3>
+        <div class="flow-skills"><button class="flow-skill" type="button" data-flow-skill="agent-skills:code-review-and-quality">code-review-and-quality</button><button class="flow-skill" type="button" data-flow-skill="agent-skills:shipping-and-launch">shipping-and-launch</button></div>
+        <p><b>准备审查材料</b>附上项目版本、复验命令和公开页前后对照，写明未覆盖项。</p>
+        <div class="flow-example">
+          <span class="flow-example-label">调用示例</span>
+          <p class="flow-prompt">在 hot-event-archive 中，用 $agent-skills:code-review-and-quality 附上项目版本、复验命令和公开页前后对照，写明未覆盖项。再用 $agent-skills:shipping-and-launch 准备上线复验与回滚步骤。</p>
+          <button class="control flow-copy" type="button" aria-live="polite">复制调用示例</button>
+        </div>
+      </li>
+    </ol>
+  </figure>
+  <aside id="skill-panel" aria-labelledby="panel-title" hidden>
+    <div class="panel-actions">
+      <button class="control" id="copy-example" type="button" aria-live="polite">复制调用示例</button>
+      <button id="panel-toggle" type="button">全部展开</button>
+      <button class="control" id="panel-close" type="button" aria-label="关闭说明">×</button>
+    </div>
+    <textarea id="copy-text" aria-label="调用示例" readonly hidden></textarea>
+    <h2 id="panel-title" tabindex="-1"></h2>
+    <div class="panel-tags" id="panel-tags"></div>
+    <div id="panel-body"></div>
+  </aside>
+</main>
+<script>
+const family = { label: "Agent Skills", unit: "技能", source: name => "https://github.com/addyosmani/agent-skills/blob/39b723ceebf81474d0557c1fecd01eddab585563/skills/" + name + "/SKILL.md" };
+const skills = [
+  [
+    "agent-skills:using-agent-skills",
+    "按任务找技能",
+    "刚接手任务，或手头的问题涉及几个阶段",
+    "先看任务卡在哪一步，再选对应技能。一个任务可以按需要接着用几个技能。",
+    "说清当前目标和已有材料｜找出当前阶段与缺口｜按技能原文操作并复验",
+    "用 using-agent-skills 判断处理事件结论更正时，应先对照现有规格、补充复现步骤还是直接复跑草稿验收。",
+    [
+      "agent-skills:interview-me",
+      "agent-skills:planning-and-task-breakdown",
+      "agent-skills:debugging-and-error-recovery"
+    ]
+  ],
+  [
+    "agent-skills:interview-me",
+    "逐问确认真实需求",
+    "目标含糊，或提出的功能可能只是实现某个目标的手段",
+    "每次问一个关键问题，最后用用户认可的表述写清意图。",
+    "先提出对目标的判断｜逐个确认对象、目的和成功标准｜总结意图并交给用户确认",
+    "用 interview-me 逐问确认编辑和读者在保存、预览、显式发布三个时刻应看到什么。",
+    [
+      "agent-skills:idea-refine",
+      "agent-skills:spec-driven-development"
+    ]
+  ],
+  [
+    "agent-skills:idea-refine",
+    "比较不同产品方向",
+    "有个粗略想法，想先看几种做法和各自代价",
+    "展开候选方案，检验关键假设，再把选定方向写成一页。",
+    "把想法改写成具体问题｜提出不同方案并比较限制｜整理建议方向和待验证假设",
+    "用 idea-refine 比较在详情里展示更正摘要、原因和来源的方式，让读者能追溯结论为何改变。",
+    [
+      "agent-skills:spec-driven-development"
+    ]
+  ],
+  [
+    "agent-skills:spec-driven-development",
+    "先写验收条件",
+    "新功能或大改动缺少可执行的规格",
+    "把目标、范围和验收条件写成规格。跨度大时，先划分可独立验证的能力。",
+    "核对现有行为与用户目标｜写清范围和可观察的验收条件｜确认规格后再进入计划",
+    "用 spec-driven-development 对照现有更正规格整理验收条件，覆盖来源缺失、引用其他事件来源和成功发布。",
+    [
+      "agent-skills:planning-and-task-breakdown"
+    ]
+  ],
+  [
+    "agent-skills:planning-and-task-breakdown",
+    "拆成可验收的任务",
+    "已有规格，需要确定先后顺序与验证入口",
+    "按用户可验证的行为拆任务，标出前置依赖和完成条件。",
+    "从规格提取交付结果｜拆小任务并标明依赖｜逐项给出验证方法",
+    "用 planning-and-task-breakdown 将更正流程的回归验证拆成两个切片：保存与预览、发布与历史核对。",
+    [
+      "agent-skills:incremental-implementation"
+    ]
+  ],
+  [
+    "agent-skills:constraint-driven-development",
+    "把质量要求写进检查",
+    "质量要求没写清，或有人跳过测试、压低阈值来让检查通过",
+    "先查已有检查，再和用户定质量要求，把能自动检查的要求接到开发流程里。",
+    "盘点项目规则和已有检查｜确认阈值、例外与记录位置｜接入检查并核对改动没有降低门槛",
+    "用 constraint-driven-development 盘点现有草稿测试和发布检查，列出能阻止无来源更正进入公开页的断言。",
+    [
+      "agent-skills:ci-cd-and-automation",
+      "agent-skills:code-review-and-quality"
+    ]
+  ],
+  [
+    "agent-skills:api-and-interface-design",
+    "定接口与兼容边界",
+    "要新增接口，或调整模块之间的数据契约",
+    "先明确调用方、输入、输出和错误，再决定接口形状和兼容方式。",
+    "列出调用方与调用场景｜明确契约和错误行为｜核对兼容性并写契约测试",
+    "用 api-and-interface-design 梳理保存更正说明和发布后续的请求契约，分别标明来源校验失败与版本冲突的响应。",
+    [
+      "agent-skills:test-driven-development",
+      "agent-skills:deprecation-and-migration"
+    ]
+  ],
+  [
+    "agent-skills:source-driven-development",
+    "查对应版本的官方文档",
+    "依赖的接口或行为可能随版本变化",
+    "先读项目实际安装的版本，再按对应官方文档实现，保留关键引用。",
+    "从锁文件确认版本｜核对官方文档和示例｜用项目里的最小用例验证",
+    "用 source-driven-development 核对项目锁定版本的 D1 文档，用本地样例验证带版本条件的更新行为。",
+    [
+      "agent-skills:api-and-interface-design",
+      "agent-skills:incremental-implementation"
+    ]
+  ],
+  [
+    "agent-skills:doubt-driven-development",
+    "独立检查关键假设",
+    "架构选择代价高，或改动触及陌生、难回滚的逻辑",
+    "把产物和验收契约交给独立审阅，再根据证据修正结果。",
+    "提取最小可审阅的产物与契约｜独立核查遗漏和反例｜验证发现并修正成立的问题",
+    "用 doubt-driven-development 检验“预览后仍能沿用原来源发布”这一假设。修改来源，再检查发布响应和公开快照。",
+    [
+      "agent-skills:code-review-and-quality"
+    ]
+  ],
+  [
+    "agent-skills:context-engineering",
+    "给任务补齐上下文",
+    "新会话接手，或改动经常偏离仓库约定",
+    "给当前任务只加载必要的规则、决策和代码入口，缺什么再补。",
+    "读仓库约定和交接记录｜定位工单、代码入口及相关决策｜把关键链接和下一步留给接手人",
+    "用 context-engineering 从 docs/local-drafts.md 和 scripts/check-correction.mjs 找到更正流程的入口与复验步骤。",
+    [
+      "agent-skills:planning-and-task-breakdown",
+      "agent-skills:source-driven-development"
+    ]
+  ],
+  [
+    "agent-skills:incremental-implementation",
+    "每次交付一小段",
+    "改动跨多个模块，合起来才验证会让问题难定位",
+    "先跑通一条小而完整的路径。每一步验证通过后，再扩展范围。",
+    "选一个可独立验证的切片｜做最小实现并运行相关检查｜核对结果后再实现下一个切片",
+    "用 incremental-implementation 先复验保存更正后公开页仍显示旧结论，再验证显式发布后的结论、来源和历史。",
+    [
+      "agent-skills:test-driven-development",
+      "agent-skills:code-review-and-quality"
+    ]
+  ],
+  [
+    "agent-skills:frontend-ui-engineering",
+    "实现可用的界面",
+    "要新建或调整页面、交互和响应式布局",
+    "沿用项目组件，写清交互状态，再在浏览器里核对视觉和操作。",
+    "确认用户路径与现有组件｜实现正常、空白和失败状态｜核对窄屏、键盘和焦点",
+    "用 frontend-ui-engineering 检查后台更正来源选择器的标签、键盘操作和错误反馈，在窄屏复验。",
+    [
+      "agent-skills:browser-testing-with-devtools"
+    ]
+  ],
+  [
+    "agent-skills:test-driven-development",
+    "先让验收用例失败",
+    "要修复可复现的缺陷，或改动需要明确的行为保证",
+    "写好失败用例，再用最小修改让它通过，最后整理实现。",
+    "从公开入口写一条行为用例｜确认失败原因符合预期并修复｜复跑相关用例再整理",
+    "用 test-driven-development 以引用另一事件来源为输入，先写出期望拒绝保存的断言，再核对合法来源路径。",
+    [
+      "agent-skills:browser-testing-with-devtools",
+      "agent-skills:code-review-and-quality"
+    ]
+  ],
+  [
+    "agent-skills:browser-testing-with-devtools",
+    "在浏览器验证真实路径",
+    "要检查页面行为、网络请求、控制台或视觉结果",
+    "配置 Chrome DevTools MCP 后，在真实浏览器操作并记录关键证据。",
+    "启动隔离的验证环境｜复现操作并检查页面、网络和控制台｜复跑原路径并记录结果",
+    "用 browser-testing-with-devtools 在本地预览打开同一事件的后台和公开详情，对比保存、预览与显式发布后的内容。",
+    [
+      "agent-skills:debugging-and-error-recovery",
+      "agent-skills:code-review-and-quality"
+    ]
+  ],
+  [
+    "agent-skills:debugging-and-error-recovery",
+    "复现并找到根因",
+    "行为和预期不符，或已有测试、构建突然失败",
+    "先拿到可重复的失败，再用日志和对照缩小范围，修完走原触发路径。",
+    "记录能够重复的失败｜用日志或对照检验假设｜最小修复并复跑失败用例",
+    "用 debugging-and-error-recovery 复现预览后更改来源导致发布失败的路径，核对返回状态、公开版本及历史记录。",
+    [
+      "agent-skills:test-driven-development"
+    ]
+  ],
+  [
+    "agent-skills:code-review-and-quality",
+    "按五个维度审查改动",
+    "差异或拉取请求准备合并",
+    "对照需求和测试，从正确性、可读性、架构、安全性、性能五方面审查代码。",
+    "核对目标、基线及验收条件｜先审测试，再按五个维度审实现｜报告可定位问题和验证证据",
+    "用 code-review-and-quality 审查结论更正相关差异，重点核对来源归属、旧预览失效和历史更新保留。",
+    [
+      "agent-skills:code-simplification",
+      "agent-skills:security-and-hardening",
+      "agent-skills:git-workflow-and-versioning"
+    ]
+  ],
+  [
+    "agent-skills:code-simplification",
+    "在保持行为的前提下简化代码",
+    "行为已正确，但重复、嵌套或间接调用让代码难读",
+    "删掉用不到的层和分支，用现有测试证明外部行为还符合契约。",
+    "找出最费解的代码路径｜做有明确收益的简化｜复跑原行为测试并检查差异",
+    "用 code-simplification 检查预览与公开详情的更正记录渲染，若有重复，用既有更正用例约束简化范围。",
+    [
+      "agent-skills:code-review-and-quality"
+    ]
+  ],
+  [
+    "agent-skills:security-and-hardening",
+    "检查输入和权限边界",
+    "改动涉及不可信输入、权限、存储或外部集成",
+    "从信任边界检查校验、权限和数据暴露，用防御性测试核对保护是否生效。",
+    "画出输入和权限检查的位置｜核对服务端校验和最小权限｜验证非法输入被拒绝且合法请求通过",
+    "用 security-and-hardening 检查草稿预览的维护者权限及同源限制，确认未获授权的请求无法更改公开结论。",
+    [
+      "agent-skills:code-review-and-quality"
+    ]
+  ],
+  [
+    "agent-skills:performance-optimization",
+    "先测瓶颈再优化",
+    "有明确性能指标，或数据表明关键路径变慢",
+    "记录基线，定位真正限制吞吐或耗时的地方，再用同条件复测。",
+    "明确指标、环境和工作量｜用剖析或查询计划定位瓶颈｜改动后用同一基线复测",
+    "用 performance-optimization 以同一份事件快照测量公开详情读取耗时，先定位瓶颈，再以相同数据复测。",
+    [
+      "agent-skills:observability-and-instrumentation"
+    ]
+  ],
+  [
+    "agent-skills:git-workflow-and-versioning",
+    "整理分支、提交和版本",
+    "要提交、推送，或多层改动之间有依赖",
+    "先确认历史和分支基线，把能独立审查的改动放进对应提交。",
+    "检查工作树、基线和分支状态｜按边界整理改动与提交说明｜核对差异和远端更新",
+    "用 git-workflow-and-versioning 把来源校验与发布后历史核对整理为可独立审查的差异，注明测试入口和依赖。",
+    [
+      "agent-skills:ci-cd-and-automation",
+      "agent-skills:shipping-and-launch"
+    ]
+  ],
+  [
+    "agent-skills:ci-cd-and-automation",
+    "让质量检查自动运行",
+    "需要把已有检查放进持续集成，或调整构建与发布流程",
+    "复用本地命令，明确触发条件、权限和失败信号，再验证流水线。",
+    "核对本地命令、运行时与依赖｜配置检查触发条件和权限｜用成功和失败的运行结果验证",
+    "用 ci-cd-and-automation 核对现有 CI 是否执行 pnpm test:drafts，并验证更正流程的回归会让检查失败。",
+    [
+      "agent-skills:shipping-and-launch"
+    ]
+  ],
+  [
+    "agent-skills:shipping-and-launch",
+    "准备发布和回滚",
+    "功能即将上线，需要明确放行、观测和回滚条件",
+    "用验收证据决定是否放行。上线后看关键指标，达到回滚条件就按计划处置。",
+    "核对发布前检查和生产依赖｜写清放行范围、观察指标和回滚路径｜按授权发布并验证线上行为",
+    "用 shipping-and-launch 为更正流程的代码发布准备放行条件、线上只读复验入口和回滚步骤。",
+    [
+      "agent-skills:observability-and-instrumentation"
+    ]
+  ],
+  [
+    "agent-skills:observability-and-instrumentation",
+    "补足日志、指标和告警",
+    "线上问题缺少可用证据，或新功能需要观测运行状况",
+    "围绕用户能感知的失败补日志、指标和告警，验证能从症状定位到请求。",
+    "确定要观察的用户路径和错误｜选日志字段、指标和告警条件｜用脱敏验证核对信号",
+    "用 observability-and-instrumentation 检查如何区分来源校验失败与发布版本冲突，避免在日志中记录后台凭据。",
+    [
+      "agent-skills:debugging-and-error-recovery",
+      "agent-skills:performance-optimization"
+    ]
+  ],
+  [
+    "agent-skills:deprecation-and-migration",
+    "迁移旧数据和调用方",
+    "要停用旧接口、迁移数据或替换实现",
+    "先兼容旧数据和调用方，逐步迁移并核对，满足退出条件后再清理旧路径。",
+    "盘点旧数据与调用者｜设计兼容期、迁移和回滚步骤｜验证新旧路径及清理条件",
+    "用 deprecation-and-migration 核对 0005_correction_sources.sql 对既有更新记录的影响，在本地旧数据样本上验迁移。",
+    [
+      "agent-skills:documentation-and-adrs",
+      "agent-skills:shipping-and-launch"
+    ]
+  ],
+  [
+    "agent-skills:documentation-and-adrs",
+    "记录决策与检查文档",
+    "要解释架构取舍，或文档可能和实际实现不一致",
+    "把决策原因和后果留档，核对已有文档所描述的入口和行为还成立。",
+    "读代码、规则与已有决策｜记录选择、原因及影响｜核对示例、链接和验证入口",
+    "用 documentation-and-adrs 对照后台实现与更正用例，记录为何保存草稿与发布公开快照需要两个动作。",
+    [
+      "agent-skills:context-engineering"
+    ]
+  ]
+];
+const phases = [
+  {
+    "title": "定义任务",
+    "color": "#ffc43d",
+    "sub": "工单与验收",
+    "icon": "<circle cx='12' cy='12' r='9'/><path d='m15.5 8.5-2 5-5 2 2-5z'/>",
+    "sections": [
+      [
+        "从目标到任务",
+        [
+          "agent-skills:interview-me",
+          "收敛方向",
+          "agent-skills:idea-refine",
+          "写验收",
+          "agent-skills:spec-driven-development",
+          "拆任务",
+          "agent-skills:planning-and-task-breakdown"
+        ]
+      ],
+      [
+        "不知道用哪个技能",
+        [
+          "agent-skills:using-agent-skills"
+        ]
+      ]
+    ],
+    "extraAt": 2
+  },
+  {
+    "title": "设计方案",
+    "color": "#b49aff",
+    "sub": "边界与取舍",
+    "icon": "<path d='m5 16-1 4 4-1L20 7l-3-3zM15 6l3 3'/>",
+    "sections": [
+      [
+        "定接口与依据",
+        [
+          "agent-skills:source-driven-development",
+          "定契约",
+          "agent-skills:api-and-interface-design"
+        ]
+      ],
+      [
+        "补充质量约束",
+        [
+          "agent-skills:constraint-driven-development"
+        ]
+      ],
+      [
+        "核查高风险设计",
+        [
+          "agent-skills:doubt-driven-development"
+        ]
+      ]
+    ],
+    "extraAt": 3
+  },
+  {
+    "title": "实现改动",
+    "color": "#71b2ff",
+    "sub": "复现与最小修改",
+    "icon": "<path d='M14 6a5 5 0 0 0-6 6L3 17a2 2 0 0 0 3 3l5-5a5 5 0 0 0 6-6l-3 3-2-2 3-3z'/>",
+    "sections": [
+      [
+        "按可验证的切片实现",
+        [
+          "agent-skills:context-engineering",
+          "拿到上下文",
+          "agent-skills:incremental-implementation"
+        ]
+      ],
+      [
+        "涉及浏览器界面",
+        [
+          "agent-skills:frontend-ui-engineering"
+        ]
+      ]
+    ],
+    "extraAt": 2
+  },
+  {
+    "title": "验证审查",
+    "color": "#42dca5",
+    "sub": "行为证据与影响",
+    "icon": "<path d='M9 3h6m-5 0v7l-5 9a1 1 0 0 0 1 2h12a1 1 0 0 0 1-2l-5-9V3M8 15h8'/>",
+    "sections": [
+      [
+        "测试真实行为",
+        [
+          "agent-skills:test-driven-development",
+          "检查浏览器",
+          "agent-skills:browser-testing-with-devtools"
+        ]
+      ],
+      [
+        "准备合并",
+        [
+          "agent-skills:code-review-and-quality"
+        ]
+      ],
+      [
+        "按风险检查",
+        [
+          "agent-skills:debugging-and-error-recovery"
+        ],
+        [
+          "agent-skills:code-simplification"
+        ],
+        [
+          "agent-skills:security-and-hardening"
+        ],
+        [
+          "agent-skills:performance-optimization"
+        ]
+      ]
+    ],
+    "extraAt": 2,
+    "gate": [
+      "项目验收",
+      "运行适用的静态检查、测试和构建，复跑原触发路径。"
+    ]
+  },
+  {
+    "title": "交付合并",
+    "color": "#ffa25d",
+    "sub": "审查与合并",
+    "icon": "<path d='M14 4c3-2 6-2 7-1s1 4-1 7l-6 6-6-6zM8 10H4l-2 4 6 1m6 1v4l-4 2-1-6M5 18l-2 3m13-14h.1'/>",
+    "sections": [
+      [
+        "从提交到上线",
+        [
+          "agent-skills:git-workflow-and-versioning",
+          "接入检查",
+          "agent-skills:ci-cd-and-automation",
+          "核对上线条件",
+          "agent-skills:shipping-and-launch"
+        ]
+      ]
+    ],
+    "extraAt": 1,
+    "gate": [
+      "项目门禁",
+      "按堆叠依赖核对检查，合并前取得明确授权。"
+    ]
+  },
+  {
+    "title": "维护复盘",
+    "color": "#52d7ed",
+    "sub": "交接与改进",
+    "icon": "<path d='m12 3 8 4v5c0 4-4 7-8 9-4-2-8-5-8-9V7zM8 12l3 3 5-6'/>",
+    "sections": [
+      [
+        "观测并维护线上行为",
+        [
+          "agent-skills:observability-and-instrumentation"
+        ],
+        [
+          "agent-skills:deprecation-and-migration"
+        ],
+        [
+          "agent-skills:documentation-and-adrs"
+        ]
+      ]
+    ],
+    "extraAt": 1
+  }
+];
+</script>
+<script src="./workflow.js"></script>
+<script src="./reader.js"></script>
+</body>
+</html>
