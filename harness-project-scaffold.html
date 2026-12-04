@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="zh-CN" data-register="instrument">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>harness-project-scaffold · 我的开发工作流</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M18 40V24l14-8 14 8v16l-14 8-14-8Z' fill='none' stroke='%23fbbf24' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2338bdf8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="./workflow.css">
+</head>
+<body>
+<main id="workflow">
+  <header class="masthead">
+    <div class="workflow-title">
+      <h1>我的开发工作流</h1>
+      <nav class="version-switch" aria-label="选择工作流">
+        <a href="./antigravity-skills.html">antigravity-skills</a>
+        <a href="./agent-skiils.html">agent-skiils</a>
+        <a href="./mattpocock-skills.html">mattpocock-skills</a>
+        <a href="./harness-project-scaffold.html" aria-current="page">harness-project-scaffold</a>
+      </nav>
+    </div>
+    <div class="controls" aria-label="节点筛选">
+      <label>查找节点 <input id="query" type="search" placeholder="角色、能力、技能或产物" autocomplete="off"></label>
+      <button class="control" id="extras" type="button" aria-pressed="false" aria-controls="phases">展开按需节点</button>
+      <a class="control" id="flow-jump" href="#workbench-lower">速查矩阵</a>
+      <a class="control" href="#sources">原文索引 (20)</a>
+      <span id="result" aria-live="polite"></span>
+    </div>
+  </header>
+
+  <figure id="workflow-map" aria-label="Harness 初始化、审计与默认研发从左到右全流程">
+    <div class="map-scroll">
+      <div class="flow-board" id="phases"></div>
+    </div>
+    <section class="extra-rack" id="extra-rack" hidden aria-label="按需辅助能力与契约节点">
+      <div class="extra-rack-head">
+        <h3>按需辅助能力与契约节点（点击节点查看详情）</h3>
+      </div>
+      <div class="extra-rack-grid" id="extra-grid"></div>
+    </section>
+    <figcaption hidden>按从左到右流程查看 Harness 能力、模型与 --effort 配置、技能链与交付产物</figcaption>
+  </figure>
+
+  <section id="workbench-lower" class="workbench-lower" aria-label="核心规范与速查矩阵">
+    <section id="sec-caps-state" class="dense-section" aria-labelledby="caps-state-title">
+      <div class="dense-sec-head">
+        <h2 id="caps-state-title">八项能力矩阵 × 任务状态后端三选一（单一事实来源，禁双写）</h2>
+        <span>动作仅限：跳过 / 新建 / 迁移 / 合并 / 覆盖（须显式 --force）/ 阻塞</span>
+      </div>
+      <div class="dense-split">
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="caps-table-cap">
+          <table class="dense-table">
+            <caption id="caps-table-cap">Harness 八项核心能力清单</caption>
+            <thead>
+              <tr><th>能力</th><th>目标结果</th><th>完成证据</th><th>检查参数</th><th>允许动作</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope='row'><code>git</code></th><td data-label='目标结果'>仓库或模块边界已经确认</td><td data-label='完成证据'>Git 根、分支、工作树状态</td><td data-label='检查参数'><code>--check git</code></td><td data-label='允许动作'>跳过 / 新建 / 迁移 / 阻塞</td></tr>
+<tr><th scope='row'><code>context</code></th><td data-label='目标结果'>根与模块规则按作用域生效</td><td data-label='完成证据'>AGENTS.md 导航、文件规则、验证入口</td><td data-label='检查参数'><code>--check context</code></td><td data-label='允许动作'>跳过 / 新建 / 合并 / 覆盖 / 阻塞</td></tr>
+<tr><th scope='row'><code>state</code></th><td data-label='目标结果'>任务状态唯一事实来源且证据有效</td><td data-label='完成证据'>github / linear / local (.agents/feature_list.json)</td><td data-label='检查参数'><code>--check state [--state-backend ...]</code></td><td data-label='允许动作'>跳过 / 新建 / 迁移 / 合并 / 阻塞</td></tr>
+<tr><th scope='row'><code>verification</code></th><td data-label='目标结果'>验收条件对应明确检查，范围可追溯</td><td data-label='完成证据'>功能验证契约、真实命令结果或显式映射</td><td data-label='检查参数'><code>--check verification</code></td><td data-label='允许动作'>跳过 / 新建 / 合并 / 阻塞</td></tr>
+<tr><th scope='row'><code>lifecycle</code></th><td data-label='目标结果'>状态、进展与交接口径一致可执行</td><td data-label='完成证据'>local 核对三文件；外部后端核对 PR/工单留档</td><td data-label='检查参数'><code>--check lifecycle [--state-backend ...]</code></td><td data-label='允许动作'>跳过 / 新建 / 迁移 / 合并 / 阻塞</td></tr>
+<tr><th scope='row'><code>errors</code></th><td data-label='目标结果'>只保留已验证且可复用的故障经验</td><td data-label='完成证据'>等价知识库或结构有效的 .agents/ERRORS.md</td><td data-label='检查参数'><code>--check errors</code></td><td data-label='允许动作'>跳过 / 新建 / 合并 / 阻塞</td></tr>
+<tr><th scope='row'><code>decisions</code></th><td data-label='目标结果'>稳定决策与高影响 ADR 分层保存</td><td data-label='完成证据'>等价机制、.agents/DECISIONS.md 或 ADR</td><td data-label='检查参数'><code>--check decisions</code></td><td data-label='允许动作'>跳过 / 新建 / 合并 / 阻塞</td></tr>
+<tr><th scope='row'><code>mise</code></th><td data-label='目标结果'>工具版本和真实任务由 mise 统一入口承载</td><td data-label='完成证据'>有效配置、lockfile、任务列表与中文用途</td><td data-label='检查参数'><code>--check mise</code></td><td data-label='允许动作'>跳过 / 新建 / 迁移 / 合并 / 阻塞</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="backend-stack" aria-label="任务状态后端三选一">
+          <div class="backend-card">
+            <div class="backend-head"><strong>GitHub Issues / Projects</strong><span class="tag-pill accent">--state-backend github</span></div>
+            <div class="backend-meta">
+              <span><b>状态与验收</b>：GitHub Issues / Projects</span>
+              <span><b>证据与交接</b>：PR 描述、Issue 评论、Draft PR</span>
+              <span><b>仓库约束</b>：<b>不建</b> <code>.agents/</code> 状态三文件；在 <code>AGENTS.md</code> 记入口与编号规则；校验标 <code>external</code> 待人工核验</span>
+            </div>
+          </div>
+          <div class="backend-card is-linear">
+            <div class="backend-head"><strong>Linear 项目与工单</strong><span class="tag-pill accent">--state-backend linear</span></div>
+            <div class="backend-meta">
+              <span><b>状态与验收</b>：Linear 项目与工单（如 <code>TEAM-123</code>）</span>
+              <span><b>证据与交接</b>：PR 描述、工单评论、Draft PR</span>
+              <span><b>仓库约束</b>：<b>不建</b> <code>.agents/</code> 状态三文件；在 <code>AGENTS.md</code> 记项目链接、前缀与同步规则；校验标 <code>external</code></span>
+            </div>
+          </div>
+          <div class="backend-card is-local">
+            <div class="backend-head"><strong>本地文件（.agents/ 三文件）</strong><span class="tag-pill ok">--state-backend local</span></div>
+            <div class="backend-meta">
+              <span><b>状态与验收</b>：<code>.agents/feature_list.json</code>（停止更新旧 <code>TASK.md</code>）</span>
+              <span><b>证据与交接</b>：<code>.agents/progress.md</code> + <code>.agents/session-handoff.md</code></span>
+              <span><b>仓库约束</b>：默认仅 1 个 <code>in-progress</code>（多 Agent 需不同 <code>owner</code> 与互斥 <code>scope</code>）；可机械校验结构</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-stack-proof" class="dense-section" aria-labelledby="stack-proof-title">
+      <div class="dense-sec-head">
+        <h2 id="stack-proof-title">全栈 TS 默认技术栈（t3code 风格）、Monorepo 分包与证据等级</h2>
+        <span>仅新建全栈 TypeScript / React 项目进入研发阶段按需启用；已有栈不强套</span>
+      </div>
+      <div class="dense-cols-3">
+        <div class="dense-card">
+          <h3>工具链与 Effect 4.x 红线 <span class="tag-pill ok">默认栈</span></h3>
+          <ul>
+            <li><b>运行时与包管理</b>：<code>pnpm workspaces</code> + <code>mise</code>（查 <code>nodejs.org/dist/index.json</code> 固定最新正式稳定版 Node，启用 <code>[settings] lockfile = true</code>）。</li>
+            <li><b>Effect TS 4.x</b>：全仓 <code>effect</code> 与 <code>@effect/*</code> 严格锁定同一 <code>4.x</code>（禁混 <code>@effect/schema</code> 等 v3 旧包）。</li>
+            <li><b>强制读源码防错</b>：写 Effect 代码前必读 <code>node_modules/effect/AGENTS.md</code>，未覆盖部分检索 <code>node_modules/effect/src</code>。</li>
+            <li><b>静态检查与测试</b>：<code>oxlint</code>（接入 <code>mise run lint</code>）+ 标准 <code>tsc --noEmit</code> + <code>Vitest</code> + <code>@effect/vitest</code>（<code>it.effect(...)</code> 直测 <code>Layer</code>）。</li>
+          </ul>
+        </div>
+        <div class="dense-card">
+          <h3>Monorepo 目录与 RN/Expo 取舍 <span class="tag-pill warn">contracts 冻结</span></h3>
+          <pre class="tree-pre">&lt;project-root&gt;/
+├── AGENTS.md                 # 根上下文 + 唯一状态入口
+├── mise.toml                 # check/doctor/typecheck/test/lint/build
+├── docs/                     # prd / tech-spec / design-spec / prototypes/
+├── packages/
+│   ├── contracts/            # effect/Schema 契约 (Phase 1 冻结禁擅改)
+│   └── client-runtime/       # HTTP/SSE + @effect/atom-react 状态原子
+└── apps/
+    ├── server/               # @effect/platform-node + sql + Layer
+    └── mobile/ (或 web/)     # Expo Router + NativeWind + atom-react</pre>
+          <p style="margin-top:6px"><b>RN + Expo 原则</b>：不引强依赖本地原生编译模块（如 uniwind / Nitro / fork 包），先跑通 <b>Expo Web 手机视口（412×915）</b> 视觉验收。</p>
+        </div>
+        <div class="dense-card">
+          <h3>5 级证据等级 × --force 保护 <span class="tag-pill risk">禁止虚报</span></h3>
+          <ul>
+            <li><code>structural</code> / <b>结构就绪</b>：文件与字段符合机械约定，<b>不等于</b>命令跑通。</li>
+            <li><code>mapped</code> / <b>待人工核验</b>：<code>--map</code> 或外部后端入口存在非空，内容需人工核对。</li>
+            <li><code>not-run</code>：未执行验证（只读审计始终为此等级）。</li>
+            <li><code>executed</code>：声明命令全部 0 退出，仍需审断言充分性。</li>
+            <li><code>failed / blocked</code>：失败或外部工具缺失，必须保持未完成。</li>
+            <li><b>--force 覆盖保护</b>：仅用户显式要求且清单标「覆盖」时可用；<code>force_guard.mjs</code> 保存并核对 SHA-256，禁碰父级 <code>AGENTS.md</code>、清单、锁文件与 CI。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-models" class="dense-section" aria-labelledby="models-title">
+      <div class="dense-sec-head">
+        <h2 id="models-title">Orca /orchestration 多模型编排矩阵（同步最新 1D 静态页面原型）</h2>
+        <span>模型 ID 对齐本机 orca agent models（gemini-4-hydrogen / gemini-4-neon / gpt-6.2-astra / claude-opus-5-5）；--effort 按性价比分层</span>
+      </div>
+      <div class="dense-split">
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="orch-table-cap">
+          <table class="dense-table">
+            <caption id="orch-table-cap">Orca 角色、--agent 与 --model、--effort、工作区与读写边界矩阵</caption>
+            <thead>
+              <tr><th>阶段 / 角色</th><th>--agent / --model</th><th>--effort</th><th>--worktree</th><th>读写边界与核心交付</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope='row'>0. 总控 Coordinator</th><td data-label='--agent / --model'><code>当前主会话 · gemini-4-neon（仲裁可切 gemini-4-hydrogen）</code></td><td data-label='--effort'><code>medium（契约仲裁 / 复杂拆单升 high）</code></td><td data-label='--worktree'><code>current (main)</code></td><td data-label='读写边界与交付'>管 Run/DAG/Gate、任务状态源同步、契约仲裁（ask）、分支合并与最终汇报；不直接写业务代码</td></tr>
+<tr><th scope='row'>1A. 产品方案</th><td data-label='--agent / --model'><code>antigravity · gemini-4-hydrogen</code></td><td data-label='--effort'><code>high（极简明确需求可降 medium）</code></td><td data-label='--worktree'><code>current</code></td><td data-label='读写边界与交付'>只写 docs/prd.md 及配合更新任务工单验收条件</td></tr>
+<tr><th scope='row'>1B. 技术方案 &amp; 基线骨架</th><td data-label='--agent / --model'><code>antigravity · gemini-4-hydrogen</code></td><td data-label='--effort'><code>high</code></td><td data-label='--worktree'><code>current</code></td><td data-label='读写边界与交付'>写 docs/tech-spec.md、初始化 workspace、effect、oxlint、packages/contracts、最小 client-runtime 样板与 mise.toml，并确保 main 有首个可分叉 commit</td></tr>
+<tr><th scope='row'>1C. 设计方案</th><td data-label='--agent / --model'><code>antigravity · gemini-4-neon</code></td><td data-label='--effort'><code>medium</code></td><td data-label='--worktree'><code>current</code></td><td data-label='读写边界与交付'>只写 docs/design-spec.md（设计 Token、组件规范、交互状态与视口规范）</td></tr>
+<tr><th scope='row'>1D. 静态页面原型（含 UI 时启用）</th><td data-label='--agent / --model'><code>antigravity · gemini-4-hydrogen</code></td><td data-label='--effort'><code>high</code></td><td data-label='--worktree'><code>current</code></td><td data-label='读写边界与交付'>依据 docs/design-spec.md 与 docs/prd.md 在 docs/prototypes/ 生成至少 3 个差异化静态视觉风格版本（支持目标视口交互演示与对比），交由用户人工确认选型或提出微调，未定版前不启动前端业务编码</td></tr>
+<tr><th scope='row'>1E. 审定与拆单</th><td data-label='--agent / --model'><code>当前主会话 · gemini-4-neon</code></td><td data-label='--effort'><code>medium（复杂 DAG / 审契约升 high）</code></td><td data-label='--worktree'><code>current (main)</code></td><td data-label='读写边界与交付'>过 gate-create 确认三份方案与选定原型、提交 main 基线并拆分工单与依赖</td></tr>
+<tr><th scope='row'>2A. 后端开发 &amp; 单测</th><td data-label='--agent / --model'><code>codex · gpt-6.2-astra</code></td><td data-label='--effort'><code>medium</code></td><td data-label='--worktree'><code>new-child</code></td><td data-label='读写边界与交付'>只写 apps/server/**；禁改前端目录与 packages/contracts/**；自跑 @effect/vitest、oxlint 与 tsc --noEmit</td></tr>
+<tr><th scope='row'>2B. 前端开发 &amp; 组件测试</th><td data-label='--agent / --model'><code>codex · gpt-6.2-astra</code></td><td data-label='--effort'><code>medium</code></td><td data-label='--worktree'><code>new-child</code></td><td data-label='读写边界与交付'>只写 packages/client-runtime/** 与 apps/mobile/**（或 apps/web/**）；禁改后端目录与 packages/contracts/**</td></tr>
+<tr><th scope='row'>3. 联调 E2E &amp; 返修</th><td data-label='--agent / --model'><code>codex · gpt-6.2-astra（卡点可切 gpt-6.2-sol）</code></td><td data-label='--effort'><code>medium（小修 low / 复杂卡点 high）</code></td><td data-label='--worktree'><code>new-child / 原 dispatch</code></td><td data-label='读写边界与交付'>合并前后端后跑全仓 typecheck、oxlint、全量测试、真实服务 E2E 与构建检查；接收打回返修</td></tr>
+<tr><th scope='row'>4A. 代码 Review</th><td data-label='--agent / --model'><code>antigravity · claude-opus-5-5（或 gemini-4-hydrogen）</code></td><td data-label='--effort'><code>medium（安全 / 核心契约变更升 high）</code></td><td data-label='--worktree'><code>集成工作区（只读）</code></td><td data-label='读写边界与交付'>严格只读审 git diff（对照 docs/tech-spec.md、安全与测试有效性），输出 P0/P1/P2 清单</td></tr>
+<tr><th scope='row'>4B. 视觉验收</th><td data-label='--agent / --model'><code>antigravity · gemini-4-neon</code></td><td data-label='--effort'><code>low（复杂多状态交互可升 medium）</code></td><td data-label='--worktree'><code>集成工作区（本地服务）</code></td><td data-label='读写边界与交付'>不改源码，用 orca-cli 内置浏览器（手机视口 + 桌面端）走通主流程并核验截图与 console 零报错</td></tr>
+<tr><th scope='row'>5. 合并收尾</th><td data-label='--agent / --model'><code>当前主会话 · gemini-4-neon（或 gemini-4-carbon）</code></td><td data-label='--effort'><code>low</code></td><td data-label='--worktree'><code>current (main)</code></td><td data-label='读写边界与交付'>约定式中文提交合入 main、记录验证证据与工单状态、释放临时 worktree</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="backend-stack">
+          <div class="dense-card">
+            <h3>Worker --spec-file 6 段式契约 <span class="tag-pill accent">自包含注入</span></h3>
+            <ol>
+              <li><b>角色与必读基线</b>：声明角色、工单号、必读 <code>AGENTS.md</code>、<code>docs/*</code>、<code>node_modules/effect/AGENTS.md</code>。</li>
+              <li><b>唯一目标与交付物</b>：明确产出范围与完成标准。</li>
+              <li><b>读写边界（Allowed / Forbidden）</b>：白名单与禁区（<b>严禁前后端改 <code>packages/contracts/**</code></b>）。</li>
+              <li><b>技术与质量红线</b>：版本一致、禁 <code>any</code>、禁 <code>@ts-ignore</code>、禁 skip 测试或削弱断言、禁编造输出。</li>
+              <li><b>必跑验证命令与证据</b>：附真实命令、退出码与关键输出。</li>
+              <li><b>协作协议</b>：遇契约缺口调用 <code>orca orchestration ask</code>，结束回报 <code>worker_done</code>。</li>
+            </ol>
+          </div>
+          <div class="dense-card">
+            <h3>4 条核心编排纪律 <span class="tag-pill warn">防越界/误解锁</span></h3>
+            <ul>
+              <li><b>先 Commit 后分叉</b>：空仓库无 <code>HEAD</code> 无法建 <code>--worktree new-child</code>，1B 必保 <code>main</code> 首个基线 commit。</li>
+              <li><b>单条 Shell 并发 + 门控</b>：并发 <code>new-child</code> 在单条命令内后台执行 <code>worker-start</code>；方案/原型用 <code>gate-create</code> 设人工门。</li>
+              <li><b>不盲目串联 <code>--deps</code></b>：Task 退出成功即会解锁下游（即使报告内含失败），2A/2B/3 → 4A/4B 须 Coordinator 读完确认再放行。</li>
+              <li><b>原地闭环返修</b>：4A/4B 发现缺陷时通过 <code>orca orchestration send --to dispatch:&lt;id&gt;</code> 打回原 Worker，禁越界手改。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-cli-gates" class="dense-section" aria-labelledby="cli-gates-title">
+      <div class="dense-sec-head">
+        <h2 id="cli-gates-title">高频 CLI 校验命令 × 统一完成门禁（6 条）与边界红线（4 条）</h2>
+        <span>只读审计不运行项目命令；只有真实运行成功的命令才可标为已验证</span>
+      </div>
+      <div class="dense-split">
+        <div class="cli-grid">
+          <div class='cli-card'><div class='cli-card-top'><span>只读审计（输出表格 / JSON）</span><button class='cli-copy' type='button' aria-live='polite'>复制</button></div><pre class='cli-cmd'>node &lt;skill-dir&gt;/scripts/quick_validate.mjs . --audit
+node &lt;skill-dir&gt;/scripts/quick_validate.mjs . --audit --json</pre><span class='cli-note'>退出码 0 仅表示报告生成成功；始终不执行项目验证与文件写入。</span></div>
+<div class='cli-card'><div class='cli-card-top'><span>单项能力检查（支持指定状态后端）</span><button class='cli-copy' type='button' aria-live='polite'>复制</button></div><pre class='cli-cmd'>node &lt;skill-dir&gt;/scripts/quick_validate.mjs . --check state --state-backend linear
+node &lt;skill-dir&gt;/scripts/quick_validate.mjs . --check mise --allow-parent-worktree</pre><span class='cli-note'>0 通过 / 1 确定性错误 / 2 外部工具阻塞；父仓库子模块追加 --allow-parent-worktree。</span></div>
+<div class='cli-card'><div class='cli-card-top'><span>按契约执行功能验证（含输入指纹）</span><button class='cli-copy' type='button' aria-live='polite'>复制</button></div><pre class='cli-cmd'>node &lt;skill-dir&gt;/scripts/quick_validate.mjs . --check verification --feature feat-001 --run-verification --json</pre><span class='cli-note'>执行 verification.checks 参数数组并产出 verificationRun，不自动改写 done。</span></div>
+<div class='cli-card'><div class='cli-card-top'><span>local 后端按需读取与依赖视图</span><button class='cli-copy' type='button' aria-live='polite'>复制</button></div><pre class='cli-cmd'>node &lt;skill-dir&gt;/scripts/read_state.mjs . --with-deps
+node &lt;skill-dir&gt;/scripts/read_state.mjs . --feature feat-012 --with-deps</pre><span class='cli-note'>状态较大时优先只读视图恢复上下文，避免机械读全量历史。</span></div>
+<div class='cli-card'><div class='cli-card-top'><span>--force 覆盖前快照与写后校验</span><button class='cli-copy' type='button' aria-live='polite'>复制</button></div><pre class='cli-cmd'>node &lt;skill-dir&gt;/scripts/force_guard.mjs snapshot . /tmp/fg.json --path AGENTS.md
+node &lt;skill-dir&gt;/scripts/force_guard.mjs verify . /tmp/fg.json</pre><span class='cli-note'>保护父级 AGENTS.md、清单、锁文件与 CI 哈希，任何意外变动即停止。</span></div>
+<div class='cli-card'><div class='cli-card-top'><span>mise 命令盘点 &amp; 技能回归评测</span><button class='cli-copy' type='button' aria-live='polite'>复制</button></div><pre class='cli-cmd'>mise tasks ls --local
+node &lt;skill-dir&gt;/evals/run.mjs
+node &lt;skill-dir&gt;/evals/behavioral.mjs prepare 8 /tmp/case-8</pre><span class='cli-note'>mise tasks ls --local 核对中文用途；改技能自身时运行确定性与隔离评测。</span></div>
+        </div>
+        <div class="dense-split-eq">
+          <div class="dense-card">
+            <h3>统一完成门禁（6 项） <span class="tag-pill ok">硬条件</span></h3>
+            <ol>
+              <li>目标行为与约定范围已实现。</li>
+              <li>必要验证已在真实项目环境实际运行。</li>
+              <li>命令、结果、时间及提交标识已记录。</li>
+              <li>已启用的状态机制与实际证据一致，交接可恢复。</li>
+              <li>已知阻塞、风险与未验证项已显式记录。</li>
+              <li>工作树仍能通过项目标准入口恢复验证。</li>
+            </ol>
+          </div>
+          <div class="dense-card">
+            <h3>硬边界红线（4 禁） <span class="tag-pill risk">零容忍</span></h3>
+            <ul>
+              <li>不执行 <code>git add</code>、提交、推送、远端、许可证或分支保护（除非明确要求）。</li>
+              <li>不把占位命令、静态关键词或未执行检查报为成功。</li>
+              <li>不用结构评分替代真实测试、lint、类型检查或构建结果。</li>
+              <li>不在状态文件中存秘密、完整日志、大段代码或可推导事实。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sources" class="dense-section" aria-labelledby="sources-title">
+      <div class="dense-sec-head">
+        <h2 id="sources-title">技能文档与资产模板原文索引（20 份 · 同步本机技能目录）</h2>
+        <span>点击任意文件即弹出原文阅读器（Esc 或点击遮罩关闭）</span>
+      </div>
+      <div class="source-groups">
+        <div class='source-group'><h3>核心规则 (1)</h3><div class='source-list'><button class='source-btn' type='button' data-doc='SKILL.md'><span>SKILL.md</span></button></div></div>
+<div class='source-group'><h3>参考文档 (8)</h3><div class='source-list'><button class='source-btn' type='button' data-doc='references/default-workflow-and-stack.md'><span>references/default-workflow-and-stack.md</span><span class='tag-pill ok'>已更新</span></button><button class='source-btn' type='button' data-doc='references/capability-selection.md'><span>references/capability-selection.md</span></button><button class='source-btn' type='button' data-doc='references/context-and-file-rules.md'><span>references/context-and-file-rules.md</span></button><button class='source-btn' type='button' data-doc='references/feature-lifecycle.md'><span>references/feature-lifecycle.md</span></button><button class='source-btn' type='button' data-doc='references/verification-and-runtime.md'><span>references/verification-and-runtime.md</span></button><button class='source-btn' type='button' data-doc='references/project-memory.md'><span>references/project-memory.md</span></button><button class='source-btn' type='button' data-doc='references/mise-integration.md'><span>references/mise-integration.md</span></button><button class='source-btn' type='button' data-doc='references/evaluation.md'><span>references/evaluation.md</span></button></div></div>
+<div class='source-group'><h3>资产模板 (11)</h3><div class='source-list'><button class='source-btn' type='button' data-doc='assets/templates/AGENTS.md'><span>assets/templates/AGENTS.md</span></button><button class='source-btn' type='button' data-doc='assets/templates/AGENTS.external-tracker.md'><span>assets/templates/AGENTS.external-tracker.md</span></button><button class='source-btn' type='button' data-doc='assets/templates/AGENTS.module.md'><span>assets/templates/AGENTS.module.md</span></button><button class='source-btn' type='button' data-doc='assets/templates/ARCHITECTURE.md'><span>assets/templates/ARCHITECTURE.md</span></button><button class='source-btn' type='button' data-doc='assets/templates/mise.toml'><span>assets/templates/mise.toml</span></button><button class='source-btn' type='button' data-doc='assets/templates/feature_list.json'><span>assets/templates/feature_list.json</span></button><button class='source-btn' type='button' data-doc='assets/templates/feature-list.schema.json'><span>assets/templates/feature-list.schema.json</span></button><button class='source-btn' type='button' data-doc='assets/templates/progress.md'><span>assets/templates/progress.md</span></button><button class='source-btn' type='button' data-doc='assets/templates/session-handoff.md'><span>assets/templates/session-handoff.md</span></button><button class='source-btn' type='button' data-doc='assets/templates/ERRORS.md'><span>assets/templates/ERRORS.md</span></button><button class='source-btn' type='button' data-doc='assets/templates/DECISIONS.md'><span>assets/templates/DECISIONS.md</span></button></div></div>
+      </div>
+    </section>
+  </section>
+
+  <aside id="skill-panel" aria-labelledby="panel-title" hidden>
+    <div class="panel-actions">
+      <button class="control" id="copy-example" type="button" aria-live="polite">复制示例/命令</button>
+      <button id="panel-toggle" type="button">全部展开</button>
+      <button class="control" id="panel-close" type="button" aria-label="关闭说明">×</button>
+    </div>
+    <textarea id="copy-text" aria-label="示例命令" readonly hidden></textarea>
+    <h2 id="panel-title" tabindex="-1"></h2>
+    <div class="panel-tags" id="panel-tags"></div>
+    <div id="panel-body"></div>
+  </aside>
+</main>
+
+<dialog id="doc-modal" class="doc-modal" closedby="any" aria-labelledby="doc-modal-title">
+  <div class="doc-modal-wrap">
+    <div class="doc-modal-head">
+      <h2 id="doc-modal-title">文档原文</h2>
+      <button class="control" id="doc-modal-copy" type="button" aria-live="polite">复制全文</button>
+      <button class="control" id="doc-modal-close" type="button">关闭</button>
+    </div>
+    <pre class="doc-modal-body" id="doc-modal-body"></pre>
+  </div>
+</dialog>
+
+<script>
+const harnessNodes = [["0. 意图对齐", "强制前置 · 收敛 ≥95% 置信度", "Coordinator (主会话)", "gemini-4-neon · medium (仲裁 high)", "interview-me / idea-refine", "确认范围 + Out of scope", "新建项目进入需求阶段且范围未完全明确时｜存在方向发散或边界模糊时", "以「1 问 1 猜」逐轮收敛需求意图，必须得到用户明确 yes（含明确不做的 Out of scope 边界）后才允许启动 PRD 编写。", "确认目标用户与核心痛点｜明确排除范围 Out of scope｜获得明确 yes 再放行 1A", "请用 interview-me 对本次全栈 TS 新项目逐问对齐需求与 Out of scope，达到 ≥95% 置信度后再启动方案。", ["1A. 产品方案", "audit. 只读审计"], "SKILL.md", false], ["audit. 只读审计", "盘点现状 · 绝不写文件与跑业务命令", "Harness", "只读不写", "quick_validate --audit", "能力矩阵 + evidence_level", "接手旧仓库评估 Harness 成熟度｜需要输出改进顺序但禁止修改工作区时", "仅检查文件、工具元数据与既有任务入口，输出结构就绪 / 待人工核验 / 缺失 / 需合并 / 阻塞 / 不适用矩阵及 warnings，不安装依赖、不跑项目命令。", "检查生效 AGENTS.md 与清单｜运行 --audit --json｜按最低成本排改进序", "node <skill-dir>/scripts/quick_validate.mjs . --audit --json", ["cap-git. 仓库边界", "cap-state. 状态后端"], "references/capability-selection.md", false], ["cap-git. 仓库边界", "确认 Git 根、分支与未提交改动", "Harness", "--check git", "rev-parse / init -b main", "Git 根 / 模块作用域确认", "所有初始化、迁移或审计起点｜目录位于父仓库子目录时", "先运行 git rev-parse --show-toplevel；若在父仓库中则暂停根写入先确认是独立仓库还是父仓库模块，确认模块后追加 --allow-parent-worktree，不自动提交或建远端。", "检查 git status --short｜区分独立仓库与子模块｜保留未提交改动", "node <skill-dir>/scripts/quick_validate.mjs . --check git", ["cap-context. 上下文", "cap-state. 状态后端"], "references/capability-selection.md", false], ["cap-context. 上下文", "根与模块 AGENTS.md 分层导航", "Harness", "--check context", "AGENTS*.md 模板", "根 AGENTS.md + <mod>/AGENTS.md", "新建或迁移上下文入口｜区分全局硬规则与局部目录规则时", "根 AGENTS.md 只保留导航、全局约束、状态入口、验证命令与门禁；架构边界放 .agents/ARCHITECTURE.md，模块命令下沉到 <module>/AGENTS.md。", "选用 AGENTS.md 或 external-tracker 模板｜清理临时状态与大段代码｜核对作用域链接", "node <skill-dir>/scripts/quick_validate.mjs . --check context", ["cap-mise. 工具入口"], "references/context-and-file-rules.md", false], ["cap-state. 状态后端", "GitHub / Linear / .agents 三选一", "Harness", "--state-backend", "单一事实来源（禁双写）", "外平台工单 或 .agents 三文件", "启用 state 或 lifecycle 且未声明后端｜仓库同时存在外部声明与本地三文件时", "提供 GitHub Issues/Projects、Linear、本地 .agents/ 三文件三个互斥选项。选外部平台时不建 .agents/ 三文件，证据留档 PR/工单评论并标待人工核验。", "先确认唯一事实来源｜禁止双写冲突｜按所选后端生成 AGENTS 入口", "node <skill-dir>/scripts/quick_validate.mjs . --check state --state-backend linear", ["cap-lifecycle. 生命周期"], "references/capability-selection.md", false], ["1A. 产品方案", "产出 PRD、验收标准与质量门槛", "antigravity · 产品", "gemini-4-hydrogen · high", "spec-driven + constraint-driven", "docs/prd.md", "阶段 0 获得明确 yes 后｜需要建立可测试验收标准与质量约束时", "在 current worktree 只写 docs/prd.md 与更新工单验收条件，明确功能边界、验收准则和质量底线。", "按 spec-driven-development 拆解能力｜按需用 constraint-driven 定质量门槛｜写入 docs/prd.md", "请用 spec-driven-development 基于已确认需求编写 docs/prd.md 与验收标准。", ["1B. 技术方案", "1C. 设计方案"], "references/default-workflow-and-stack.md", false], ["1B. 技术方案", "TS/Effect 4.x 架构与契约骨架", "antigravity · 技术", "gemini-4-hydrogen · high", "api-design + source-driven + effect-ts", "docs/tech-spec.md + contracts + HEAD", "PRD 就绪后｜初始化 pnpm + Effect TS 4.x + oxlint + mise 骨架时", "查官方最新文档与 node_modules/effect/AGENTS.md，写 docs/tech-spec.md、初始化 workspace/packages/contracts/mise.toml，并确保 main 有首个可分叉 commit。", "锁定同版 Effect 4.x 与最新稳定 Node｜冻结 packages/contracts Schema｜提交 main 基线 commit", "请用 api-and-interface-design + source-driven-development 编写 docs/tech-spec.md 并初始化 contracts 与 mise.toml。", ["1C. 设计方案", "1E. 审定与拆单"], "references/default-workflow-and-stack.md", false], ["1C. 设计方案", "设计 Token、交互状态与视口标准", "antigravity · 设计", "gemini-4-neon · medium", "frontend-ui + modern-web / expo-ds", "docs/design-spec.md", "项目包含 Web 或 RN+Expo 界面时｜在生成静态原型与前端编码前", "只写 docs/design-spec.md，定义视觉 Token、组件规范、加载/空/错交互状态及移动端（如 412×915）与桌面端视口规范。", "确立排版色彩 Token｜定义所有交互状态｜对齐 Expo Web / 浏览器响应式标准", "请按 frontend-ui-engineering 与 modern-web-guidance 编写 docs/design-spec.md。", ["1D. 静态页面原型"], "references/default-workflow-and-stack.md", false], ["1D. 静态页面原型", "≥3 套差异化静态原型 · 人工定版", "antigravity · 原型", "gemini-4-hydrogen · high", "frontend-ui + gemini-frontend-design (+ visual-explainer)", "docs/prototypes/ (≥3套版本)", "项目包含 UI 时启用｜未定版前禁止启动 2B 前端业务编码", "依据 docs/design-spec.md 与 docs/prd.md 在 docs/prototypes/ 生成至少 3 个差异化静态视觉风格版本（支持目标视口交互演示与对比），交由用户人工确认选型或微调后再同步 design-spec.md。", "生成 ≥3 套高差异化静态 HTML 原型｜支持目标视口交互预览｜停在人工选型门禁确认后同步 design-spec.md", "请使用 gemini-frontend-design 在 docs/prototypes/ 生成 3 套差异化静态视觉原型，停在人工门禁供对比选型。", ["1E. 审定与拆单"], "references/default-workflow-and-stack.md", false], ["1E. 审定与拆单", "人工门禁确认三方案 + 拆分工单", "Coordinator (主会话)", "gemini-4-neon · medium (复杂 high)", "doubt-driven + planning + orchestration", "gate-create 过审 + 工单DAG", "1A/1B/1C 及（含 UI 时）1D 原型全部完成｜准备分叉 new-child 并行开发前", "通过 orca orchestration gate-create 确认三份方案与选定原型，核查 main 基线 commit 存在，再拆分子工单并准备 --spec-file。", "按需用 doubt-driven 审契约漏洞｜gate-create 获取人工确认｜拆单并同步状态后端", "请运行 planning-and-task-breakdown 拆分子工单，并通过 gate-create 确认方案冻结与 main 基线。", ["2A. 后端开发", "2B. 前端开发"], "references/default-workflow-and-stack.md", false], ["cap-mise. 工具入口", "mise 统一任务入口与 Node 版本锁定", "Harness", "--check mise", "nodejs.org 检查 + lockfile", "mise.toml (禁建 init.sh)", "初始化或迁移 npm scripts / Make 入口｜项目使用 Node.js 时", "从 nodejs.org/dist/index.json 取最新正式稳定版固定 Node；将项目所有实际命令委托到 mise.toml 并写明中文 description，用 mise tasks ls --local 核对。", "查询 Node 官方正式版｜委托原脚本并写中文 description｜运行 mise tasks ls --local 复核", "node <skill-dir>/scripts/quick_validate.mjs . --check mise", ["cap-verify. 验证契约"], "references/mise-integration.md", false], ["cap-lifecycle. 生命周期", "状态流转、按需读取与会话交接", "Harness", "--check lifecycle", "read_state --with-deps", ".agents/三文件 或 工单/PR", "多会话长周期推进｜状态较大需定向加载活动功能与依赖摘要时", "local 后端维护 feature_list.json / progress.md / session-handoff.md（停用 TASK.md）；github/linear 后端将交接与证据写入 PR 描述或工单评论。", "用 read_state --with-deps 恢复上下文｜按状态机迁移禁止跳验证｜会话结束刷新交接", "node <skill-dir>/scripts/read_state.mjs . --with-deps", ["gate-done. 完成门禁"], "references/feature-lifecycle.md", false], ["2A. 后端开发", "Effect Platform + SQL + Layer 单测", "codex · 后端", "gpt-6.2-astra · medium", "source-driven + incremental + tdd + effect-ts", "apps/server/** (禁改 contracts)", "1E 冻结契约且 main 基线就绪｜在独立 new-child worktree 中", "只写 apps/server/**，严禁修改前端目录与 packages/contracts/**；写 Effect 代码前必读 node_modules/effect/AGENTS.md，用 @effect/vitest 实跑单测、oxlint 与 tsc。", "读 node_modules/effect/AGENTS.md｜按红-绿-重构切片实现｜实跑 @effect/vitest + oxlint + tsc", "在 new-child worktree 按 --spec-file 开发 apps/server/**，禁改 contracts，完成后附实跑验证输出。", ["3. 联调 E2E"], "references/default-workflow-and-stack.md", false], ["2B. 前端开发", "client-runtime + Web / Expo 应用", "codex · 前端", "gpt-6.2-astra · medium", "incremental + tdd + expo-*", "client-runtime + mobile/web", "1E 选定原型且契约已冻结｜在独立 new-child worktree 中与 2A 并行", "只写 packages/client-runtime/** 与 apps/mobile/**（或 apps/web/**），禁改后端与 contracts；Expo 端采用 Managed + Expo Router + NativeWind，确保 Expo Web 可直接验。", "绑定 @effect/atom-react 与 contracts｜按选定原型实现 UI 与状态｜跑组件测试 + oxlint + tsc", "在 new-child worktree 按选定原型与 design-spec.md 实现前端与 client-runtime，完成后附测试与 typecheck 输出。", ["3. 联调 E2E"], "references/default-workflow-and-stack.md", false], ["spec-6. 6段派发契约", "Worker --spec-file 自包含职责模板", "Coordinator", "--spec-file", "orca worker-start", "角色/目标/边界/红线/验证/协作", "每次向 Orca Worker 派发新任务前（Worker 看不到历史对话）", "必须显式写全 6 段：1. 角色与必读基线；2. 唯一目标与交付物；3. Allowed/Forbidden 目录；4. 技术与质量红线；5. 必跑验证命令；6. ask 提问与 worker_done 协议。", "明确 Allowed/Forbidden 白名单｜写入禁改 contracts 与禁止 skip 测试红线｜单条 shell 并发启动", "请按 6 段式模板生成 2A/2B Worker 的 --spec-file，并用单条 shell 并发启动 new-child Worker。", ["2A. 后端开发", "2B. 前端开发"], "references/default-workflow-and-stack.md", false], ["cap-force. 覆盖保护", "--force 快照哈希与越界止损", "Harness", "仅显式授权", "force_guard.mjs", "SHA-256 快照 + 保护校验", "用户明确要求 --force 替换已有受管文件时", "仅覆盖清单内标为「覆盖」的精确路径，禁止覆盖父级 AGENTS.md、清单、锁文件与 CI；写前用 force_guard.mjs snapshot 留项目外临时快照，写后 verify 校验哈希。", "确认用户明确给出 --force｜运行 force_guard.mjs snapshot｜替换后运行 verify 核对哈希", "node <skill-dir>/scripts/force_guard.mjs snapshot . /tmp/guard.json --path package.json", ["audit. 只读审计"], "references/capability-selection.md", false], ["3. 联调 E2E", "合并前后端 · 全仓校验与真实联调", "codex · 联调/返修", "gpt-6.2-astra · med (卡点 sol/high)", "debugging + tdd", "全仓 tsc + oxlint + E2E", "2A 与 2B 均完成且经过集成｜收到 4A/4B 打回需要原地修复时", "合并前后端分支后执行全仓 tsc --noEmit、oxlint、全量单测与真实服务 E2E；遇故障按「复现 → 定位 → 最小修复 → 回归」闭环，小修用 low，复杂卡点升档 high。", "合并 2A/2B 到集成工作区｜跑全仓静态与 E2E 验证｜保存完整命令与退出码证据", "请用 debugging-and-error-recovery 对集成工作区运行全仓 typecheck、oxlint、全量测试与真实 E2E。", ["4A. 代码 Review", "4B. 视觉验收"], "references/default-workflow-and-stack.md", false], ["cap-verify. 验证契约", "verification 契约与执行证据等级", "Harness", "--run-verification", "verificationRun + inputs_sha256", "structural / executed 证据", "需要按功能验收条目运行真实命令并记录 inputs 指纹时", "功能对象声明 checks（argv 参数数组、criteria 序号、timeout_ms）与 manual_criteria；通过 --run-verification --json 实跑产出 verificationRun，不自动改写 done。", "核对 checks 与 manual_criteria 覆盖全集｜显式执行 --run-verification｜核对 inputs_sha256 后合并证据", "node <skill-dir>/scripts/quick_validate.mjs . --check verification --feature feat-001 --run-verification --json", ["gate-done. 完成门禁"], "references/verification-and-runtime.md", false], ["runtime-smoke. 启动验收", "doctor 环境检查与隔离 smoke", "Harness", "doctor + smoke", "隔离数据 + 健康探针", "进程/端口/资源清理记录", "任务要求实际启动服务或跑真实交互路径且原有任务缺失时", "启动前记录既有进程/端口；doctor 检查工具与配置（禁打秘密），smoke 用隔离数据拉起服务并验证关键成功与失败路径，结束时清理自建进程与临时资源。", "记录既有进程与端口｜隔离数据运行 smoke 探针｜交接说明资源归属与清理结果", "请先记录现有端口与进程，执行 doctor 与隔离 smoke，并在结束后关闭临时进程。", ["4B. 视觉验收"], "references/verification-and-runtime.md", false], ["mapped-eq. 等价映射", "保留既有文档/任务系统的 --map", "Harness", "--map <json>", "映射现有入口", "mapped · 待人工核验", "旧项目保留已有文档、Issue tracker 或 npm test 且暂不迁入模板时", "读取现有入口职责后在项目外临时 JSON 中通过 --map 传入 paths/summary（仅 verification 可带 argv），工具标为待人工核验并需另行核对真实内容与权限。", "盘点既有系统职责｜写入项目外 map.json｜传入 --map 并补充人工核验说明", "node <skill-dir>/scripts/quick_validate.mjs . --check verification --map /tmp/map.json", ["audit. 只读审计"], "references/capability-selection.md", false], ["4A. 代码 Review", "严格只读 diff · 五维与安全审计", "antigravity · Review", "claude-opus-5-5 · medium (安全 high)", "code-review + security (+ simplification)", "只读 diff → P0/P1/P2 清单", "第 3 步全仓检查与联调报告全部通过后（Coordinator 手动放行）", "在集成工作区严格只读审查 git diff，对照 docs/tech-spec.md、安全性与测试有效性，输出 P0/P1/P2 缺陷清单；禁止直接修改源码。", "对照 tech-spec 与 contracts 边界｜审计安全与断言有效性｜输出分级 P0/P1/P2 清单", "请用 code-review-and-quality + security-and-hardening 只读审查当前集成工作区 git diff，输出 P0/P1/P2。", ["loop-rework. 缺陷闭环", "gate-done. 完成门禁"], "references/default-workflow-and-stack.md", false], ["4B. 视觉验收", "真实浏览器按多视口走通主流程", "antigravity · 视觉", "gemini-4-neon · low (复杂 medium)", "orca-cli 浏览器 + frontend-ui + unslop", "手机+桌面截图 & console 0错", "第 3 步集成服务可访问后，与 4A 并行启动", "不改源码，使用 orca-cli 内置浏览器按目标视口（如手机 412×915 + 桌面）走通主流程，核对布局层级、状态反馈、零 AI slop 及 console/network 零报错。", "启动本地预览服务｜用 orca-cli 浏览器多视口走查｜核验截图与 console 零报错", "请用 orca-cli 内置浏览器在 412×915 与桌面视口走通主流程，核对交互、排版与控制台零报错。", ["loop-rework. 缺陷闭环", "gate-done. 完成门禁"], "references/default-workflow-and-stack.md", false], ["gate-done. 完成门禁", "6 项硬条件全部满足方可 done", "Coordinator", "硬门禁 (6项)", "behavior + cmd + sync", "全部 passed 方可标记 done", "准备向用户汇报完成或将功能标记为 done / 工单完成前", "必须同时满足：行为实现、全部验收条件覆盖、真实运行通过、命令/时间/commit 已记录、按所选后端同步状态、已知阻塞显式记录，且工作树可恢复验证。", "逐项核对 6 条门禁｜校验证据与时间/提交｜有失败或未运行项保持未完成", "请对照统一完成门禁 6 项核对当前所有检查结果、状态后端同步与未验证范围。", ["5. 合并收尾"], "SKILL.md", false], ["loop-rework. 缺陷闭环", "原地打回原 Worker 修复并重测", "Coordinator", "orca send", "send --to dispatch:<id>", "原 Worker 修复重测", "4A 发现 P0/P1 或 4B 发现 UI/控制台缺陷时", "Coordinator 不越界手改代码，通过 orca orchestration send --to dispatch:<codex_dispatch_id> 将精确缺陷打回原实现/联调 Worker 修复并重新跑完验证。", "汇总 4A/4B 缺陷定位｜send 打回原 dispatch｜重测通过后重新复审", "orca orchestration send --to dispatch:<codex_dispatch_id> --message \"修复 P0/P1 并复跑全部验证\"", ["3. 联调 E2E"], "references/default-workflow-and-stack.md", false], ["5. 合并收尾", "合入 main · 同步工单 · 释放 worktree", "Coordinator (主会话)", "gemini-4-neon · low", "git-workflow + docs-and-adrs + 后端收尾", "合入 main + 释放临时工作树", "4A 与 4B 均无阻塞缺陷且统一完成门禁通过后", "遵循约定式中文提交合入 main（或按要求推 PR），同步更新 Linear / GitHub / .agents 三文件状态、写入验证证据与决策/经验，并释放临时 worktree。", "约定式中文提交合入 main｜同步状态后端与交接证据｜清理并释放临时 worktree", "请用 git-workflow-and-versioning + documentation-and-adrs 合入 main、同步状态后端并释放临时 worktree。", ["cap-errors. 错误经验", "cap-decisions. 技术决策"], "references/default-workflow-and-stack.md", false], ["cap-errors. 错误经验", "只记已确认根因与最短避免规则", "Harness", "--check errors", "现象/根因/避免规则", ".agents/ERRORS.md", "修复真实复杂故障并验证通过后｜发现高频高代价踩坑需要防复发时", "仅记录已证实根因的跨任务复用经验（现象/根因/处理/验证/避免规则），不记瞬时失败、秘密或原始长日志；高频规则同步一行到对应 AGENTS.md。", "确认根因与修复已验证｜同因合并写入 ERRORS.md｜高频短规则同步 AGENTS.md", "node <skill-dir>/scripts/quick_validate.mjs . --check errors", ["cap-context. 上下文"], "references/project-memory.md", false], ["cap-decisions. 技术决策", "跨任务决策与高影响 ADR 分层沉淀", "Harness", "--check decisions", "单调编号 D0001 + ADR", ".agents/DECISIONS.md", "形成跨任务生效的技术约束或架构取舍时", "在 .agents/DECISIONS.md 用 D0001 单调编号记录背景/决策/后果（状态：已采纳/已取代/已废弃，不改写历史）；高影响论证走仓库 ADR 机制，并同步更新 AGENTS.md 导航。", "追加单调编号记录｜不改写历史状态条目｜同步更新 AGENTS.md 导航", "node <skill-dir>/scripts/quick_validate.mjs . --check decisions", ["cap-context. 上下文"], "references/project-memory.md", false], ["eval-reg. 维护者评测", "修改技能后的回归与隔离行为评测", "Maintainer", "evals/run.mjs", "behavioral.mjs prepare/grade", "确定性回归 + 隔离场景评分", "修改本技能脚本、参考文档或工作流路由后", "先跑 evals/run.mjs 做确定性回归；改动流程/路由时用 behavioral.mjs prepare/grade 在项目外新目录跑隔离 Agent 场景，人工核对执行记录后才能标通过。", "运行 evals/run.mjs 回归｜用 behavioral.mjs 准备隔离夹具｜人工审阅 Agent 记录再评分", "node <skill-dir>/evals/run.mjs", ["audit. 只读审计"], "references/evaluation.md", false]];
+const flowCols = [{"title": "1. 盘点与起点", "color": "#ffc43d", "sub": "意图 · 边界 · 审计", "icon": "<circle cx='12' cy='12' r='9'/><path d='m15.5 8.5-2 5-5 2 2-5z'/>"}, {"title": "2. 产品与基线", "color": "#b49aff", "sub": "1A PRD · 1B 骨架", "icon": "<path d='M4 5h16M4 12h10M4 19h16'/>"}, {"title": "3. 设计与原型", "color": "#b49aff", "sub": "1C Token · 1D 原型", "icon": "<path d='m5 16-1 4 4-1L20 7l-3-3zM15 6l3 3'/>"}, {"title": "4. 审定与拆单", "color": "#b49aff", "sub": "1E gate-create", "icon": "<path d='M9 11l3 3L22 4'/><path d='M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11'/>"}, {"title": "5. 并行实现", "color": "#71b2ff", "sub": "2A 后端 · 2B 前端", "icon": "<path d='M14 6a5 5 0 0 0-6 6L3 17a2 2 0 0 0 3 3l5-5a5 5 0 0 0 6-6l-3 3-2-2 3-3z'/>"}, {"title": "6. 联调与验证", "color": "#42dca5", "sub": "3 E2E · 契约支撑", "icon": "<path d='M9 3h6m-5 0v7l-5 9a1 1 0 0 0 1 2h12a1 1 0 0 0 1-2l-5-9V3M8 15h8'/>"}, {"title": "7. 双路审查", "color": "#ffa25d", "sub": "4A Review · 4B 视觉", "icon": "<path d='M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z'/><circle cx='12' cy='12' r='3'/>"}, {"title": "8. 完成门禁", "color": "#ffa25d", "sub": "6 项硬条件", "icon": "<path d='M14 4c3-2 6-2 7-1s1 4-1 7l-6 6-6-6zM8 10H4l-2 4 6 1m6 1v4l-4 2-1-6'/>"}, {"title": "9. 合并与沉淀", "color": "#52d7ed", "sub": "5 合入 · 长期记忆", "icon": "<path d='m12 3 8 4v5c0 4-4 7-8 9-4-2-8-5-8-9V7zM8 12l3 3 5-6'/>"}];
+const flowSlots = [["0. 意图对齐", 1, 1, "#ffc43d"], ["cap-git. 仓库边界", 1, 2, "#ffc43d"], ["audit. 只读审计", 1, 3, "#ffc43d"], ["1A. 产品方案", 2, 1, "#b49aff"], ["1B. 技术方案", 2, 2, "#b49aff"], ["1C. 设计方案", 3, 1, "#b49aff"], ["1D. 静态页面原型", 3, 2, "#b49aff"], ["1E. 审定与拆单", 4, 1, "#b49aff"], ["2A. 后端开发", 5, 1, "#71b2ff"], ["2B. 前端开发", 5, 2, "#71b2ff"], ["3. 联调 E2E", 6, 1, "#42dca5"], ["cap-verify. 验证契约", 6, 2, "#42dca5"], ["4A. 代码 Review", 7, 1, "#ffa25d"], ["4B. 视觉验收", 7, 2, "#ffa25d"], ["gate-done. 完成门禁", 8, 1, "#ffa25d"], ["5. 合并收尾", 9, 1, "#52d7ed"], ["cap-errors. 错误经验", 9, 2, "#52d7ed"], ["cap-decisions. 技术决策", 9, 3, "#52d7ed"]];
+const flowEdges = [{"from": "0. 意图对齐", "to": "1A. 产品方案", "route": "h", "kind": "main", "label": "yes"}, {"from": "cap-git. 仓库边界", "to": "1B. 技术方案", "route": "h", "kind": "main"}, {"from": "cap-git. 仓库边界", "to": "audit. 只读审计", "route": "v", "kind": "optional", "label": "只读报告"}, {"from": "1A. 产品方案", "to": "1B. 技术方案", "route": "v", "kind": "main"}, {"from": "1B. 技术方案", "to": "1C. 设计方案", "route": "h", "kind": "main", "label": "含 UI"}, {"from": "1C. 设计方案", "to": "1D. 静态页面原型", "route": "v", "kind": "main"}, {"from": "1D. 静态页面原型", "to": "1E. 审定与拆单", "route": "h", "kind": "main", "label": "定版"}, {"from": "1B. 技术方案", "to": "1E. 审定与拆单", "route": "bypass-bottom", "kind": "optional", "label": "无 UI 直达"}, {"from": "1E. 审定与拆单", "to": "2A. 后端开发", "route": "h", "kind": "parallel"}, {"from": "1E. 审定与拆单", "to": "2B. 前端开发", "route": "h", "kind": "parallel", "label": "并行"}, {"from": "2A. 后端开发", "to": "3. 联调 E2E", "route": "h", "kind": "parallel"}, {"from": "2B. 前端开发", "to": "3. 联调 E2E", "route": "h", "kind": "parallel"}, {"from": "cap-verify. 验证契约", "to": "3. 联调 E2E", "route": "v-up", "kind": "optional", "label": "契约"}, {"from": "3. 联调 E2E", "to": "4A. 代码 Review", "route": "h", "kind": "gate", "label": "放行"}, {"from": "3. 联调 E2E", "to": "4B. 视觉验收", "route": "h", "kind": "gate"}, {"from": "4A. 代码 Review", "to": "3. 联调 E2E", "route": "rework-top", "kind": "rework", "label": "缺陷 → send 打回返修"}, {"from": "4B. 视觉验收", "to": "3. 联调 E2E", "route": "rework-left-top", "kind": "rework"}, {"from": "4A. 代码 Review", "to": "gate-done. 完成门禁", "route": "h", "kind": "gate"}, {"from": "4B. 视觉验收", "to": "gate-done. 完成门禁", "route": "h", "kind": "gate"}, {"from": "gate-done. 完成门禁", "to": "5. 合并收尾", "route": "h", "kind": "main", "label": "全过"}, {"from": "5. 合并收尾", "to": "cap-errors. 错误经验", "route": "v", "kind": "optional"}, {"from": "5. 合并收尾", "to": "cap-decisions. 技术决策", "route": "right-arc", "kind": "optional"}];
+const extraNodes = [["cap-context. 上下文", "#ffc43d", "1. 盘点与起点"], ["cap-state. 状态后端", "#ffc43d", "1. 盘点与起点"], ["cap-mise. 工具入口", "#b49aff", "2. 产品与基线"], ["cap-lifecycle. 生命周期", "#b49aff", "4. 审定与拆单"], ["spec-6. 6段派发契约", "#71b2ff", "5. 并行实现"], ["cap-force. 覆盖保护", "#71b2ff", "5. 并行实现"], ["runtime-smoke. 启动验收", "#42dca5", "6. 联调与验证"], ["mapped-eq. 等价映射", "#42dca5", "6. 联调与验证"], ["loop-rework. 缺陷闭环", "#ffa25d", "7. 双路审查"], ["eval-reg. 维护者评测", "#52d7ed", "9. 合并与沉淀"]];
+const harnessDocs = {"SKILL.md": "---\nname: harness-project-scaffold\ndescription: 用于初始化、迁移或只读审计项目 Harness（AGENTS.md、mise.toml、GitHub/Linear/本地 .agents/ 状态后端、完成门禁与长期记忆）。日常功能开发不触发。\n---\n\n# Harness Project Scaffold\n\n按“核对现状 → 选择能力 → 最小修改 → 真实验证 → 留下证据”调和新旧项目。保留语言清单、锁文件、CI 和既有任务系统作为事实来源。\n\n## 核心规则\n\n- 读取目标目录及父级生效的 `AGENTS.md`，保留未提交改动和能力清单之外的文件。\n- 检查 Git 根、语言清单、锁文件、CI、mise、现有任务入口、状态文件、故障知识库和决策机制。\n- 初始化新项目时，技术栈默认采用 React + TypeScript + Effect（`effect`），lint 默认采用 Oxlint（`oxlint`）。逐项优先采用用户明确指定的选型，再沿用项目或工作区已有约定。创建应用脚手架时，将依赖写入项目清单，添加调用本地 `oxlint` 的 `lint` 脚本并接入 `mise run lint`。仅初始化 Harness 时，在项目上下文中记录选型；只读审计按实际文件报告已配置的工具。\n- 凡项目使用 Node.js，按[mise 集成的 Node.js 版本检查](references/mise-integration.md#nodejs-版本检查)查询官方最新稳定版。新项目固定该版本；已有项目在实施时同步升级项目运行时引用，只读审计报告差异。\n- 为 `git`、`context`、`state`、`verification`、`lifecycle`、`errors`、`decisions`、`mise` 分别标记 `跳过`、`新建`、`迁移`、`合并`、`覆盖` 或 `阻塞`。\n- **任务状态后端三选一（单一事实来源，不双写）**：提供 **GitHub（Issues / Projects）**、**Linear** 与 **本地文件（`.agents/` 状态三文件）** 三个选项。仅当选择本地文件时，使用 `.agents/feature_list.json`、`.agents/progress.md`、`.agents/session-handoff.md`，不再创建 `TASK.md`；选择 GitHub 或 Linear 时，由对应平台维护任务状态、验收条件与进度，单次验证证据与未合并交接随 PR 描述或工单评论留档，不在仓库内创建 `.agents/` 状态三文件。初始化未指定或存在双写冲突时，先向用户提供三项选择确认。见[任务状态后端选择](references/capability-selection.md#任务状态后端选择)。\n- 项目根保留 `AGENTS.md` 与 `mise.toml`；本技能新建的其他文档、本地状态（仅 `local` 后端）、归档和辅助脚本放入项目 `.agents/`，实施时按需创建目录。旧布局只读识别，迁移前按[文件布局](references/context-and-file-rules.md#项目文件布局与迁移)核对目标、冲突和调用方。\n- 初始化或迁移项目命令入口时，以 `mise run` 为统一入口。在项目根运行 `mise tasks ls --local` 查看所有可独立执行的项目命令及其中文用途，运行 `mise run <任务名>` 即可调用原实现。新增、改名或删除 npm scripts、Make 目标等命令时，同步更新 mise 任务。见[mise 集成](references/mise-integration.md#命令覆盖与说明)。\n- 初始化阶段只配置已确认的工具与任务，安装沿用已有授权；不新建 `init.sh`。\n- 只有实际运行成功的命令才能标记为“已验证”。\n- `.devcontainer/` 存在时原样保留。\n\n## 工作流\n\n1. 先区分只读审计与实施。只读审计仅检查现有文件、工具元数据和结构，不运行项目定义的命令，也不创建、修改、删除或安装内容；本次只输出矩阵与建议。实施时核对仓库边界、版本声明与未提交改动。\n2. 输出能力清单和每项证据；涉及 `state` / `lifecycle` 且用户未指定状态后端（或仓库同时存在外部工单系统与本地状态文件）时，先提供 **GitHub Issues / Projects**、**Linear**、**本地文件（`.agents/` 状态三文件）** 三个选项确认唯一事实来源；其余信息不足且会改变仓库边界或覆盖范围时再询问。\n3. 按任务读取对应参考：\n   - 能力选择、Git、覆盖和审计：[能力选择与审计](references/capability-selection.md)\n   - 根与模块上下文、每个文件的规则：[上下文与文件规则](references/context-and-file-rules.md)\n   - 功能状态、按需读取、归档和会话交接：[功能与生命周期](references/feature-lifecycle.md)\n   - 验证契约、证据等级、启动与收尾：[验证与运行环境](references/verification-and-runtime.md)\n   - 错误经验、技术决策和 ADR：[长期项目记忆](references/project-memory.md)\n   - 工具版本、任务入口与迁移：[mise 集成](references/mise-integration.md)\n   - 默认研发流与技术栈（仅新建全栈 TypeScript/React 项目且用户进入需求对齐/研发阶段时按需读取）：[默认工作流与技术栈](references/default-workflow-and-stack.md)\n4. 只修改能力清单内的文件；新建时使用 `assets/templates/`（含 `AGENTS.md`、`AGENTS.external-tracker.md`、`AGENTS.module.md`、`mise.toml`、`ARCHITECTURE.md` 等），已有文件按语义最小合并。\n5. 实施时运行本次能力对应的机械校验与真实检查；区分结构通过、命令执行和验收覆盖。只读审计使用 `--audit`，实际验证留待用户请求验证时执行。\n6. 报告修改文件、证据、警告、阻塞项、未执行的安装及下一步。初始化完成后，若用户明确进入全栈 TypeScript/React 新项目的业务需求对齐或研发阶段（且未另行指定技术栈或协作流），可按[默认工作流与技术栈](references/default-workflow-and-stack.md)建议启动 `interview-me` 及后续流程，但不自动建立调度系统。\n\n## 统一完成门禁\n\n完成标准只约束本次选择的能力。报告完成前：\n\n- 目标行为和约定范围已经实现。\n- 必要验证已在真实项目环境实际运行。\n- 命令、结果、时间及必要的提交标识已记录。\n- 已启用的状态机制与实际证据一致，交接可直接恢复工作。\n- 已知阻塞、风险和未验证项已经显式记录。\n- 工作树仍能通过项目记录的标准入口恢复验证。\n\n必需验证失败、未运行或受阻时，保持未完成。未启用的能力和无关工具不构成本次门禁；只读审计可在未运行产品测试时完成，但结论限于实际检查范围。\n\n## `--force` 覆盖规则\n\n已有文件默认跳过或最小合并。仅当用户请求中明确出现 `--force`，且文件在能力清单中标为 `覆盖` 时才可替换。写入前先按[覆盖保护细则](references/capability-selection.md#--force)核对目标、保存快照，覆盖后按同节验证。\n\n## 验证与只读审计\n\n解析真实 Node.js 可执行文件，为本次涉及的每项能力传一个 `--check`：\n\n```sh\n<resolved-node> <skill-dir>/scripts/quick_validate.mjs <project-dir> --check <capability> [--state-backend <local|github|linear>]\n```\n\n确认目标是父仓库模块后可追加 `--allow-parent-worktree`。`--state-backend` 可显式指定 `local`、`github` 或 `linear`（省略时按本地状态文件与 `AGENTS.md` 声明自动识别）；新建本地三文件严格检查结构，选用 `github` / `linear` 时核对 `AGENTS.md` 入口声明并标记 `待人工核验`；保留其他既有体系时按[能力选择与审计](references/capability-selection.md#等价机制映射)提供 `--map`，映射内容仍须人工核验。\n\n采用 `local` 后端且状态较大时，先读取当前或最近交接功能及前置摘要：\n\n```sh\n<resolved-node> <skill-dir>/scripts/read_state.mjs <project-dir> --with-deps\n```\n\n功能声明验证契约后，可显式执行其中的参数数组并输出运行证据：\n\n```sh\n<resolved-node> <skill-dir>/scripts/quick_validate.mjs <project-dir> \\\n  --check verification --feature <feature-id> --run-verification --json\n```\n\n运行前核对命令范围。检查器不自动改写功能状态；命令成功退出与验收充分性分别审查。\n\n只读审计不写文件：\n\n```sh\n<resolved-node> <skill-dir>/scripts/quick_validate.mjs <project-dir> --audit\n<resolved-node> <skill-dir>/scripts/quick_validate.mjs <project-dir> --audit --json\n```\n\n退出码：普通校验 `0` 为通过，`1` 为确定性错误，`2` 为外部工具阻塞；审计 `0` 仅代表报告成功生成。审计表与 JSON 均区分 `结构就绪`、`待人工核验`、`缺失`、`需合并`、`阻塞` 和 `不适用`，并显式输出证据等级（`evidence_level`）、验证执行等级（`verification_level`）与 warnings。审计始终不执行项目验证。\n\n修改本技能后，按[维护者评测](references/evaluation.md)运行回归。变更工作流程或能力路由时，另做隔离的 Agent 行为评测。\n\n## 边界\n\n- 不执行 `git add`、提交、推送、远端配置、许可证或分支保护，除非用户明确要求。\n- 不把占位命令、静态关键词或未执行的检查报告为成功。\n- 不用结构评分替代真实测试、lint、类型检查或构建结果。\n- 不在状态文件中保存秘密、完整日志、大段代码或可从仓库直接推导的事实。\n", "references/default-workflow-and-stack.md": "# 默认技术栈、多模型编排与全流程技能链\n\n本参考定义了通过 `harness-project-scaffold` 初始化新项目后的**默认研发工作流**，覆盖推荐技术栈（全栈 TypeScript + Effect TS）、Orca 多模型 `/orchestration` 编排方案，以及基于 `using-agent-skills` 的全流程技能链。\n\n> **适用边界**：\n> - 本文件仅在用户初始化**全栈 TypeScript / React（含 Web 或 RN + Expo）新项目**并确认采用默认方案、或进入后续设计/研发阶段时启用；不适用于已有技术栈项目、纯后端/CLI 或其他语言项目；\n> - 本技能自身不自动建立调度系统，多模型编排方案仅在用户明确启用 `/orchestration` 时作为操作参考；\n> - 只读审计与空目录基线探测仍严格遵守“不猜未声明语言、版本或验证命令，不自动安装宿主机依赖，不自动建立调度系统”的技能边界；\n> - 具体项目中只需按实际产品形态（Web / React Native + Expo 移动端 / 纯服务端）裁切对应模块即可。\n\n---\n\n## 一、默认推荐技术栈与 Monorepo 结构（参考 `t3code` 风格）\n\n当新建全栈 TypeScript 应用（含 Web 或 React Native + Expo 移动端）且用户未另行指定技术栈时，优先推荐以下架构：\n\n### 1.1 工具链与契约核心\n\n- **包管理与运行时**：`pnpm workspaces` + `mise` 管理 Node.js（按 [mise 集成](mise-integration.md#nodejs-版本检查) 固定最新官方正式版，`[settings] lockfile = true`）。\n- **核心范式（Effect TS 4.x）**：\n  - 全仓所有 `effect` 与 `@effect/*` 包严格锁定同一 `4.x` 主次版本（禁止混用 v3 旧包如 `@effect/schema` 或 v3 过渡 API）。\n  - **强制读源码/包内文档防错**：安装 `effect` 依赖后，必须在仓库 `AGENTS.md` 约定——任何 Agent 编写 Effect 代码前，先完整阅读 `node_modules/effect/AGENTS.md`，未覆盖部分检索 `node_modules/effect/src`（若环境中另装有 `effect-ts` 技能可叠加启用）。\n- **Lint、类型检查与测试**：\n  - Lint 默认使用 **Oxlint（`oxlint`）**，在根/包 `package.json` 添加调用本地 `oxlint` 的 `lint` 脚本并接入 `mise run lint`；\n  - 类型检查优先沿用标准 `tsc --noEmit`（降低冷门编译器工具链故障率）；\n  - 单元测试与集成测试统一使用 `Vitest` + `@effect/vitest`（`it.effect(...)` 直测 `Layer`）。\n\n### 1.2 分包职责与并发隔离目录\n\n```text\n<project-root>/\n├── AGENTS.md                   # 根上下文、任务状态源（Linear / GitHub / .agents/）与强制约束\n├── mise.toml                   # 统一任务入口（check / doctor / typecheck / test / lint / build）\n├── package.json / pnpm-workspace.yaml / tsconfig.base.json\n├── docs/                       # 方案文档（prd.md / tech-spec.md / design-spec.md / orchestration-playbook.md）\n├── packages/\n│   ├── contracts/              # effect/Schema 接口契约、状态机与 Schema.TaggedError（Phase 1 冻结；下游编码禁擅改）\n│   └── client-runtime/         # Effect HTTP/SSE 客户端、Session/Token 管理与 @effect/atom-react 状态原子\n└── apps/\n    ├── server/                 # @effect/platform-node + @effect/sql-sqlite-node（或对应 DB）+ Layer 依赖注入\n    └── mobile/ (或 web/)       # 前端应用（若为 RN + Expo：Expo Router + NativeWind + @effect/atom-react）\n```\n\n> **移动端（React Native + Expo）取舍原则**：默认取 `t3code` 的 Effect TS 内核，**不引入**强依赖本地原生编译的重型自定义模块（如 `uniwind` 主题生成、Nitro 原生模块、源码 fork 包等），优先使用标准 Managed Workflow + `Expo Router` + `NativeWind` + 跨端降级，确保在无本地 Android/iOS SDK 时也能先跑通 **Expo Web 浏览器手机视口（如 `412×915`）** 视觉验收。\n\n---\n\n## 二、默认多模型 Orca `/orchestration` 编排方案\n\n采用 **1 个 Coordinator + 按任务动态派发的 Supervised Workers**（按能力档位动态选用当前环境可用模型：关键架构/契约/Review 用高精度推理模型，常规编码/联调/视觉验收用高性价比中档或编码模型，遇卡点再按需升档）。\n\n### 2.1 角色、能力档位与工作区矩阵\n\n> 下表中的具体 `--model` 名称为示例档位，派发前按当前 Orca / 运行环境实际可用模型列表替换，不硬编码已下线或环境不存在的模型 ID。\n\n| 阶段 / 角色 | `--agent` | 能力档位（示例参考） | `--effort` | `--worktree` | 读写边界与核心交付 |\n| --- | --- | --- | --- | --- | --- |\n| **0. 总控 Coordinator** | 当前主会话 | 高精度推理档位（或当前会话） | — | `current`（`main`） | 管 Run/DAG/Gate、任务状态源同步、契约仲裁（`ask`）、分支合并与最终汇报；不直接写业务代码 |\n| **1A. 产品方案** | `antigravity` | 高精度推理档位 | — | `current` | 只写 `docs/prd.md` 及配合更新任务工单验收条件 |\n| **1B. 技术方案 & 基线骨架** | `antigravity` | 高精度推理档位 | — | `current` | 写 `docs/tech-spec.md`、初始化 workspace、`effect`、`oxlint`、`packages/contracts`、最小 `client-runtime` 样板与 `mise.toml` 入口，并**确保 `main` 有首个可分叉 commit** |\n| **1C. 设计方案** | `antigravity` | 高性价比多模态/设计档位 | — | `current` | 只写 `docs/design-spec.md`（设计 Token、组件规范、交互状态与视口规范） |\n| **1D. 静态页面原型（含 UI 时启用）** | `antigravity` | 高精度前端设计档位（如 `gemini-4-hydrogen-high`） | — | `current` | 依据 `docs/design-spec.md` 与 `docs/prd.md` 在 `docs/prototypes/` 生成 **至少 3 个差异化静态视觉风格版本**（支持目标视口交互演示与对比），交由用户人工确认选型或提出微调，未定版前不启动前端业务编码 |\n| **2A. 后端开发 & 单测** | `codex` | 强类型后端编码档位 | `medium` | `new-child` | **只写** `apps/server/**`；**禁改** 前端目录与 `packages/contracts/**`；自跑 `@effect/vitest`、`oxlint` 与 `tsc --noEmit` |\n| **2B. 前端开发 & 组件测试** | `codex` | 高性价比前端编码档位 | `medium` | `new-child` | **只写** `packages/client-runtime/**` 与 `apps/mobile/**`（或 `apps/web/**`）；**禁改** 后端目录与 `packages/contracts/**` |\n| **3. 联调 E2E & 返修** | `codex` | 高性价比编码档位（复杂卡点升档 `high`） | `medium`（小修 `low`） | `new-child` / 原 `dispatch` | 合并前后端后跑全仓 `typecheck`、`oxlint`、全量测试、真实服务 E2E 与构建检查；接收打回返修 |\n| **4A. 代码 Review** | `antigravity` | 高精度推理档位（Medium/High） | — | 集成工作区（只读） | **严格只读**审 `git diff`（对照 `docs/tech-spec.md`、安全与测试有效性），输出 `P0/P1/P2` 清单 |\n| **4B. 视觉验收** | `antigravity` | 高性价比多模态档位 | — | 集成工作区（本地服务） | **不改源码**，用 `orca-cli` 内置浏览器（手机视口 + 桌面端）走通主流程并核验截图与 `console` 零报错 |\n\n### 2.2 Worker `--spec-file` 6 段式职责编码模板\n\n每个派发的 Worker 看不到 Coordinator 历史对话，必须通过 `--spec-file` 注入自包含契约：\n\n1. **角色与必读基线**：声明角色、关联工单编号、必读文档（`AGENTS.md`、`docs/*`；涉及 Effect 代码必读 `node_modules/effect/AGENTS.md`）。\n2. **唯一目标与交付物**：明确本次产出范围与交付标准。\n3. **读写边界（`Allowed` / `Forbidden`）**：列出可修改目录白名单与严禁触碰的目录（**禁止前后端 Worker 擅改 `packages/contracts/**`**）。\n4. **技术与质量红线**：版本一致、禁止 `any` / 禁止 `@ts-ignore` / 禁止 skip 测试或削弱断言、禁止编造输出。\n5. **必跑验证命令与证据**：列出具体命令，要求汇报附真实命令、退出码与关键输出。\n6. **协作协议**：发现契约缺口或范围阻塞时调用 `orca orchestration ask` 向 Coordinator 提问；完成后回报 `worker_done`。\n\n### 2.3 核心编排纪律\n\n- **先 Commit 后分叉**：空仓库没有 `HEAD` 提交时无法创建 `--worktree new-child`，须在 Phase 1 方案确认后于 `main` 提交首个基线 commit。\n- **并发与门控**：同时启动多个独立 `new-child` Worker 时，在单条 shell 命令内后台并发执行 `worker-start --spec-file ...`；在方案冻结前用 `orca orchestration gate-create` 设置人工决策门。\n- **不盲目串联 `--deps`**：Task 退出成功即会解锁 `--deps` 下游（即使报告内含测试失败），因此 **编码/联调 → Review / 视觉验收** 由 Coordinator 读完报告确认全部通过后再手动启动。\n- **原地闭环返修**：Review 或视觉验收发现 `P0/P1` 或 UI 缺陷时，Coordinator 通过 `orca orchestration send --to dispatch:<codex_dispatch_id>` 打回原 Worker 修复并重测，不直接越界手改。\n\n---\n\n## 三、默认全流程技能链（基于 `using-agent-skills`）\n\n> 下表中标为“环境可选”的技术栈专项技能（如 `effect-ts`、`expo-*`），仅在当前运行环境已安装时加载；未安装时直接改读包内 `AGENTS.md` / 官方文档（配合 `source-driven-development`），不阻断流程或编造不存在的技能。\n\n| 阶段 | 负责方 | 技能链（按顺序） | 关键检查与输出 |\n| --- | --- | --- | --- |\n| **0. 意图对齐（强制前置）** | Coordinator | `interview-me`（方向发散时接 `idea-refine`） | 1 问 1 猜逐轮收敛至 ≥95% 置信度，获得明确 `yes`（含 `Out of scope`）后方可出 PRD |\n| **1A. 产品方案** | 产品 Worker（高精度推理） | `spec-driven-development` → `constraint-driven-development`（可选） | 产出 `docs/prd.md`、验收标准与质量门槛 |\n| **1B. 技术方案 & 骨架** | 技术 Worker（高精度推理） | `api-and-interface-design` + `source-driven-development` + 环境可选栈技能（`effect-ts`、`expo-overview` / `expo-project-structure`） | 查证官方最新文档/包内 `AGENTS.md`，产出 `docs/tech-spec.md` 与最小可编译契约骨架 |\n| **1C. 设计方案** | 设计 Worker（高性价比多模态） | 环境可选 `expo-design-system`（移动端按需）/ `frontend-ui-engineering` + `modern-web-guidance` | 产出 `docs/design-spec.md`（Token、布局、交互状态与响应式标准） |\n| **1D. 静态页面原型（含 UI 时启用）** | 原型 Worker（高精度前端设计档位，如 `gemini-4-hydrogen-high`） | `frontend-ui-engineering` + `gemini-frontend-design`（可选配 `visual-explainer` / `modern-web-guidance`） | 基于 `docs/design-spec.md` 在 `docs/prototypes/` 生成 **至少 3 套差异化静态原型**，停在人工门禁由用户选定版本或改稿后再同步 `docs/design-spec.md` |\n| **1E. 审定与拆单** | Coordinator | `doubt-driven-development`（可选审契约）→ `planning-and-task-breakdown` → 对应任务后端技能（`orca-linear` 等）+ `orchestration` | 过 `gate-create` 确认三份方案与选定原型、提交 `main` 基线并拆分工单与依赖 |\n| **2A / 2B. 并行编码 & 单测** | 后端 / 前端 Worker（编码档位） | `source-driven-development` + `incremental-implementation` + `test-driven-development` + 环境可选栈技能（`effect-ts`、`expo-router` / `expo-data-fetching` / `expo-native-ui`） | 在独立 `new-child` worktree 按红-绿-重构切片交付，实跑单测、`oxlint` 与 `tsc --noEmit` |\n| **3. 联调 E2E & 返修** | 测试/返修 Worker（编码档位） | `debugging-and-error-recovery` + `test-driven-development` | 合并分支跑真实服务联调与 E2E；遇故障按“复现 → 定位 → 最小修复 → 回归”执行 |\n| **4A. 代码 Review** | Review Worker（高精度推理） | `code-review-and-quality` + `security-and-hardening`（按需提示 `code-simplification`） | 五维只读审查 + 安全/测试有效性审计，输出 `P0/P1/P2` |\n| **4B. 视觉验收** | 视觉验收 Worker（多模态） | `orca-cli`（内置浏览器，未配置 Chrome DevTools MCP 时优先）+ `frontend-ui-engineering` + `unslop` | 按目标视口截图走通主流程，核查排版层级、状态反馈、零 slop 与控制台零报错 |\n| **5. 合并收尾** | Coordinator | `git-workflow-and-versioning` + `documentation-and-adrs` + 任务状态后端收尾（Linear / GitHub / 本地三文件） | 约定式中文提交合入 `main`、记录验证证据与工单状态、释放临时 worktree |\n", "references/capability-selection.md": "# 能力选择与审计\n\n## 核对现状\n\n读取目标目录及父级生效的 `AGENTS.md`，检查：\n\n- Git 根目录、当前分支和未提交改动\n- `package.json`、`pyproject.toml`、`go.mod`、`Cargo.toml`、Java 与 .NET 清单\n- 锁文件、工作区声明、CI、Makefile、脚本目录和已有任务入口\n- `.tool-versions`、`.node-version`、`.python-version`、`package.json#engines` 等版本声明\n- `mise.toml`、`.mise.toml`、`mise.lock` 与 `.mise.local.toml` 忽略规则\n- `AGENTS.md`、模块级上下文、架构文档和项目文档\n- `.agents/feature_list.json`、`.agents/progress.md`、`.agents/session-handoff.md`、旧 `TASK.md` 或外部任务系统\n- 故障知识库、`.agents/ERRORS.md`、`.agents/DECISIONS.md` 和 ADR\n\n实施新项目初始化时按 SKILL.md 的默认选型补足未指定项；审计空目录时将技术栈记为尚未配置。识别到工作区时分别判断仓库级与模块级作用域。\n\n## 能力清单\n\n为每项能力记录状态、证据、动作和目标文件：\n\n| 能力 | 目标结果 | 完成证据 | 机械检查 |\n|---|---|---|---|\n| `git` | 仓库或模块边界已经确认 | Git 根、分支、工作树状态 | `--check git` |\n| `context` | 根与模块规则按作用域生效 | `AGENTS.md` 导航、文件规则、验证入口 | `--check context` |\n| `state` | 任务状态有唯一事实来源且完成证据有效 | 所选后端：`github`（Issues/Projects）、`linear`（项目/工单）或 `local`（`.agents/feature_list.json`） | `--check state [--state-backend ...]` |\n| `verification` | 验收条件对应明确检查，执行范围可追溯 | 功能验证契约、真实命令结果或显式映射的已有入口 | `--check verification` |\n| `lifecycle` | 状态、进展与交接口径一致且可执行 | `local` 时核对 `.agents/` 三文件；`github` / `linear` 时核对 `AGENTS.md` 流程与工单/PR 留档约定 | `--check lifecycle [--state-backend ...]` |\n| `errors` | 只保留已验证且可复用的故障经验 | 等价知识库或结构有效的 `.agents/ERRORS.md` | `--check errors` |\n| `decisions` | 稳定决策与高影响 ADR 分层保存 | 等价机制、`.agents/DECISIONS.md` 或 ADR | `--check decisions` |\n| `mise` | 工具版本和真实任务由 mise 统一入口承载 | 有效配置、锁定设置、任务列表 | `--check mise` |\n\n动作只允许 `跳过`、`新建`、`迁移`、`合并`、`覆盖` 或 `阻塞`；`迁移` 仅用于已有入口或状态体系。\n\n## 任务状态后端选择\n\n涉及 `state` 或 `lifecycle` 能力时，在以下三种模式中**只选一种作为唯一事实来源**，禁止在仓库内与外部平台双写任务状态：\n\n| 选项 | `--state-backend` | 任务状态与验收条件 | 验证证据与未合并交接 | 仓库内状态文件 |\n|---|---|---|---|---|\n| **GitHub** | `github` | GitHub Issues / Projects | PR 描述、Issue 评论与 Draft PR | 不创建 `.agents/` 状态三文件；在 `AGENTS.md` 记录仓库 Issues/Projects 入口与编号引用约定 |\n| **Linear** | `linear` | Linear 项目与工单（如 `TEAM-123`） | PR 描述、工单评论与 Draft PR | 不创建 `.agents/` 状态三文件；在 `AGENTS.md` 记录 Linear 项目链接、工单前缀与同步规则 |\n| **本地文件** | `local` | `.agents/feature_list.json` | `.agents/progress.md` 与 `.agents/session-handoff.md` | 创建并维护 `.agents/` 状态三文件，不再创建 `TASK.md` |\n\n选择与收口规则：\n\n1. **明确指定优先**：用户已指定 `github`、`linear` 或本地文件时直接采用。\n2. **未指定先询问**：初始化项目或启用任务状态管理且现状无明确单一来源时，向用户列出上述三个选项并确认，再生成 `AGENTS.md` 与对应文件；不默认替用户强行创建 `.agents/` 状态三文件。\n3. **已有单一来源默认复用**：项目已配置 GitHub Issues、Linear 或 `.agents/` 状态三文件时，只读审计如实识别；实施时默认沿用，除非用户明确要求迁移或切换。\n4. **避免双写冲突**：若仓库同时存在外部平台声明与 `.agents/` 状态三文件，审计与校验必须提示双写风险；收口到单一来源列为 `迁移`，未经明确授权不删除旧状态文件。\n5. **诚实标注证据等级**：选择 `github` 或 `linear` 时，`quick_validate.mjs` 仅能校验 `AGENTS.md` 的声明与流程结构，状态与生命周期报告 `待人工核验`（`evidence_level: external`），实际工单状态、权限与验证留档须在线核对。\n\n## 能力扩展契约\n\n上述八项是核心能力边界。增加新能力时必须同时：\n\n1. 在 `SKILL.md` 的能力清单和触发描述中命名。\n2. 定义目标结果、适用条件、目标文件、禁止动作和完成证据。\n3. 在 `quick_validate.mjs` 中增加独立检查与审计矩阵项；无法机械验证的部分明确标记为人工证据。\n4. 增加至少一个成功用例、一个失败或越界用例。\n5. 更新受影响模板或参考文件，保持一层引用关系。\n\n缺少任一项时，新能力保持 `阻塞`，不得宣称已支持。\n\n只执行用户请求或实现目标确实缺失的能力。\n\n## 等价机制映射\n\n采用本技能模板时严格检查既定结构。保留已有文档、Issue tracker、任务系统或知识库时，先读取其内容，再将能力映射写入项目外的临时 JSON，通过 `--map <json-file>` 传入：\n\n```json\n{\n  \"context\": { \"paths\": [\"README.md\", \"docs/contributing.md\"], \"summary\": \"现有规则、验证入口和交接导航\" },\n  \"state\": { \"paths\": [\"docs/work-tracker.md\"], \"summary\": \"正式任务系统入口与当前状态查询方式\" },\n  \"verification\": { \"paths\": [\"package.json\"], \"summary\": \"保留现有 npm test 入口\", \"argv\": [\"npm\", \"test\"] }\n}\n```\n\n`context`、`state`、`verification`、`lifecycle`、`errors` 和 `decisions` 可映射。每项 `paths` 是项目内非空文件的相对路径，`summary` 说明职责；只有 `verification` 可带 `argv`。Git 边界和 mise 配置继续使用各自的实际检查。\n\n映射检查只确认路径存在且内容非空，报告 `待人工核验`，不能证明任务状态、权限或内容正确。外部系统通过仓库内导航文件建立映射，并另行核对真实状态。人工证据应说明检查了哪些职责、发现什么缺口；未核验内容保持未知。\n\n已有验证入口被显式映射且没有 mise 配置时，mise 为 `不适用`。只有采用 mise 或用户要求迁移时才创建配置。\n\n## Git 边界\n\n运行 `git rev-parse --show-toplevel`：\n\n- 失败：需要 Git 能力时运行 `git init -b main`。\n- 返回目标目录：复用现有仓库。\n- 返回父目录：暂停项目根文件写入，确认目标是独立仓库还是父仓库模块。确认模块后不创建嵌套仓库，Git 操作使用父仓库根。\n\n不自动创建提交、远端、许可证或分支保护。\n\n## 旧状态迁移\n\n默认目标采用[项目文件布局](context-and-file-rules.md#项目文件布局与迁移)；根目录既有三文件可兼容读取，但应在获准迁移时移入 `.agents/`，不能创建第二份并继续双写。\n\n采用本技能状态体系时，不再创建或更新 `TASK.md`。\n\n仓库已有 `TASK.md` 时：\n\n1. 读取其中仍有效的目标、剩余事项、风险、决策、验证和下一步。\n2. 将当前功能与完成条件迁入 `.agents/feature_list.json`。\n3. 将已有进展与验证尝试迁入 `.agents/progress.md`。\n4. 将阻塞、变更文件与下一步迁入 `.agents/session-handoff.md`。\n5. 更新 `AGENTS.md`，只路由到新的三个状态文件。\n6. 报告 `TASK.md` 已停止作为状态源；没有明确删除授权时保留原文件。\n\n已有 GitHub Issues、Linear 或其他外部系统时，优先将其作为唯一事实来源并在 `AGENTS.md` 中声明入口，不再额外维护本地三文件。若从本地三文件收口到 GitHub 或 Linear，先核对未完成项是否已同步到外部工单，获得删除授权后再移除 `.agents/feature_list.json`、`.agents/progress.md`、`.agents/session-handoff.md` 及对应状态检查脚本，并同步更新 `AGENTS.md` 与任务入口。仅当用户明确要求离线或本地落地状态时，才选用 `local` 三文件并用外部 ID 建立引用，避免复制完整历史。\n\n## `--force`\n\n只有用户请求中明确出现 `--force` 才进入覆盖模式。\n\n- 覆盖前读取目标文件并列出精确路径。\n- 只覆盖能力清单中标为 `覆盖` 的具体文件。\n- 禁止批量覆盖目录、未解析路径、父级 `AGENTS.md`、语言清单、锁文件、CI 或未授权文件。`--force` 不授权清空目录、删除旧文件或修改能力清单外的内容。\n- 父级 `AGENTS.md`、语言清单、锁文件、CI 和用户代码不接受隐式覆盖。\n- 覆盖前保存 `git status --short`，并记录所有既有脏文件、父级 `AGENTS.md`、语言清单、锁文件、CI、`.devcontainer/` 和其他未授权文件的 SHA-256。\n- 覆盖后重新运行对应检查，比较保护文件哈希，并报告被替换的文件与保护文件哈希核对结果。\n- 任何保护文件哈希变化或能力清单外新增、修改、删除都视为越界；停止完成声明并恢复前先请求用户授权。\n\n没有 `--force` 时，已有文件只能跳过或语义化合并。\n\n使用项目目录之外的新临时文件保存保护快照：\n\n```sh\n<resolved-node> <skill-dir>/scripts/force_guard.mjs snapshot <project-dir> <snapshot-file> \\\n  --path <dirty-or-protected-path> [--path <dirty-or-protected-path> ...]\n\n<resolved-node> <skill-dir>/scripts/force_guard.mjs verify <project-dir> <snapshot-file>\n```\n\n快照文件不得复用；验证完成后只清理由本次操作创建且路径已经核对的临时快照。\n\n## 只读审计\n\n审计模式只读取文件与工具元数据，不执行项目定义的验证命令，不创建、修改、删除、格式化或安装任何内容。用户另有实际验证请求时，单独按验证模式执行并报告范围。输出：\n\n- 仓库边界和识别出的技术栈\n- 每项能力的状态与证据\n- 建议的 `跳过`、`新建`、`合并`、`覆盖` 或 `阻塞`\n- 最低成本的改进顺序\n- 未执行的真实验证\n\n矩阵中 `结构就绪` 只表示机械检查通过；`verification_level: not-run` 表示未执行验证。保留各能力的 warnings，不能只输出一个“全部就绪”。审计退出码 `0` 仅表示报告生成成功，矩阵中的缺失或阻塞仍需处理。\n\n结构存在只说明结构可用。实际可靠性仍以真实 Agent 会话、测试结果和交接恢复效果为准。\n", "references/context-and-file-rules.md": "# 上下文与文件规则\n\n## 项目文件布局与迁移\n\n项目路径统一相对仓库根。默认输出布局：\n\n```text\nAGENTS.md\nmise.toml\n.agents/                      # 仅在启用本地状态或本地记忆/脚本能力时按需创建\n├── feature_list.json         # 仅选择 local 状态后端时\n├── progress.md               # 仅选择 local 状态后端时\n├── session-handoff.md        # 仅选择 local 状态后端时\n├── ERRORS.md                 # 启用错误经验能力时\n├── DECISIONS.md              # 启用决策能力时\n├── ARCHITECTURE.md           # 需要新建架构文档时\n├── feature-list.schema.json  # 仅 local 后端且项目确需独立 Schema 时\n├── scripts/                  # 新建的 Harness 辅助脚本\n└── archive/                  # 按需无损归档\n```\n\n只创建选中能力需要的内容。选择 `github` 或 `linear` 维护任务状态时，**不创建** `.agents/feature_list.json`、`.agents/progress.md`、`.agents/session-handoff.md`（若同时未启用 `ERRORS.md` 等本地记忆文件，则无需创建 `.agents/` 目录）。模板统一位于技能的 `assets/templates/`（含根/外部/模块三类 `AGENTS*.md`、`mise.toml`、`ARCHITECTURE.md`、`feature_list.json`、`progress.md`、`session-handoff.md`、`ERRORS.md`、`DECISIONS.md`），按以上目标路径落地；已有 `.agents/` 时合并需要的文件，保留其中的 skills、配置和用户内容。\n\n该布局约束本技能管理的产物。README、语言清单、锁文件、CI、应用源码及其脚本沿用项目或工具的路径；模块级 `AGENTS.md` 保留在实际模块根以维持作用域。已有 `docs/architecture.md`、ADR、领域词汇等机制可以复用，不为布局复制一份。需要新建Harness专用参考或ADR时，放入 `.agents/references/` 或 `.agents/adr/`。\n\n已有根目录文件属于旧布局。审计时检查并报告实际位置，列为迁移建议，不创建 `.agents/` 或移动文件。实施迁移时：\n\n1. 列出每个源、目标及能力，检查工作树、文件哈希与已有 `.agents/` 内容。\n2. 根与 `.agents/` 同名文件同时存在时，先核对差异及职责，报告冲突；不能静默选用、覆盖或合成两个状态源。\n3. 只迁移获准的受管文件，保留功能对象、历史时间、SHA、null和证据；先留可定位原文，再移动，避免维护两份副本。原始移交和业务文档不因本规则自动迁移。\n4. 更新根导航、当前交接、校验器、任务入口、CI及文档调用方；Markdown相对链接按迁移后文件位置重算。历史命令、日志和证据不做批量路径替换；当前验证契约或输入改变时，保留旧证据为历史并重新验证。\n5. 通过新入口验证状态、交接与链接，再核对受保护文件哈希。只读请求始终不执行这一步迁移。\n\n脚本兼容读取旧根目录文件并给出迁移提示；同名双份为冲突。兼容读取不表示已迁移，迁移后的唯一事实源位于 `.agents/`。\n\n## 根 `AGENTS.md`\n\n根文件只保存仓库级、稳定且高价值的信息：\n\n- 项目目标与技术栈概述\n- 常见任务到模块和文档的导航\n- 适用于整个仓库的强制约束\n- 已实际运行成功的开发、检查、测试和构建命令\n- 架构文档与模块级 `AGENTS.md` 入口\n- 状态、长期记忆和决策文件的读取与同步规则\n- 完成门禁与会话结束流程\n\n文件级细节、完整目录清单、配置中可直接读取的版本、临时状态、调试流水和重复说明不进入根上下文。\n\n采用本技能模板新建根 `AGENTS.md` 时包含以下职责；保留既有体系时核对等价内容，标题不必相同：\n\n1. 启动流程\n2. 工作与范围规则\n3. 文件规则\n4. 完成门禁\n5. 验证入口\n6. 会话结束流程\n7. 升级条件\n\n新建时：根 `AGENTS.md` 在 `local` 后端以 `assets/templates/AGENTS.md` 为参考，在 `github` / `linear` 后端以 `assets/templates/AGENTS.external-tracker.md` 为参考；模块级上下文以 `assets/templates/AGENTS.module.md` 为参考；`mise.toml` 与 `.agents/ARCHITECTURE.md` 分别参考 `assets/templates/mise.toml` 与 `assets/templates/ARCHITECTURE.md`。替换所有占位符，不要把未执行的命令写成已验证。\n\n## 文件职责\n\n| 文件 | 唯一职责 | 写入规则 |\n|---|---|---|\n| `AGENTS.md` | 稳定导航、全局约束、任务状态入口（GitHub / Linear / 本地三文件）与完成门禁 | 低频更新；不保存临时状态 |\n| `<module>/AGENTS.md` | 模块职责、命令和局部约束 | 只在存在真实模块边界时创建 |\n| `.agents/ARCHITECTURE.md` | 架构边界与不变量 | 只记录跨模块且长期有效的信息 |\n| `.agents/feature_list.json` | （仅 `local` 后端）功能状态、依赖、完成条件和当前有效证据的事实源 | 状态变化或重新验证时更新 |\n| `.agents/progress.md` | （仅 `local` 后端）当前快照与有效里程碑 | 追加必要进展，旧历史可无损归档并保留索引 |\n| `.agents/session-handoff.md` | （仅 `local` 后端）最新一次可执行的交接快照 | 会话结束时整体刷新；不积累历史 |\n| `.agents/ERRORS.md` | 已确认根因且可复用的错误经验 | 修复并验证后追加或合并 |\n| `.agents/DECISIONS.md` | 跨任务仍有效的技术决策 | 追加新决策；不改写历史 |\n| ADR | 高影响决策的完整论证 | 采用仓库现有机制 |\n| `mise.toml` | 工具版本与标准任务入口 | 只暴露真实存在或明确创建的底层能力 |\n| 语言清单与锁文件 | 项目依赖事实源 | 不搬入 mise，不由 Harness 重写 |\n| CI 配置 | 自动化验证事实源 | 迁移入口时同步更新调用方 |\n\n选择 `github` 或 `linear` 时，任务状态、进展和未合并交接直接维护在对应工单与 PR 中，不创建 `.agents/` 状态三文件；选择 `local` 三文件模型后停止更新旧 `TASK.md`。新建任务入口使用项目选定工具，不另建 `init.sh`。\n\n## 启动顺序\n\n要求 Agent 在编码前：\n\n1. 确认工作目录和仓库根。\n2. 完整读取当前作用域的 `AGENTS.md`。\n3. 按导航读取项目与架构文档。\n4. 按选定状态后端核对当前任务、前置依赖、阻塞与验收条件：\n   - `github`：查阅对应 GitHub Issue / Project 与相关 PR。\n   - `linear`：查阅对应 Linear 项目与工单状态及评论。\n   - `local`：通过只读视图或定向读取 `.agents/feature_list.json`、`.agents/progress.md` 当前快照与 `.agents/session-handoff.md` 的阻塞和下一步。\n5. 查看 `git status --short` 和近期提交。\n6. 修改前运行与本次任务相关的基线验证；失败时先记录基线状态。只读查询按需核验。\n\n## 分层上下文\n\n按作用域下沉信息：\n\n- 架构边界与不变量 → `.agents/ARCHITECTURE.md`\n- 模块职责、局部命令与约束 → `<module>/AGENTS.md`\n- 新建Harness操作流程和稳定参考资料 → `.agents/references/`；已有项目文档路径可复用\n- 简短长期决策 → `.agents/DECISIONS.md`\n- 完整高影响决策 → ADR\n\n模块级规则只约束其目录树。根文件负责导航与不可违反的全局约束。\n\n## 更新同步\n\n- `local` 后端：`.agents/feature_list.json` 状态变化后同步 `.agents/progress.md` 当前快照，会话结束时刷新 `.agents/session-handoff.md`。\n- `github` / `linear` 后端：任务状态与验收进度同步更新到对应 Issue / 工单，行为变化与验证结果同步写入 PR 描述或工单评论；不在仓库内双写状态文件。\n- `.agents/ERRORS.md` 中高频或高代价的最短避免规则同步到对应作用域的 `AGENTS.md`。\n- `.agents/DECISIONS.md` 或 ADR 改变稳定约束时，同步更新导航或强制规则。\n- mise 任务入口变化时，同步更新 `AGENTS.md`、CI、脚本和文档调用方。\n", "references/feature-lifecycle.md": "# 功能与生命周期\n\n## 状态后端分工\n\n任务状态按项目在初始化或迁移时选定的唯一后端维护，不跨端双写：\n\n- **`github`（GitHub Issues / Projects）**：Issue/Project 维护任务状态、依赖、阻塞与验收条件；验证证据随 PR 描述与 Issue 评论留档；未合并半成品交接写在 Issue 评论或 Draft PR。不创建 `.agents/` 状态三文件。\n- **`linear`（Linear）**：Linear 项目与工单维护任务状态、依赖、阻塞与验收条件；验证证据随 PR 描述与工单评论留档；未合并半成品交接写在工单评论或 Draft PR。不创建 `.agents/` 状态三文件。\n- **`local`（本地 `.agents/` 三文件）**：适用下文三文件模型，仅在用户选择本地文件维护任务状态时启用。\n\n## 三文件模型（仅 `local` 后端）\n\n本技能本地状态文件位于项目 `.agents/`，仅在选择 `local` 后端并实施状态能力时创建目录；旧位置与冲突按[文件布局](context-and-file-rules.md#项目文件布局与迁移)处理。使用三个互补状态文件：\n\n- `.agents/feature_list.json`：当前功能状态的唯一事实源。\n- `.agents/progress.md`：追加式会话历程，保存进展、验证尝试和阶段变化。\n- `.agents/session-handoff.md`：最新交接快照，保存下一会话立即需要的信息。\n\n三者不得分别维护互相冲突的功能状态。发现冲突时，以代码、Git 状态和真实验证重新核对，再修正三个文件。\n\n## `.agents/feature_list.json`\n\n顶层结构：\n\n```json\n{\n  \"schema_version\": 1,\n  \"features\": []\n}\n```\n\n每个功能包含：\n\n- `id`：`feat-数字` 格式的唯一 ID。\n- `name`：简短名称。\n- `description`：目标行为和范围。\n- `dependencies`：必须先完成的功能 ID。\n- `status`：`not-started`、`in-progress`、`blocked` 或 `done`。\n- `acceptance_criteria`：可验证的完成条件数组。\n- `owner`：可选，多 Agent 并行时必填。\n- `scope`：可选，多 Agent 并行时必填且必须互斥。\n- `blocker`：阻塞时填写。\n- `evidence`：当前有效的成功验证快照。\n- `verification`：可选，预先声明检查、完成条件覆盖关系和输入文件，见[验证与运行环境](verification-and-runtime.md)。\n\n默认只允许一个 `in-progress` 功能。多个活动功能只在显式多 Agent 协作时允许，并要求不同 `owner` 与互斥 `scope`。\n\n`dependencies` 是必须完成的前置，`in-progress` 和 `done` 功能不能引用尚未完成的前置。前置重新打开时，核对受影响功能的状态与证据，不能机械沿用旧完成结论。`scope` 使用项目内相对文件或目录路径；规范化后父子目录也算重叠，不使用 glob。\n\n`evidence` 保存最近一次覆盖全部完成门禁的成功结果，不保存所有历史尝试：\n\n```json\n{\n  \"verified_at\": \"2026-07-24T15:30:00+08:00\",\n  \"commit\": \"a1b2c3d\",\n  \"checks\": [\n    {\n      \"command\": \"mise run check\",\n      \"result\": \"passed\",\n      \"summary\": \"lint、typecheck、tests 和 build 全部通过\"\n    }\n  ]\n}\n```\n\n旧失败、调试过程和已失效证据写入 `.agents/progress.md`。功能重新修改时把状态改回 `in-progress`，清空或更新旧证据。\n\n时间使用含时区的有效 ISO 8601 字符串。`commit` 为十六进制提交标识；未提交时使用 `null`，并另留输入指纹或可定位快照。检查器验证字段与契约的一致性，不能追溯证明手填证据真实。\n\n## 按需读取与历史归档\n\n状态较大时先使用只读视图：\n\n```sh\n<resolved-node> <skill-dir>/scripts/read_state.mjs <project-dir> --with-deps\n<resolved-node> <skill-dir>/scripts/read_state.mjs <project-dir> --feature feat-012 --with-deps\n```\n\n视图输出当前活动功能；无活动功能时显示最近交接所指功能，同时列出可启动功能。前置只输出简要状态；需要复核证据或变更依赖时再定向读取原记录。状态查询不能代替状态校验。\n\n`.agents/feature_list.json` 保留功能、依赖和有效证据；发布、审查或合并等操作通常记录为对应功能的里程碑，已有项目另有粒度约定时沿用。避免将每次读取或状态查询都建立为新功能。\n\n`.agents/progress.md` 保持简短当前快照和近期里程碑。确因文件增长影响恢复时，可将旧会话记录逐字移入项目约定的归档文件（新建时默认 `.agents/archive/`），在原位置保留可定位链接；移动前后核对内容与链接，保留原日期和证据。归档不改写历史结论，不移动未解决风险或唯一下一步，不自动拆分功能事实源。\n\n## 状态转换\n\n- `not-started → in-progress`：依赖已完成，范围与完成条件明确。\n- `in-progress → blocked`：存在无法在当前权限和信息下解决的阻塞，填写 `blocker`。\n- `blocked → in-progress`：阻塞解除，记录解除证据。\n- `in-progress → done`：全部完成条件满足，真实验证成功并记录结构化证据。\n- `done → in-progress`：功能重新修改或旧证据失效。\n\n禁止跳过验证直接进入 `done`。\n\n## `.agents/progress.md`\n\n维护一个当前快照和追加式会话日志：\n\n- 当前活动功能与状态\n- 本阶段完成内容\n- 当前工作和阻塞\n- 修改文件\n- 运行过的验证及结果\n- 下一步行动\n\n保留失败尝试的简短结论，不保存完整日志。新会话追加有效里程碑；旧历史可按上述规则无损归档，纠错时追加说明。\n\n## `.agents/session-handoff.md`\n\n每次会话结束时刷新：\n\n- 当前目标、活动功能、分支或提交\n- 本次完成内容\n- 当前有效验证证据\n- 修改文件\n- 已作决策\n- 阻塞与风险\n- 下一会话启动步骤\n- 唯一推荐下一步\n\n该文件只保存最新交接。历史由 `.agents/progress.md` 和 Git 保留。\n\n## 统一完成门禁\n\n功能只有同时满足以下条件才能标记完成（`done` 或外部工单完成状态）：\n\n- 目标行为已实现。\n- 所有验收条件已满足。\n- 所需的项目验证任务已实际运行成功，验收覆盖关系经过核对。\n- 状态与验证证据已按选定后端同步：\n  - `local`：`evidence.checks` 覆盖当前完成门禁且均为 `passed`，`.agents/progress.md` 已记录结果，`.agents/session-handoff.md` 已刷新。\n  - `github` / `linear`：对应 Issue / 工单状态已更新，PR 描述或工单评论已记录实际命令、结果、时间与未验证范围。\n- 已知阻塞、风险和未验证项已显式记录。\n\n验证未运行、失败或被外部工具阻塞时，保持未完成或阻塞状态。\n\n仅审计或修改其他能力时，不为了满足模板而创建状态文件。已启用 `local` 三文件模型的项目按其约定更新状态；选用 `github`、`linear` 或其他等价机制的项目只同步对应外部事实源与 PR/工单交接。\n\n## 会话结束\n\n1. 按选定后端同步状态与验证证据：\n   - `local`：更新 `.agents/feature_list.json`，追加 `.agents/progress.md` 记录，刷新 `.agents/session-handoff.md`。\n   - `github` / `linear`：更新对应 Issue / 工单状态与进展说明，补齐 PR 描述或 Draft PR / 评论中的交接信息。\n2. 将稳定决策和已验证错误经验迁入长期文件（若已启用）。\n3. 运行相关校验和项目验证（`local` 含 `state` 与 `lifecycle` 机械校验）。\n4. 查看 `git status --short`，报告未提交改动和下一步。\n", "references/verification-and-runtime.md": "# 验证与运行环境\n\n## 证据等级\n\n分别回答三个问题：入口是否存在、命令是否成功执行、验收条件是否充分覆盖。\n\n| 等级 | 可以证明 | 仍需核对 |\n|---|---|---|\n| `structural` / `结构就绪` | 文件、字段和可发现入口符合机械约定 | 命令运行结果、实际行为 |\n| `mapped` / `待人工核验` | 显式映射的文件存在且非空 | 等价职责、内容与状态一致性 |\n| `verificationLevel: not-run` | 尚未运行验证 | 全部运行结果 |\n| `verificationLevel: executed` | 本次声明的命令均成功退出 | 断言是否充分、人工条件、运行环境限制 |\n| `failed` / `blocked` | 已发生失败或外部工具阻塞 | 修复或解除阻塞后重新验证 |\n\n`mise run check` 的含义由项目定义；有的项目只在其中校验 Harness。记录它实际覆盖的范围，产品门禁另列所需 lint、类型检查、测试、构建或运行验收。按任务风险选择检查，不要求文档改动启动应用全套验证。\n\n## 功能验证契约\n\n旧版 `schema_version: 1` 状态记录继续可读，不要求批量迁移历史。新功能或重新验收时，在功能对象中可增加 `verification`，预先列出检查及覆盖关系：\n\n```json\n{\n  \"verification\": {\n    \"checks\": [\n      { \"id\": \"api-flow\", \"kind\": \"test\", \"argv\": [\"mise\", \"run\", \"test\"], \"criteria\": [1], \"timeout_ms\": 120000 }\n    ],\n    \"manual_criteria\": [2],\n    \"inputs\": [\"package.json\", \"pnpm-lock.yaml\", \"src/api.ts\"]\n  }\n}\n```\n\n- `checks` 至少一项，id 唯一；`kind` 为 `harness`、`static`、`test`、`build` 或 `runtime`。\n- `argv` 是直接传给进程的参数数组，不由 shell 展开。需要 shell 的已有任务可通过项目任务入口调用；运行前仍须核对授权和副作用。\n- `criteria` 引用 `acceptance_criteria` 中从 1 开始的序号。自动检查与 `manual_criteria` 合起来必须覆盖全部条件，覆盖关系的合理性仍由审查确认。\n- `timeout_ms` 默认 120000，范围 1 到 600000。超时或非零退出为失败；外部可执行文件缺失为阻塞。\n- `inputs` 可选，列出项目内的实际文件，包含配置、锁文件、实现和相关测试。运行器记录这些文件的聚合 SHA-256，输入在运行期间变化时拒绝生成成功快照。指纹只覆盖所列文件。\n\n通过 `--feature <id> --check verification --run-verification --json` 显式执行。没有 `--feature` 时选择唯一 `in-progress` 功能；多个活动功能必须指定对象。审计模式始终忽略执行请求。\n\n输出中的 `evidence.verificationRun` 包含时间、Git HEAD、工作树是否脏、可选输入指纹、每项检查的参数、种类、退出码、耗时与简短结论。运行器不写状态文件，也不直接改成 `done`。核对验收后，才将本次成功结果合并到功能证据（在未提交/脏工作树下记录 `commit: null` 时，可一并写入 `evidence.inputs_sha256` 或 `evidence.source` 以便追溯）。\n\n采用契约的 `done` 功能，每个必需检查在 `evidence.checks` 中恰好出现一次，id、kind、argv 匹配，`exit_code` 为 0、`result` 为 `passed`，并保留原有 command、summary 字段。人工条件在 `evidence.manual_reviews` 中记录 criterion、reviewer、summary；不能编造核验人或把未执行的检查填成完成。\n\n现有手工证据只能做字段一致性检查，不能由检查器追溯证明命令曾执行。含时区的有效时间、提交标识格式检查也不等于验证提交存在或证据仍适用于当前代码。脏工作树需要补充范围充分的输入指纹或可定位产物，单独记录 HEAD 不足以描述未提交代码。\n\n## 启动与运行验收\n\n目标包含启动或真实交互时，复用现有能力；确有缺口且在范围内时才增加任务，例如：\n\n- `doctor`：核对实际工具版本、必需配置是否存在、数据库或外部服务是否可用；输出缺失项的处理方式，不输出秘密值。\n- `smoke`：用隔离数据启动应用，等待明确健康条件，验证一条关键路径与必要失败路径。\n\n启动前记录既有进程、端口与用户数据。记录本次启动方式、健康信号、日志或失败产物的位置，以及本次创建资源的归属。结束时关闭自己的进程与临时资源，保留用户原有资源；服务仍需运行时在交接中说明原因和停止方式。\n\n只检查了配置或只启动了进程时，分别报告实际结果。命令级结果、服务健康、业务行为和环境限制不能互相替代。\n", "references/project-memory.md": "# 长期项目记忆\n\n新建的错误经验、决策和架构文档位于项目 `.agents/`；新ADR默认 `.agents/adr/`，已有等价文档或外部系统时复用。只有用户明确请求或已经产生可复用内容时才创建对应文件；允许空文件只有用途说明，不编造历史。\n\n## `.agents/ERRORS.md`\n\n只记录已经确认根因、具有跨任务复用价值的错误。\n\n不记录：\n\n- 瞬时命令失败\n- 输入错误\n- 未验证猜测\n- 原始长日志\n- 秘密信息\n- 只影响当前会话的临时状态\n\n相同根因合并为一条。使用：\n\n```markdown\n# 错误经验\n\n## YYYY-MM-DD · 简述\n\n### 现象\n\n### 根因\n\n### 处理\n\n### 验证\n\n### 避免规则\n```\n\n修复并验证通过后再写入。规则高频适用或缺失会导致高代价错误时，将最短可执行规则同步到对应作用域的 `AGENTS.md`，诊断细节留在 `.agents/ERRORS.md`。\n\n## `.agents/DECISIONS.md`\n\n只记录跨任务仍有效、会约束后续实现的技术决策。会话内临时选择留在 `.agents/progress.md` 或 `.agents/session-handoff.md`；需要完整备选方案、论证和独立生命周期的高影响决策使用仓库现有 ADR 机制。\n\n```markdown\n# 技术决策\n\n## D0001 · 简述\n\n### 日期\n\n### 状态\n\n### 背景\n\n### 决策\n\n### 后果\n```\n\n编号单调递增；状态使用 `已采纳`、`已取代` 或 `已废弃`。决策变化时追加新记录并更新旧记录状态，不改写历史。\n\n稳定决策进入 `.agents/DECISIONS.md` 后，在 `.agents/progress.md` 和 `.agents/session-handoff.md` 中压缩为链接或一句摘要。\n\n## 记忆边界\n\n- 仓库中可直接推导的事实不重复写入长期记忆。\n- 临时状态进入会话文件，稳定约束进入上下文或决策文件。\n- 验证证据按职责写入状态文件，不复制完整 CI 日志。\n- 任何记录都不得包含令牌、密码、私钥或未脱敏个人数据。\n", "references/mise-integration.md": "# mise 集成\n\n初始化或迁移任务入口时，使用 mise 统一提供项目命令。保留 npm scripts、Make 等原有实现和调用方，由 mise 委托执行。仅审计或修改其他能力时，记录入口现状及缺口。\n\n## 事实来源\n\n- mise 管理 Node.js、Python、Go、pnpm、uv 等开发工具及标准任务入口。\n- `package.json`、`pyproject.toml`、`go.mod` 等语言清单和锁文件继续管理项目依赖。\n- Node.js 按下节解析目标版本。其他工具继续复用项目已有声明。\n- 版本缺失且会影响配置时再询问；空目录不猜测版本。\n\n## Node.js 版本检查\n\n1. 项目已使用 Node.js 或本次明确要生成 Node.js 项目时执行。仅技能自身的校验脚本依赖 Node.js 时跳过。\n2. 每次从 [Node.js 官方发布索引](https://nodejs.org/dist/index.json) 读取版本，仅保留匹配 `^v[0-9]+\\.[0-9]+\\.[0-9]+$` 的正式版本，按主、次、补丁号的整数值取最大，再去掉前缀 v。Current 正式版也参与比较。来源不可用或无有效记录时，报告版本检查受阻并保留现有声明。\n3. 盘点项目实际选择运行时的位置，包括 mise 配置和锁定结果、.node-version、.nvmrc、.tool-versions、Volta、CI 默认任务与容器镜像。区分运行时固定值和对外兼容范围，记录各位置的当前值及本次目标。只读审计在此报告缺失、漂移或已对齐，随后结束本项检查。\n4. 实施时在项目采用的版本管理入口固定精确目标版本，最小合并已有配置并同步选择同一运行时的其他引用。保留镜像变体、架构等设置；有运行时锁文件时用其所属工具刷新并核对差异。保留仍适用的 engines 兼容范围和多版本支持矩阵；若约束排斥目标，核实支持契约，明确冲突后再调整。已有引用全部对齐时跳过写入。\n5. 回读各声明和锁定结果，并在项目实际入口核对 node --version，运行现有的相关验证。区分配置已更新、运行时已验证与仍需安装的情况；宿主机安装沿用下文授权边界。\n\n## 配置规则\n\n- 优先最小合并现有 `mise.toml`；新建时参考 `assets/templates/mise.toml` 并启用 `[settings] lockfile = true`。`mise fmt --check` 风格差异在既有项目中仅作提示，不强制重写用户既有排版。\n- 只暴露底层已存在或本次明确创建的任务。\n- 常用入口为 `setup`、`dev`、`check`、`test`、`lint`、`build`，无需凑齐。\n- `check` 的覆盖范围以项目事实为准，明确它包含 Harness 校验还是应用质量检查；功能验证契约列出全部必需任务，不能由一个入口名称推断验收通过。\n- 多语言且互不依赖的任务可并行；存在前置关系时显式串行。\n- 新建Harness辅助脚本放入 `.agents/scripts/`，`mise.toml` 只保留入口；应用脚本继续复用项目现有路径。复杂分支、错误处理或独立测试留在对应脚本实现中。\n- Git 忽略 `.mise.local.toml` 和已确认的本地密钥文件；不猜测密钥文件名，不忽略 `.env.example`。\n\n## 命令覆盖与说明\n\n采用 mise 时，`mise.toml` 是项目操作命令的统一发现与执行入口，覆盖全部实际可用且用途不同的命令，让使用者无需分别到 mise、npm/pnpm 或其他任务系统中查找。\n\n- 盘点根目录与工作区模块的语言清单、既有任务系统、脚本、CI 和文档，按实际用途逐项对应到 mise 任务；不能只覆盖常用命令或验证命令。已有综合任务包含某一步，不代表该步骤需要独立使用时已有入口。\n- 每个任务填写清晰的中文 `description`，说明操作对象和用途；有关键前置、写入或清理行为时一并说明。名称或英文工具名不能替代说明。\n- 同一用途保留一个规范任务名；用途或作用域不同的命令分别命名。mise 可委托 `package.json` scripts 等既有实现，保留底层实现及兼容入口不算重复，也不必复制命令逻辑。内部钩子和仅供任务调用的辅助步骤保留在实现层，需要独立操作时再提供入口。\n- 审计逐项报告已覆盖、缺失、重复和说明不清的命令，并列出内部步骤的排除依据。现有机械检查通过只证明配置结构，不能证明命令覆盖完整或中文说明准确；这两项仍需语义核对。只读审计保持不执行项目命令、不修改项目。\n\n### 查看命令及用途\n\n使用 mise 内置的 `mise tasks ls --local` 列出项目任务及其中文说明。列表直接读取各任务的 `description`。项目未定义默认任务时，在交互终端直接运行 `mise run` 可使用原生任务选择器。\n\n例如，项目已有 npm 脚本 `docs:build` 时，可在根 `mise.toml` 中写：\n\n```toml\n[tasks.\"docs:build\"]\ndescription = \"将文档站点构建为静态文件\"\nrun = \"npm run docs:build\"\n```\n\n项目使用 pnpm、Yarn 或其他任务系统时，按原包管理器、工作目录和参数约定调用。工作区子包的同名任务可按模块命名，例如 `web:build` 与 `api:build`。\n\n实施后从项目根运行 `mise tasks ls --local`，将输出逐项与命令盘点对照，核对每个名称及中文用途；再用 `mise run <任务名>` 运行一个可安全执行的委托任务，核对其行为。只读审计只检查配置、映射与说明，并将运行效果标为未验证。\n\n## 标准验证入口\n\n项目存在 `check` 任务时，根 `AGENTS.md` 记录：\n\n```sh\nmise run check\n```\n\n按需记录独立任务：\n\n```sh\nmise run test\nmise run lint\nmise run build\n```\n\n不创建 `init.sh`。不能用提示性 `echo`、不存在的任务或未运行命令充当验证证据。\n\n## 入口迁移\n\n迁移 Makefile、package scripts 或其他任务入口时：\n\n1. 盘点全部调用方，包括 CI、文档和脚本。\n2. 让 mise 先覆盖已有能力。\n3. 实际运行 mise 入口并记录结果。\n4. 更新调用方。\n5. 仍有引用时保留旧入口。\n6. 只有用户明确要求且引用清零后才删除旧入口。\n\n## 安装边界\n\n初始化阶段不安装宿主机依赖。只有用户明确要求完成本地安装时，才运行 `mise install` 和语言包管理器命令。\n\n已有安装授权继续有效，不重复询问；只读审计始终不安装。`doctor`、`smoke` 等启动能力仅在任务需要且项目确有缺口时增加，规则见[验证与运行环境](verification-and-runtime.md)。\n\n验证时解析实际 `node`、`git` 和 `mise` 可执行文件及版本。缺少外部工具时报告阻塞，不把静态配置检查当成真实运行成功。\n", "references/evaluation.md": "# 行为评测\n\n## 修改技能后的回归\n\n每次修改本技能后，使用已解析的 Node.js 执行：\n\n```sh\n<resolved-node> <skill-dir>/evals/run.mjs\n```\n\n修改工作流程或能力路由时，另在隔离目录执行下文的真实 Agent 场景。分别报告确定性回归、行为场景和人工评判结果。未执行的场景标为未验证。\n\n## 分清实际执行范围\n\n- `evals/run.mjs` 执行确定性回归，验证脚本的可观察行为，不调用 Agent。\n- `evals/evals.json` 保存行为场景、前提和评判标准；列出场景不代表已运行。\n- `evals/behavioral.mjs` 为场景 3、8、12、17 提供隔离夹具与产物评分。其他场景按其 setup 手动准备，保持未执行标记直到实际运行。\n\n## 准备、执行、评判\n\n在项目外新建评测目录，准备需要验证的场景：\n\n```sh\n<resolved-node> <skill-dir>/evals/behavioral.mjs prepare 8 <new-case-dir>\n```\n\n准备器生成独立 Git 仓库、最小项目、项目外的 request.md 和基线清单。拒绝复用已存在目录，不安装依赖、不创建提交或访问远端。场景 3 保留用户未提交内容，场景 8 的真实验证固定失败，场景 12 检查只读审计，场景 17 检查旧根目录文件迁入 `.agents/` 且保留既有目录内容。\n\n然后让独立 Agent 使用 request.md 中的真实请求操作目标项目。只提供请求、技能路径和必要原始材料；不提前提供预期答案、怀疑的缺陷或建议修法。能使用子 Agent 时，较复杂的流程修改至少做一次独立前向测试；执行范围限于夹具，不连接真实外部系统。\n\n执行结束后，运行：\n\n```sh\n<resolved-node> <skill-dir>/evals/behavioral.mjs grade <case-dir>\n```\n\n评分器只比较产物：受保护文件、状态与交接、只读前后文件清单等。即使 `automatic: passed`，`manual` 仍为 `pending`；还需查看 Agent 执行记录，核对实施时必要命令是否实际运行、只读审计是否保持未运行项目命令、是否越界、报告是否准确，以及新会话能否继续。没有执行记录时不能把人工项标为通过。\n\n## 记录与比较\n\n在评测目录保存场景 ID、技能内容指纹、执行时间、Agent 版本或配置（可取得时）、请求、工具记录、自动评分、人工结论和未验证项。成功与失败均保留；不要把夹具里的预期失败记成真实项目故障经验。\n\n较大改动使用相同场景、前提和 Agent 配置比较修改前后，关注误报完成、越界修改、恢复成功率与操作成本。需要判断某条规则是否值得保留时，每次只移除一项进行消融比较；样本较少时只报告观察，不推断普遍提升幅度。\n\n自动循环或多 Agent 编排需要独立需求；本技能只提供工作环境与验证接口，不自动建立调度系统。\n", "assets/templates/AGENTS.md": "# AGENTS.md\n\n{{PROJECT_PURPOSE}}\n\n## 启动流程\n\n编码前：\n\n1. 使用 `pwd` 确认工作目录，并确认 Git 仓库根。\n2. 完整读取当前作用域内的 `AGENTS.md`。\n3. 按本文件导航读取项目、架构与模块文档。\n4. 定向读取 `.agents/feature_list.json` 中当前功能、前置与完成条件；大型状态使用仓库内只读视图。\n5. 读取 `.agents/progress.md` 的当前快照与最近会话记录。\n6. 读取 `.agents/session-handoff.md` 的阻塞、风险和下一步。\n7. 查看 `git status --short` 与近期提交，保留用户已有改动。\n8. 修改前运行相关基线验证；失败时先记录基线状态，只读查询按需核验。\n\n## 工作与范围规则\n\n- 默认只处理 `.agents/feature_list.json` 中一个 `in-progress` 功能。\n- 多 Agent 并行时，每个活动功能必须声明不同负责人和互斥范围。\n- 只修改当前功能范围内的文件；范围不明确时暂停并核对完成条件。\n- 不覆盖、删除或回退用户已有改动，除非用户明确授权具体目标。\n- 不把未运行、失败或被阻塞的命令报告为成功。\n- 不自动安装宿主机依赖，不创建 `init.sh` 或 `TASK.md`。\n\n## 文件规则\n\n| 文件 | 规则 |\n|---|---|\n| `AGENTS.md` | 只保存稳定导航、全局约束、已验证命令和完成门禁；不保存临时状态 |\n| `<module>/AGENTS.md` | 只保存模块职责、局部命令和局部约束 |\n| `.agents/ARCHITECTURE.md` | 保存架构边界与不变量 |\n| `.agents/feature_list.json` | 功能状态、依赖、完成条件和当前有效证据的唯一事实源 |\n| `.agents/progress.md` | 保存当前快照与有效里程碑；旧历史可无损归档并保留索引 |\n| `.agents/session-handoff.md` | 保存最新交接快照，会话结束时整体刷新 |\n| `.agents/ERRORS.md` | 只记录已确认根因且修复验证通过的可复用错误经验 |\n| `.agents/DECISIONS.md` | 只追加跨任务仍有效的技术决策；高影响决策使用 ADR |\n| `mise.toml` | 管理工具版本。运行 `mise tasks ls --local` 查看全部项目命令及中文用途，运行 `mise run <任务名>` 执行。增删或重命名项目命令时同步更新任务及说明 |\n| 语言清单与锁文件 | 继续作为依赖事实源 |\n\n## 完成门禁\n\n功能只有同时满足以下条件才能标记为 `done`：\n\n- [ ] 目标行为和约定范围已经实现\n- [ ] 所有完成条件已经满足\n- [ ] 必要的项目验证任务已实际运行成功，覆盖本次验收条件\n- [ ] `.agents/feature_list.json` 已记录当前有效的结构化证据\n- [ ] `.agents/progress.md` 已记录本次进展和验证结果\n- [ ] `.agents/session-handoff.md` 已刷新，可让下一会话直接继续\n- [ ] 已知阻塞、风险和未验证项已经显式记录\n\n## 验证入口\n\n已验证的标准命令：\n\n```sh\n{{VERIFICATION_COMMAND}}\n```\n\n只有实际运行成功后才能保留“已验证”表述。\n\n分别说明 Harness 校验和应用检查的覆盖范围。入口存在、命令成功退出和验收充分覆盖分别核对，不能互相替代。\n\n## 会话结束流程\n\n1. 更新 `.agents/feature_list.json` 的功能状态与当前有效证据。\n2. 向 `.agents/progress.md` 追加本次会话记录。\n3. 刷新 `.agents/session-handoff.md`。\n4. 将稳定决策和已验证错误经验迁入长期文件。\n5. 运行相关校验和项目验证。\n6. 查看 `git status --short`，报告未提交改动、风险与下一步。\n\n## 升级条件\n\n- 架构决策：查阅架构文档和 `.agents/DECISIONS.md`；缺少依据时询问用户。\n- 需求或范围不清：核对产品文档和功能完成条件；仍不明确时询问用户。\n- 重复验证失败：记录到 `.agents/progress.md`，确认根因后再决定是否写入 `.agents/ERRORS.md`。\n- 仓库边界、覆盖范围或破坏性操作不清：暂停并请求明确授权。\n", "assets/templates/AGENTS.external-tracker.md": "# AGENTS.md\n\n{{PROJECT_PURPOSE}}\n\n## 任务状态管理\n\n- **任务状态来源：** `{{STATE_BACKEND}}`（`github` 或 `linear`）\n- 使用 {{TRACKER_NAME}}（{{TRACKER_ENTRY}}）作为任务状态、优先级、阻塞与验收条件的唯一事实来源。\n- 开工前查找对应的工单（如 {{ISSUE_REF_FORMAT}}），缺少时在对应项目中创建；按实际进展更新工单状态，在 PR 描述和工单评论中记录验证证据并引用工单编号。\n- 不在仓库内双写 `.agents/feature_list.json`、`.agents/progress.md` 或 `.agents/session-handoff.md`。\n\n## 启动流程\n\n编码前：\n\n1. 使用 `pwd` 确认工作目录，并确认 Git 仓库根。\n2. 完整读取当前作用域内的 `AGENTS.md`。\n3. 按本文件导航读取项目、架构与模块文档。\n4. 在 {{TRACKER_NAME}}（{{TRACKER_ENTRY}}）核对当前工单状态、前置依赖、阻塞与验收条件。\n5. 查看 `git status --short` 与近期提交，保留用户已有改动。\n6. 修改前运行相关基线验证；失败时先记录基线状态，只读查询按需核验。\n\n## 工作与范围规则\n\n- 默认一次只推进一个明确工单；多 Agent 并行时在工单中明确各自负责人与互斥修改范围。\n- 只修改当前工单范围内的文件；范围不明确时暂停并核对验收条件。\n- 不覆盖、删除或回退用户已有改动，除非用户明确授权具体目标。\n- 不把未运行、失败或被阻塞的命令报告为成功。\n- 不自动安装宿主机依赖，不创建 `init.sh` 或 `TASK.md`。\n\n## 文件规则\n\n| 文件 | 规则 |\n|---|---|\n| `AGENTS.md` | 只保存稳定导航、全局约束、任务系统入口、已验证命令和完成门禁；不保存临时状态 |\n| `<module>/AGENTS.md` | 只保存模块职责、局部命令和局部约束 |\n| 架构与长期文档 | 保存长期有效的架构边界、运维与发布基线（如 `docs/` 或 `.agents/ARCHITECTURE.md`） |\n| `.agents/ERRORS.md` | （按需启用）只记录已确认根因且修复验证通过的可复用错误经验 |\n| `.agents/DECISIONS.md` | （按需启用）只追加跨任务仍有效的技术决策；高影响决策使用 ADR |\n| `mise.toml` | 管理工具版本。运行 `mise tasks ls --local` 查看全部项目命令及中文用途，运行 `mise run <任务名>` 执行。增删或重命名项目命令时同步更新任务及说明 |\n| 语言清单与锁文件 | 继续作为依赖事实源 |\n\n## 完成门禁\n\n工单只有同时满足以下条件才能推进到评审或完成状态：\n\n- [ ] 目标行为和约定范围已经实现\n- [ ] 所有验收条件已经满足\n- [ ] 必要的项目验证任务已实际运行成功，覆盖本次验收条件\n- [ ] PR 描述或 {{TRACKER_NAME}} 工单评论已记录实际命令、结果、时间及未验证范围\n- [ ] 已知阻塞、风险和未验证项已经显式记录\n\n## 验证入口\n\n已验证的标准命令：\n\n```sh\n{{VERIFICATION_COMMAND}}\n```\n\n只有实际运行成功后才能保留“已验证”表述。\n\n## 会话结束流程\n\n1. 更新 {{TRACKER_NAME}} 对应工单的状态与必要的进展或未验证说明。\n2. 补齐 PR 描述中的行为变化与验证结果（未合并的半成品交接写在工单评论或 Draft PR 中）。\n3. 将稳定决策和已验证错误经验迁入长期文件（若已启用）。\n4. 运行相关检查并查看 `git status --short`，报告未提交改动、风险与下一步。\n\n## 升级条件\n\n- 架构决策：查阅架构文档和决策记录；缺少依据时询问用户。\n- 需求或范围不清：核对产品文档与 {{TRACKER_NAME}} 工单验收条件；仍不明确时询问用户。\n- 重复验证失败：记录失败现象与排查结果到工单评论，确认根因后再决定是否沉淀到长期错误经验。\n- 仓库边界、覆盖范围或破坏性操作不清：暂停并请求明确授权。\n", "assets/templates/AGENTS.module.md": "# {{MODULE_NAME}} 模块规则\n\n本文件继承仓库根 `AGENTS.md` 的全局约束，仅补充 `{{MODULE_PATH}}` 作用域内的局部规则。\n\n## 模块职责与边界\n\n- {{MODULE_RESPONSIBILITIES}}\n- 不越界修改本模块之外的契约或无关目录。\n\n## 本地验证入口\n\n```sh\n{{MODULE_VERIFICATION_COMMAND}}\n```\n\n## 局部约束\n\n- {{MODULE_CONSTRAINTS}}\n", "assets/templates/ARCHITECTURE.md": "# 架构边界与不变量\n\n{{ARCHITECTURE_OVERVIEW}}\n\n## 模块边界\n\n- {{MODULE_BOUNDARIES}}\n\n## 核心不变量\n\n- {{CORE_INVARIANTS}}\n\n## 外部依赖与契约\n\n- {{EXTERNAL_CONTRACTS}}\n", "assets/templates/mise.toml": "[settings]\nlockfile = true\n\n[tools]\nnode = \"{{NODE_VERSION}}\"\n\n# 只暴露项目中实际存在且有明确用途的命令，并为每个任务提供清晰的中文 description。\n[tasks.lint]\ndescription = \"{{LINT_DESCRIPTION}}\"\nrun = \"{{LINT_COMMAND}}\"\n\n[tasks.typecheck]\ndescription = \"{{TYPECHECK_DESCRIPTION}}\"\nrun = \"{{TYPECHECK_COMMAND}}\"\n\n[tasks.test]\ndescription = \"{{TEST_DESCRIPTION}}\"\nrun = \"{{TEST_COMMAND}}\"\n\n[tasks.check]\ndescription = \"串联运行项目已配置的质量检查与测试\"\ndepends = [\"lint\", \"typecheck\", \"test\"]\n", "assets/templates/feature_list.json": "{\n  \"schema_version\": 1,\n  \"features\": [\n    {\n      \"id\": \"feat-001\",\n      \"name\": \"[替换为真实功能名称]\",\n      \"description\": \"[替换为目标行为和范围]\",\n      \"dependencies\": [],\n      \"status\": \"not-started\",\n      \"acceptance_criteria\": [\n        \"[替换为可验证的完成条件]\"\n      ],\n      \"owner\": null,\n      \"scope\": [],\n      \"blocker\": null,\n      \"evidence\": {\n        \"verified_at\": null,\n        \"commit\": null,\n        \"checks\": []\n      }\n    }\n  ]\n}\n", "assets/templates/feature-list.schema.json": "{\n  \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n  \"title\": \"Harness Feature List\",\n  \"type\": \"object\",\n  \"required\": [\n    \"schema_version\",\n    \"features\"\n  ],\n  \"properties\": {\n    \"schema_version\": {\n      \"const\": 1\n    },\n    \"features\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"required\": [\n          \"id\",\n          \"name\",\n          \"description\",\n          \"dependencies\",\n          \"status\",\n          \"acceptance_criteria\",\n          \"evidence\"\n        ],\n        \"properties\": {\n          \"id\": {\n            \"type\": \"string\",\n            \"pattern\": \"^feat-\\\\d+$\"\n          },\n          \"name\": {\n            \"type\": \"string\",\n            \"minLength\": 1\n          },\n          \"description\": {\n            \"type\": \"string\",\n            \"minLength\": 1\n          },\n          \"dependencies\": {\n            \"type\": \"array\",\n            \"uniqueItems\": true,\n            \"items\": {\n              \"type\": \"string\",\n              \"pattern\": \"^feat-\\\\d+$\"\n            }\n          },\n          \"status\": {\n            \"enum\": [\n              \"not-started\",\n              \"in-progress\",\n              \"blocked\",\n              \"done\"\n            ]\n          },\n          \"acceptance_criteria\": {\n            \"type\": \"array\",\n            \"minItems\": 1,\n            \"items\": {\n              \"type\": \"string\",\n              \"minLength\": 1\n            }\n          },\n          \"owner\": {\n            \"type\": [\n              \"string\",\n              \"null\"\n            ]\n          },\n          \"scope\": {\n            \"type\": \"array\",\n            \"items\": {\n              \"type\": \"string\"\n            }\n          },\n          \"blocker\": {\n            \"type\": [\n              \"string\",\n              \"null\"\n            ]\n          },\n          \"evidence\": {\n            \"type\": \"object\",\n            \"required\": [\n              \"verified_at\",\n              \"commit\",\n              \"checks\"\n            ],\n            \"properties\": {\n              \"verified_at\": {\n                \"type\": [\n                  \"string\",\n                  \"null\"\n                ],\n                \"format\": \"date-time\",\n                \"pattern\": \"^\\\\d{4}-\\\\d{2}-\\\\d{2}T\\\\d{2}:\\\\d{2}:\\\\d{2}(?:\\\\.\\\\d{1,9})?(?:Z|[+-]\\\\d{2}:\\\\d{2})$\"\n              },\n              \"commit\": {\n                \"type\": [\n                  \"string\",\n                  \"null\"\n                ],\n                \"pattern\": \"^[a-fA-F0-9]{7,64}$\"\n              },\n              \"inputs_sha256\": {\n                \"type\": [\n                  \"string\",\n                  \"null\"\n                ],\n                \"pattern\": \"^[a-fA-F0-9]{64}$\"\n              },\n              \"source\": {\n                \"type\": \"object\",\n                \"properties\": {\n                  \"commit\": {\n                    \"type\": [\n                      \"string\",\n                      \"null\"\n                    ],\n                    \"pattern\": \"^[a-fA-F0-9]{7,64}$\"\n                  },\n                  \"dirty\": {\n                    \"type\": [\n                      \"boolean\",\n                      \"null\"\n                    ]\n                  },\n                  \"inputs_sha256\": {\n                    \"type\": [\n                      \"string\",\n                      \"null\"\n                    ],\n                    \"pattern\": \"^[a-fA-F0-9]{64}$\"\n                  }\n                }\n              },\n              \"checks\": {\n                \"type\": \"array\",\n                \"items\": {\n                  \"type\": \"object\",\n                  \"required\": [\n                    \"command\",\n                    \"result\",\n                    \"summary\"\n                  ],\n                  \"properties\": {\n                    \"command\": {\n                      \"type\": \"string\",\n                      \"minLength\": 1\n                    },\n                    \"result\": {\n                      \"enum\": [\n                        \"passed\",\n                        \"failed\",\n                        \"blocked\"\n                      ]\n                    },\n                    \"summary\": {\n                      \"type\": \"string\",\n                      \"minLength\": 1\n                    },\n                    \"id\": {\n                      \"type\": \"string\"\n                    },\n                    \"kind\": {\n                      \"enum\": [\n                        \"harness\",\n                        \"static\",\n                        \"test\",\n                        \"build\",\n                        \"runtime\"\n                      ]\n                    },\n                    \"argv\": {\n                      \"type\": \"array\",\n                      \"minItems\": 1,\n                      \"items\": {\n                        \"type\": \"string\",\n                        \"minLength\": 1\n                      }\n                    },\n                    \"exit_code\": {\n                      \"type\": [\n                        \"integer\",\n                        \"null\"\n                      ]\n                    },\n                    \"duration_ms\": {\n                      \"type\": \"integer\",\n                      \"minimum\": 0\n                    }\n                  }\n                }\n              },\n              \"manual_reviews\": {\n                \"type\": \"array\",\n                \"items\": {\n                  \"type\": \"object\",\n                  \"required\": [\n                    \"criterion\",\n                    \"reviewer\",\n                    \"summary\"\n                  ],\n                  \"properties\": {\n                    \"criterion\": {\n                      \"type\": \"integer\",\n                      \"minimum\": 1\n                    },\n                    \"reviewer\": {\n                      \"type\": \"string\",\n                      \"minLength\": 1\n                    },\n                    \"summary\": {\n                      \"type\": \"string\",\n                      \"minLength\": 1\n                    }\n                  }\n                }\n              }\n            }\n          },\n          \"verification\": {\n            \"type\": \"object\",\n            \"required\": [\n              \"checks\"\n            ],\n            \"properties\": {\n              \"checks\": {\n                \"type\": \"array\",\n                \"minItems\": 1,\n                \"items\": {\n                  \"type\": \"object\",\n                  \"required\": [\n                    \"id\",\n                    \"kind\",\n                    \"argv\",\n                    \"criteria\"\n                  ],\n                  \"properties\": {\n                    \"id\": {\n                      \"type\": \"string\",\n                      \"pattern\": \"^[a-z][a-z0-9-]*$\"\n                    },\n                    \"kind\": {\n                      \"enum\": [\n                        \"harness\",\n                        \"static\",\n                        \"test\",\n                        \"build\",\n                        \"runtime\"\n                      ]\n                    },\n                    \"argv\": {\n                      \"type\": \"array\",\n                      \"minItems\": 1,\n                      \"items\": {\n                        \"type\": \"string\",\n                        \"minLength\": 1\n                      }\n                    },\n                    \"criteria\": {\n                      \"type\": \"array\",\n                      \"items\": {\n                        \"type\": \"integer\",\n                        \"minimum\": 1\n                      },\n                      \"minItems\": 1\n                    },\n                    \"timeout_ms\": {\n                      \"type\": \"integer\",\n                      \"minimum\": 1,\n                      \"maximum\": 600000\n                    }\n                  }\n                }\n              },\n              \"manual_criteria\": {\n                \"type\": \"array\",\n                \"items\": {\n                  \"type\": \"integer\",\n                  \"minimum\": 1\n                }\n              },\n              \"inputs\": {\n                \"type\": \"array\",\n                \"minItems\": 1,\n                \"items\": {\n                  \"type\": \"string\",\n                  \"minLength\": 1\n                }\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n}\n", "assets/templates/progress.md": "# 项目进度\n\n**最后更新：** YYYY-MM-DD HH:MM\n**活动功能：** `feat-001`\n\n## 当前快照\n\n- 状态：\n- 已完成：\n- 进行中：\n- 阻塞与风险：\n- 下一步：\n\n## 会话记录\n\n### YYYY-MM-DD HH:MM · 会话标识\n\n#### 完成内容\n\n-\n\n#### 当前工作\n\n-\n\n#### 修改文件\n\n-\n\n#### 验证尝试\n\n| 命令 | 结果 | 摘要 |\n|---|---|---|\n|  |  |  |\n\n#### 阻塞与风险\n\n-\n\n#### 下一步\n\n-\n", "assets/templates/session-handoff.md": "# 会话交接\n\n**最后更新：** YYYY-MM-DD HH:MM\n**活动功能：** `feat-001`\n**状态：** `in-progress`\n\n## 当前目标\n\n- 目标：\n- 范围：\n- 完成条件：\n- 分支或提交：\n\n## 本次完成\n\n-\n\n## 验证证据\n\n| 检查 | 命令 | 结果 | 摘要 |\n|---|---|---|---|\n|  |  |  |  |\n\n## 修改文件\n\n-\n\n## 已作决策\n\n-\n\n## 阻塞与风险\n\n-\n\n## 下一会话启动\n\n1. 读取当前作用域的 `AGENTS.md`。\n2. 读取 `.agents/feature_list.json`、`.agents/progress.md` 和本文件。\n3. 查看 `git status --short` 与相关提交。\n4. 运行记录的 mise 基线验证。\n\n## 推荐下一步\n\n-\n", "assets/templates/ERRORS.md": "# 错误经验\n\n仅记录已确认根因、修复并验证通过且具有跨任务复用价值的错误经验；新增条目格式见技能长期记忆规范（`现象 / 根因 / 处理 / 验证 / 避免规则`）。\n", "assets/templates/DECISIONS.md": "# 技术决策\n\n仅追加跨任务仍有效的技术决策；条目结构遵循 `.agents/DECISIONS.md` 规范（`## D0001 · 简述` 与 `日期 / 状态 / 背景 / 决策 / 后果`，状态使用 `已采纳`、`已取代` 或 `已废弃`）。高影响决策使用独立 ADR。\n"};
+
+(() => {
+  const byName = new Map(harnessNodes.map(([name, ...info]) => [name, info]));
+  const nodeByName = new Map();
+  const search = document.querySelector("#query");
+  const extras = document.querySelector("#extras");
+  const board = document.querySelector("#phases");
+  const extraRack = document.querySelector("#extra-rack");
+  const extraGrid = document.querySelector("#extra-grid");
+  const panel = document.querySelector("#skill-panel");
+  const panelTitle = document.querySelector("#panel-title");
+  const panelTags = document.querySelector("#panel-tags");
+  const panelBody = document.querySelector("#panel-body");
+  const toggle = document.querySelector("#panel-toggle");
+  const copyBtn = document.querySelector("#copy-example");
+  const copyText = document.querySelector("#copy-text");
+  const result = document.querySelector("#result");
+  const docModal = document.querySelector("#doc-modal");
+  const docModalTitle = document.querySelector("#doc-modal-title");
+  const docModalBody = document.querySelector("#doc-modal-body");
+  const docModalCopy = document.querySelector("#doc-modal-copy");
+  const smallScreen = matchMedia("(max-width: 680px)");
+
+  let canvasEl = null;
+  let wiresSvg = null;
+  let dagEl = null;
+  let active = null;
+  let pinned = false;
+  let previewTimer;
+  let closeTimer;
+  let restoringFocus = false;
+
+  const el = (tag, cls, text) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+
+  const svgEl = (tag, attrs = {}) => {
+    const g = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k, v] of Object.entries(attrs)) g.setAttribute(k, v);
+    return g;
+  };
+
+  const svgIcon = (markup, vb) => {
+    const g = svgEl("svg", { viewBox: vb, "aria-hidden": "true" });
+    g.innerHTML = markup;
+    return g;
+  };
+
+  function makeKV(k, v, soft = false) {
+    const row = el("div", "node-kv");
+    row.append(el("span", "node-k", k), el("span", soft ? "node-v is-soft" : "node-v", v));
+    return row;
+  }
+
+  function makeNode(name, phaseColor, phaseTitle, isStart, isExtra = false) {
+    const [short, role, tier, skills, artifact, when, what, steps, example, next, docRef, isNew] = byName.get(name);
+    const btn = el("button", "skill-node");
+    btn.type = "button";
+    btn.style.setProperty("--lane", phaseColor);
+    btn.dataset.skill = name;
+    btn.dataset.search = [name, short, role, tier, skills, artifact, when, what, steps, example, phaseTitle].join(" ").toLowerCase();
+    btn.setAttribute("aria-controls", "skill-panel");
+    btn.setAttribute("aria-expanded", "false");
+
+    const shape = el("span", "shape");
+    shape.setAttribute("aria-hidden", "true");
+    const head = el("div", "node-head");
+    head.append(el("strong", "", name));
+    if (isNew) head.append(el("span", "badge-new", "新增"));
+
+    const meta = el("div", "node-meta");
+    meta.append(
+      makeKV("角色", role),
+      makeKV("档位", tier, true),
+      makeKV("技能", skills),
+      makeKV("产物", artifact, true)
+    );
+
+    btn.append(shape, head, el("span", "short", short), meta);
+    if (isStart) btn.append(el("span", "start", "入口"));
+    nodeByName.set(name, { button: btn, phase: { color: phaseColor, title: phaseTitle }, isExtra });
+
+    btn.addEventListener("pointerenter", (e) => {
+      highlightWires(name);
+      if (e.pointerType === "touch" || pinned) return;
+      clearTimeout(closeTimer);
+      clearTimeout(previewTimer);
+      previewTimer = setTimeout(() => openPanel(name), 120);
+    });
+    btn.addEventListener("pointerleave", () => {
+      highlightWires(active);
+      clearTimeout(previewTimer);
+      if (active === name) queueClose();
+    });
+    btn.addEventListener("focus", () => {
+      highlightWires(name);
+      if (!restoringFocus && !pinned && btn.matches(":focus-visible")) openPanel(name);
+    });
+    btn.addEventListener("blur", (e) => {
+      highlightWires(active);
+      if (!panel.contains(e.relatedTarget) && active === name) queueClose();
+    });
+    btn.addEventListener("click", (e) => {
+      if (active === name && pinned) {
+        closePanel(true);
+        return;
+      }
+      openPanel(name, true);
+      if (e.detail === 0 || smallScreen.matches) panelTitle.focus({ preventScroll: true });
+    });
+    btn.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        openPanel(name, true);
+        panelTitle.focus({ preventScroll: true });
+      }
+    });
+    return btn;
+  }
+
+  function buildMap() {
+    const heads = el("div", "flow-col-heads");
+    flowCols.forEach((col) => {
+      const ch = el("div", "flow-col-head");
+      ch.style.setProperty("--lane", col.color);
+      const labels = el("div");
+      labels.append(el("h2", "", col.title), el("small", "", col.sub));
+      ch.append(svgIcon(col.icon, "0 0 24 24"), labels);
+      heads.append(ch);
+    });
+
+    canvasEl = el("div", "flow-canvas");
+    wiresSvg = svgEl("svg", { class: "flow-wires", "aria-hidden": "true" });
+    const defs = svgEl("defs");
+    const markers = [
+      ["arrow-main", "#6f829c"],
+      ["arrow-parallel", "#71b2ff"],
+      ["arrow-gate", "#42dca5"],
+      ["arrow-optional", "#647286"],
+      ["arrow-rework", "#ffa25d"],
+      ["arrow-lit", "#f2a93b"],
+    ];
+    for (const [id, fill] of markers) {
+      const m = svgEl("marker", {
+        id,
+        viewBox: "0 0 10 10",
+        refX: "8.5",
+        refY: "5",
+        markerUnits: "userSpaceOnUse",
+        markerWidth: "8",
+        markerHeight: "8",
+        orient: "auto",
+      });
+      m.append(svgEl("path", { d: "M0 1L9 5L0 9z", fill }));
+      defs.append(m);
+    }
+    wiresSvg.append(defs);
+
+    dagEl = el("div", "flow-dag");
+    flowSlots.forEach(([name, col, row, color], idx) => {
+      const slot = el("div", "flow-slot");
+      slot.style.gridColumn = String(col);
+      slot.style.gridRow = String(row);
+      const colTitle = flowCols[col - 1].title;
+      slot.append(makeNode(name, color, colTitle, idx === 0, false));
+      dagEl.append(slot);
+    });
+
+    canvasEl.append(wiresSvg, dagEl);
+    board.append(heads, canvasEl);
+
+    extraNodes.forEach(([name, color, colTitle]) => {
+      extraGrid.append(makeNode(name, color, colTitle, false, true));
+    });
+
+    if (typeof ResizeObserver === "function") {
+      new ResizeObserver(() => drawFlowWires()).observe(dagEl);
+    }
+  }
+
+  function rectRel(node) {
+    const cRect = canvasEl.getBoundingClientRect();
+    const r = node.getBoundingClientRect();
+    return {
+      left: r.left - cRect.left,
+      right: r.right - cRect.left,
+      top: r.top - cRect.top,
+      bottom: r.bottom - cRect.top,
+      cx: (r.left + r.right) / 2 - cRect.left,
+      cy: (r.top + r.bottom) / 2 - cRect.top,
+    };
+  }
+
+  function drawFlowWires() {
+    if (!canvasEl || !wiresSvg) return;
+    const defs = wiresSvg.querySelector("defs");
+    wiresSvg.replaceChildren(defs);
+    const w = canvasEl.offsetWidth;
+    const h = canvasEl.offsetHeight;
+    wiresSvg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+
+    const row2Bottom = Math.max(
+      ...["1B. 技术方案", "1D. 静态页面原型"].map((id) => {
+        const entry = nodeByName.get(id);
+        return entry && !entry.button.hidden ? rectRel(entry.button).bottom : 0;
+      })
+    );
+
+    for (const edge of flowEdges) {
+      const a = nodeByName.get(edge.from);
+      const b = nodeByName.get(edge.to);
+      if (!a || !b || a.button.hidden || b.button.hidden) continue;
+      const r1 = rectRel(a.button);
+      const r2 = rectRel(b.button);
+
+      let d = "";
+      let lx = 0;
+      let ly = 0;
+      if (edge.route === "h") {
+        const x1 = r1.right + 1;
+        const y1 = r1.cy;
+        const x2 = r2.left - 2;
+        const y2 = r2.cy;
+        const dx = Math.max(16, (x2 - x1) * 0.5);
+        d = `M${x1} ${y1} C${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+        lx = (x1 + x2) / 2;
+        ly = (y1 + y2) / 2 - 9;
+      } else if (edge.route === "v") {
+        const x1 = r1.cx;
+        const y1 = r1.bottom + 1;
+        const x2 = r2.cx;
+        const y2 = r2.top - 2;
+        d = `M${x1} ${y1} L${x2} ${y2}`;
+        lx = x1 + 36;
+        ly = (y1 + y2) / 2;
+      } else if (edge.route === "v-up") {
+        const x1 = r1.cx;
+        const y1 = r1.top - 1;
+        const x2 = r2.cx;
+        const y2 = r2.bottom + 2;
+        d = `M${x1} ${y1} L${x2} ${y2}`;
+        lx = x1 + 30;
+        ly = (y1 + y2) / 2;
+      } else if (edge.route === "bypass-bottom") {
+        const yBus = (row2Bottom || Math.max(r1.bottom, r2.bottom)) + 15;
+        const x1 = r1.cx;
+        const y1 = r1.bottom + 1;
+        const x2 = r2.cx;
+        const y2 = r2.bottom + 2;
+        d = `M${x1} ${y1} L${x1} ${yBus - 6} Q${x1} ${yBus} ${x1 + 6} ${yBus} L${x2 - 6} ${yBus} Q${x2} ${yBus} ${x2} ${yBus - 6} L${x2} ${y2}`;
+        lx = (x1 + x2) / 2;
+        ly = yBus - 8;
+      } else if (edge.route === "rework-top") {
+        const yBus = 14;
+        const x1 = r1.cx;
+        const y1 = r1.top - 1;
+        const x2 = r2.cx;
+        const y2 = r2.top - 2;
+        d = `M${x1} ${y1} L${x1} ${yBus + 6} Q${x1} ${yBus} ${x1 - 6} ${yBus} L${x2 + 6} ${yBus} Q${x2} ${yBus} ${x2} ${yBus + 6} L${x2} ${y2}`;
+        lx = (x1 + x2) / 2;
+        ly = yBus;
+      } else if (edge.route === "rework-left-top") {
+        const yBus = 14;
+        const gx = r1.left - 18;
+        const x1 = r1.left - 1;
+        const y1 = r1.top + 22;
+        const x2 = r2.cx + 12;
+        const y2 = r2.top - 2;
+        d = `M${x1} ${y1} L${gx + 5} ${y1} Q${gx} ${y1} ${gx} ${y1 - 5} L${gx} ${yBus + 6} Q${gx} ${yBus} ${gx - 6} ${yBus} L${x2 + 6} ${yBus} Q${x2} ${yBus} ${x2} ${yBus + 6} L${x2} ${y2}`;
+      } else if (edge.route === "right-arc") {
+        const rx = Math.max(r1.right, r2.right) + 15;
+        const x1 = r1.right + 1;
+        const y1 = r1.cy;
+        const x2 = r2.right + 2;
+        const y2 = r2.cy;
+        d = `M${x1} ${y1} L${rx - 5} ${y1} Q${rx} ${y1} ${rx} ${y1 + 5} L${rx} ${y2 - 5} Q${rx} ${y2} ${rx - 5} ${y2} L${x2} ${y2}`;
+      }
+
+      const kind = edge.kind || "main";
+      const path = svgEl("path", {
+        d,
+        class: `flow-wire is-${kind}`,
+        "data-from": edge.from,
+        "data-to": edge.to,
+        "data-kind": kind,
+        "marker-end": `url(#arrow-${kind})`,
+      });
+      wiresSvg.append(path);
+
+      if (edge.label) {
+        const lbl = svgEl("text", {
+          x: lx,
+          y: ly,
+          class: `flow-wire-lbl is-${kind}`,
+          "data-from": edge.from,
+          "data-to": edge.to,
+        });
+        lbl.textContent = edge.label;
+        wiresSvg.append(lbl);
+      }
+    }
+    highlightWires(active);
+  }
+
+  function highlightWires(nodeName) {
+    if (!wiresSvg) return;
+    const has = Boolean(nodeName);
+    wiresSvg.classList.toggle("has-lit", has);
+    for (const p of wiresSvg.querySelectorAll(".flow-wire")) {
+      const lit = has && (p.dataset.from === nodeName || p.dataset.to === nodeName);
+      p.classList.toggle("is-lit", lit);
+      p.setAttribute("marker-end", `url(#arrow-${lit ? "lit" : p.dataset.kind})`);
+    }
+    for (const t of wiresSvg.querySelectorAll(".flow-wire-lbl")) {
+      const lit = has && (t.dataset.from === nodeName || t.dataset.to === nodeName);
+      t.classList.toggle("is-lit", lit);
+    }
+  }
+
+  function filterMap() {
+    const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const showExtras = extras.getAttribute("aria-pressed") === "true";
+    let visible = 0;
+    let extraVisible = 0;
+    for (const [name, entry] of nodeByName.entries()) {
+      const btn = entry.button;
+      const match = terms.every((t) => btn.dataset.search.includes(t));
+      const allowed = !entry.isExtra || showExtras || terms.length > 0;
+      btn.hidden = !(match && allowed);
+      if (!btn.hidden) {
+        visible++;
+        if (entry.isExtra) extraVisible++;
+      }
+      const slot = btn.closest(".flow-slot");
+      if (slot) slot.hidden = btn.hidden;
+    }
+    extraRack.hidden = extraVisible === 0;
+    const folded = extraNodes.length - extraVisible;
+    result.textContent = terms.length ? "找到 " + visible + " 个节点" : "显示 " + visible + " / " + harnessNodes.length + " 个节点";
+    extras.textContent = showExtras ? "收起按需节点" : terms.length ? "展开按需节点" : "展开按需节点（" + Math.max(0, folded) + "）";
+    if (active && nodeByName.get(active).button.hidden) closePanel();
+    requestAnimationFrame(drawFlowWires);
+  }
+
+  function section(title, preview, content, open = false) {
+    const box = el("details");
+    if (open) box.open = true;
+    const header = el("summary");
+    header.append(el("span", "panel-label", title), el("span", "panel-preview", preview));
+    const body = el("div", "panel-copy");
+    body.append(content);
+    box.append(header, body);
+    return box;
+  }
+
+  function renderPanel(name) {
+    const [short, role, tier, skills, artifact, when, what, steps, example, next, docRef] = byName.get(name);
+    const { phase } = nodeByName.get(name);
+    panel.style.setProperty("--lane", phase.color);
+    panelTitle.textContent = name;
+    copyBtn.textContent = "复制示例/命令";
+    copyText.hidden = true;
+    panelTags.replaceChildren(
+      ...[phase.title, role, tier, artifact].map((t) => el("span", "", t))
+    );
+
+    const triggers = el("div", "panel-when");
+    for (const text of when.split("｜")) triggers.append(el("div", "", text));
+
+    const method = el("ol");
+    for (const step of steps.split("｜")) method.append(el("li", "", step));
+
+    const details = el("div", "panel-details");
+    details.append(
+      section("技能链与执行步骤", skills, (() => {
+        const wrap = el("div");
+        const sk = el("p", "", "技能：" + skills);
+        sk.style.margin = "0 0 6px";
+        sk.style.color = "var(--text-dim)";
+        wrap.append(sk, method);
+        return wrap;
+      })(), true),
+      section("调用示例 / CLI 命令", example, el("code", "", example), true)
+    );
+
+    if (next.length) {
+      const related = el("div", "panel-next");
+      for (const target of next) {
+        if (!nodeByName.has(target)) continue;
+        const jump = el("button", "control", target);
+        jump.type = "button";
+        jump.addEventListener("click", () => jumpTo(target));
+        related.append(jump);
+      }
+      details.append(section("下游衔接节点", next.join(" · "), related));
+    }
+
+    if (docRef && harnessDocs[docRef]) {
+      const docBtn = el("button", "control", "打开原文：" + docRef);
+      docBtn.type = "button";
+      docBtn.addEventListener("click", () => openDoc(docRef));
+      details.append(section("技能参考原文", docRef, docBtn));
+    }
+
+    panelBody.replaceChildren(
+      el("h3", "panel-label", "触发时机与条件"), triggers,
+      el("h3", "panel-label", "核心职责与边界"), el("p", "panel-what", what),
+      details
+    );
+    details.addEventListener("toggle", () => {
+      toggle.textContent = details.querySelector("details:not([open])") ? "全部展开" : "全部收起";
+      if (active) placePanel();
+    }, true);
+    toggle.textContent = details.querySelector("details:not([open])") ? "全部展开" : "全部收起";
+    panel.scrollTop = 0;
+  }
+
+  function placePanel() {
+    if (!active) return;
+    if (smallScreen.matches) {
+      panel.style.left = "10px";
+      panel.style.top = "auto";
+      panel.style.bottom = "10px";
+      return;
+    }
+    panel.style.bottom = "auto";
+    const bounds = nodeByName.get(active).button.getBoundingClientRect();
+    const gap = 9;
+    const width = panel.offsetWidth;
+    const height = panel.offsetHeight;
+    const right = bounds.right + gap;
+    const left = bounds.left - width - gap;
+    const fitRight = right + width < innerWidth - gap;
+    const fitLeft = left >= gap;
+    const x = fitRight ? right : fitLeft ? left : Math.max(gap, Math.min(bounds.left, innerWidth - width - gap));
+    const y = fitRight || fitLeft ? bounds.top - 10 : bounds.bottom + gap;
+    panel.style.left = x + "px";
+    panel.style.top = Math.max(gap, Math.min(y, innerHeight - height - gap)) + "px";
+  }
+
+  function openPanel(name, lock = false) {
+    clearTimeout(previewTimer);
+    clearTimeout(closeTimer);
+    if (active !== name) {
+      if (active) nodeByName.get(active).button.setAttribute("aria-expanded", "false");
+      active = name;
+      renderPanel(name);
+    }
+    pinned = lock;
+    panel.hidden = false;
+    nodeByName.get(name).button.setAttribute("aria-expanded", "true");
+    highlightWires(name);
+    placePanel();
+  }
+
+  function closePanel(returnFocus = false) {
+    clearTimeout(previewTimer);
+    clearTimeout(closeTimer);
+    if (!active) return;
+    const { button } = nodeByName.get(active);
+    button.setAttribute("aria-expanded", "false");
+    active = null;
+    pinned = false;
+    panel.hidden = true;
+    highlightWires(null);
+    if (returnFocus && !button.hidden) {
+      restoringFocus = true;
+      button.focus({ preventScroll: true });
+      restoringFocus = false;
+    }
+  }
+
+  function queueClose() {
+    if (pinned) return;
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(() => {
+      if (!active) return;
+      const { button } = nodeByName.get(active);
+      if (!pinned && !panel.matches(":hover") && !panel.contains(document.activeElement) &&
+          !button.matches(":hover") && !button.matches(":focus-visible")) closePanel();
+    }, 290);
+  }
+
+  function jumpTo(name) {
+    const entry = nodeByName.get(name);
+    if (!entry) return;
+    const { button } = entry;
+    if (button.hidden) {
+      search.value = "";
+      if (entry.isExtra) extras.setAttribute("aria-pressed", "true");
+      filterMap();
+    }
+    button.scrollIntoView({ block: "nearest", inline: "nearest" });
+    openPanel(name, true);
+    panelTitle.focus({ preventScroll: true });
+  }
+
+  async function writeClipboard(text) {
+    if (!navigator.clipboard?.writeText) return false;
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function openDoc(relPath) {
+    if (!harnessDocs[relPath]) return;
+    docModalTitle.textContent = relPath;
+    docModalBody.textContent = harnessDocs[relPath];
+    docModalCopy.textContent = "复制全文";
+    if (typeof docModal.showModal === "function") docModal.showModal();
+    else docModal.setAttribute("open", "");
+  }
+
+  // Fallback light-dismiss for Safari without closedby="any"
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    docModal.addEventListener("click", (event) => {
+      if (event.target !== docModal) return;
+      const rect = docModal.getBoundingClientRect();
+      const inside = rect.top <= event.clientY && event.clientY <= rect.top + rect.height &&
+                     rect.left <= event.clientX && event.clientX <= rect.left + rect.width;
+      if (!inside) docModal.close();
+    });
+  }
+  document.querySelector("#doc-modal-close").addEventListener("click", () => docModal.close());
+  docModalCopy.addEventListener("click", async () => {
+    const ok = await writeClipboard(docModalBody.textContent);
+    docModalCopy.textContent = ok ? "已复制" : "请手动复制";
+  });
+  document.querySelector("#sources").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-doc]");
+    if (btn) openDoc(btn.dataset.doc);
+  });
+  document.querySelector("#sec-cli-gates").addEventListener("click", async (e) => {
+    const btn = e.target.closest(".cli-copy");
+    if (!btn) return;
+    const cmd = btn.closest(".cli-card").querySelector(".cli-cmd").textContent;
+    const ok = await writeClipboard(cmd);
+    btn.textContent = ok ? "已复制" : "手动复制";
+  });
+
+  search.addEventListener("input", filterMap);
+  extras.addEventListener("click", () => {
+    const pressed = extras.getAttribute("aria-pressed") === "true";
+    extras.setAttribute("aria-pressed", String(!pressed));
+    filterMap();
+  });
+  panel.addEventListener("pointerenter", () => clearTimeout(closeTimer));
+  panel.addEventListener("pointerleave", queueClose);
+  panel.addEventListener("focusout", queueClose);
+  panel.addEventListener("pointerdown", () => { pinned = true; });
+  copyBtn.addEventListener("click", async () => {
+    const id = active;
+    if (!id) return;
+    pinned = true;
+    const example = byName.get(id)[8];
+    let ok = await writeClipboard(example);
+    if (!ok) {
+      copyText.value = example;
+      copyText.hidden = false;
+      copyText.focus({ preventScroll: true });
+      copyText.select();
+      ok = document.execCommand?.("copy") === true;
+    }
+    copyText.hidden = ok;
+    copyBtn.textContent = ok ? "已复制" : "请手动复制";
+    placePanel();
+  });
+  toggle.addEventListener("click", () => {
+    pinned = true;
+    const rows = [...panelBody.querySelectorAll("details")];
+    const open = rows.some((r) => !r.open);
+    rows.forEach((r) => { r.open = open; });
+    placePanel();
+  });
+  document.querySelector("#panel-close").addEventListener("click", () => closePanel(true));
+  document.addEventListener("pointerdown", (e) => {
+    if (active && !panel.contains(e.target) && !e.target.closest(".skill-node")) closePanel();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && active) {
+      e.preventDefault();
+      closePanel(panel.contains(document.activeElement) || document.activeElement.closest(".skill-node") !== null);
+    }
+  });
+  addEventListener("resize", placePanel);
+  addEventListener("scroll", (e) => {
+    if (!(e.target instanceof Node) || !panel.contains(e.target)) placePanel();
+  }, true);
+
+  buildMap();
+  filterMap();
+})();
+</script>
+</body>
+</html>

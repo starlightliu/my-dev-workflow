@@ -21,7 +21,7 @@
 </svg>
 <main id="workflow">
   <header class="masthead">
-    <div class="workflow-title"><h1>我的开发工作流</h1><nav class="version-switch" aria-label="选择工作流"><a href="./antigravity-skills.html" aria-current="page">antigravity-skills</a><a href="./agent-skiils.html">agent-skiils</a><a href="./mattpocock-skills.html">mattpocock-skills</a></nav></div>
+    <div class="workflow-title"><h1>我的开发工作流</h1><nav class="version-switch" aria-label="选择工作流"><a href="./antigravity-skills.html" aria-current="page">antigravity-skills</a><a href="./agent-skiils.html">agent-skiils</a><a href="./mattpocock-skills.html">mattpocock-skills</a><a href="./harness-project-scaffold.html">harness-project-scaffold</a></nav></div>
     <div class="controls" aria-label="命令筛选">
       <label>查找命令 <input id="query" type="search" placeholder="名称、场景或工单" autocomplete="off"></label>
       <button class="control" id="extras" type="button" aria-pressed="false" aria-controls="phases">展开按需命令</button>
@@ -37,9 +37,27 @@
     <figcaption><h2 id="common-flow-title">常用流程 · hot-event-archive 结论更正</h2><p>用仓库已有的虚构事件演练：维护者保存有来源的更正、核对私有预览，再显式发布。对照同一公开详情页，检查结论何时改变、旧记录是否保留。</p></figcaption>
     <ol class="flow-steps">
 <li class="flow-step"><h3><span>1</span>澄清需求</h3><div class="flow-skills"><button class="flow-skill" type="button" data-flow-skill="/grill-me">/grill-me</button></div><p><b>确认读者看到哪一版</b>维护者保存更正并打开私有预览时，读者仍应看到原结论。</p><div class="flow-example"><span class="flow-example-label">调用示例</span><p class="flow-prompt">/grill-me 逐问确认：编辑保存结论更正后，维护者和公开读者分别应看到哪一版？</p><button class="control flow-copy" type="button" aria-live="polite">复制调用示例</button></div></li>
-<li class="flow-step"><h3><span>2</span>设计方案</h3><div class="flow-skills"><button class="flow-skill" type="button" data-flow-skill="/plan">/plan</button></div><p><b>梳理保存与发布路径</b>从后台更正说明追到公开快照，确定来源与版本检查的位置。</p><div class="flow-example"><span class="flow-example-label">调用示例</span><p class="flow-prompt">/plan 沿后台更正说明、私有预览和显式发布追踪数据，标出更正来源校验与快照切换的位置。</p><button class="control flow-copy" type="button" aria-live="polite">复制调用示例</button></div></li>
-<li class="flow-step"><h3><span>3</span>实现切片</h3><div class="flow-skills"><button class="flow-skill" type="button" data-flow-skill="/goal">/goal</button></div><p><b>验证一个完整切片</b>在本地依次验保存、预览和显式发布，记录每一步的可见结果。</p><div class="flow-example"><span class="flow-example-label">调用示例</span><p class="flow-prompt">/goal 在本地复验更正草稿与公开快照的隔离，记录发布前后同一事件 URL 的结论和更新历史。</p><button class="control flow-copy" type="button" aria-live="polite">复制调用示例</button></div></li>
-<li class="flow-step"><h3><span>4</span>测试预览</h3><div class="flow-skills"><button class="flow-skill" type="button" data-flow-skill="/browser">/browser</button></div><p><b>比对发布前后</b>在本地预览对照同一事件 URL，核对更正原因、引用链接和既有更新记录。</p><div class="flow-example"><span class="flow-example-label">调用示例</span><p class="flow-prompt">/browser 在本地预览中保存虚构事件的更正，对照私有预览和公开页，再显式发布并复查来源与历史。</p><button class="control flow-copy" type="button" aria-live="polite">复制调用示例</button></div></li>
+<li class="flow-step"><h3><span>2</span>设计方案</h3><div class="flow-skills"><button class="flow-skill" type="button" data-flow-skill="/plan">/plan</button><button class="flow-skill" type="button" data-flow-skill="/boost">/boost</button></div><p><b>梳理保存与发布路径</b>从后台更正说明追到公开快照，确定来源与版本检查的位置。</p><div class="flow-example"><span class="flow-example-label">调用示例</span><p class="flow-prompt">/plan 沿后台更正说明、私有预览和显式发布追踪数据，标出更正来源校验与快照切换的位置。</p><button class="control flow-copy" type="button" aria-live="polite">复制调用示例</button></div>
+  <details class="flow-example">
+    <summary>旧预览为何失效？</summary>
+    <p class="flow-prompt">/boost 分析两个预览先后发布时旧版本如何被拒绝，用可复跑的版本冲突用例检验推断。</p>
+    <button class="control flow-copy" type="button" aria-live="polite">复制调用示例</button>
+  </details>
+</li>
+<li class="flow-step"><h3><span>3</span>实现切片</h3><div class="flow-skills"><button class="flow-skill" type="button" data-flow-skill="/goal">/goal</button><button class="flow-skill" type="button" data-flow-skill="/swarm">/swarm</button></div><p><b>验证一个完整切片</b>在本地依次验保存、预览和显式发布，记录每一步的可见结果。</p><div class="flow-example"><span class="flow-example-label">调用示例</span><p class="flow-prompt">/goal 在本地复验更正草稿与公开快照的隔离，记录发布前后同一事件 URL 的结论和更新历史。</p><button class="control flow-copy" type="button" aria-live="polite">复制调用示例</button></div>
+  <details class="flow-example">
+    <summary>来源校验与公开读取可分头调查</summary>
+    <p class="flow-prompt">/swarm 分别调查来源归属校验与公开快照读取路径，汇总能证明草稿未提前公开的证据。</p>
+    <button class="control flow-copy" type="button" aria-live="polite">复制调用示例</button>
+  </details>
+</li>
+<li class="flow-step"><h3><span>4</span>测试预览</h3><div class="flow-skills"><button class="flow-skill" type="button" data-flow-skill="/browser">/browser</button><button class="flow-skill" type="button" data-flow-skill="/run-workflow">/run-workflow</button></div><p><b>比对发布前后</b>在本地预览对照同一事件 URL，核对更正原因、引用链接和既有更新记录。</p><div class="flow-example"><span class="flow-example-label">调用示例</span><p class="flow-prompt">/browser 在本地预览中保存虚构事件的更正，对照私有预览和公开页，再显式发布并复查来源与历史。</p><button class="control flow-copy" type="button" aria-live="polite">复制调用示例</button></div>
+  <details class="flow-example">
+    <summary>多项检查需要按序执行</summary>
+    <p class="flow-prompt">/run-workflow 在 hot-event-archive 本地演练库记录旧结论，保存更正后并行检查私有预览与公开页。两项通过后再在本地发布，核对同一 URL 的新结论、来源和历史；任何检查失败就停下并报告。</p>
+    <button class="control flow-copy" type="button" aria-live="polite">复制调用示例</button>
+  </details>
+</li>
 <li class="flow-step"><h3><span>5</span>准备交付</h3><div class="flow-skills"><button class="flow-skill" type="button" data-flow-skill="/diff">/diff</button></div><p><b>准备审查材料</b>附上项目版本、复验命令和公开页前后对照，写明未覆盖项。</p><div class="flow-example"><span class="flow-example-label">调用示例</span><p class="flow-prompt">/diff</p><button class="control flow-copy" type="button" aria-live="polite">复制调用示例</button></div></li>
 <li class="flow-step"><h3><span>6</span>维护复盘</h3><div class="flow-skills"><button class="flow-skill" type="button" data-flow-skill="/learn">/learn</button></div><p><b>沉淀回归约定</b>把本次验收确认的公开版本边界整理为规则草案。</p><div class="flow-example"><span class="flow-example-label">调用示例</span><p class="flow-prompt">/learn 把“发布前公开页保留旧结论，发布后保留历史记录”整理为可审核的回归检查约定。</p><button class="control flow-copy" type="button" aria-live="polite">复制调用示例</button></div></li>
 </ol>
@@ -79,7 +97,8 @@ const skills = [
     "/plan 沿后台更正说明、私有预览和显式发布追踪数据，标出更正来源校验与快照切换的位置。",
     [
       "/goal",
-      "/swarm"
+      "/swarm",
+      "/boost"
     ]
   ],
   [
@@ -90,7 +109,8 @@ const skills = [
     "复跑更正用例｜对照公开版本｜核查更新历史",
     "/goal 在本地复验更正草稿与公开快照的隔离，记录发布前后同一事件 URL 的结论和更新历史。",
     [
-      "/browser"
+      "/browser",
+      "/run-workflow"
     ]
   ],
   [
@@ -113,6 +133,17 @@ const skills = [
     "/boost 分析两个预览先后发布时旧版本如何被拒绝，用可复跑的版本冲突用例检验推断。",
     [
       "/browser"
+    ]
+  ],
+  [
+    "/run-workflow",
+    "编排分阶段验证",
+    "在 App 或 CLI 中执行多项有前后依赖的检查",
+    "生成并运行编排脚本，按指定顺序启动各阶段的 Agent，汇总并行检查的结果。",
+    "记录公开基线｜在本地发布前后分组核验｜汇总差异",
+    "/run-workflow 在 hot-event-archive 本地演练库记录旧结论，保存更正后并行检查私有预览与公开页。两项通过后再在本地发布，核对同一 URL 的新结论、来源和历史；任何检查失败就停下并报告。",
+    [
+      "/diff"
     ]
   ],
   [
@@ -184,9 +215,15 @@ const phases = [
         [
           "/plan"
         ]
+      ],
+      [
+        "版本竞争难以判断时",
+        [
+          "/boost"
+        ]
       ]
     ],
-    "extraAt": 1
+    "extraAt": 2
   },
   {
     "title": "实现改动",
@@ -201,14 +238,13 @@ const phases = [
         ]
       ],
       [
-        "并行或深入调查",
+        "调查可独立拆分时",
         [
-          "/swarm",
-          "/boost"
+          "/swarm"
         ]
       ]
     ],
-    "extraAt": 1
+    "extraAt": 2
   },
   {
     "title": "验证审查",
@@ -221,9 +257,15 @@ const phases = [
         [
           "/browser"
         ]
+      ],
+      [
+        "检查有先后依赖时",
+        [
+          "/run-workflow"
+        ]
       ]
     ],
-    "extraAt": 1,
+    "extraAt": 2,
     "gate": [
       "项目验收",
       "运行适用的静态检查、测试和构建，复跑原触发路径。"
