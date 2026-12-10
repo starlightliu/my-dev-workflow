@@ -846,10 +846,9 @@ dialog.doc-modal::backdrop {
   .dense-split, .dense-split-eq, .dense-cols-3 { grid-template-columns: 1fr; }
 }
 
-/* Top-to-bottom compact interactive DAG flowchart (#workflow-map on harness-project-scaffold) */
+/* Left-to-right compact interactive DAG flowchart (#workflow-map on harness-project-scaffold) */
 .flow-board {
   width: 100%;
-  max-width: 940px;
   min-width: 0;
   padding: 2px 0 6px;
 }
@@ -872,9 +871,12 @@ dialog.doc-modal::backdrop {
 .flow-legend-line.is-gate { background: #42dca5; }
 .flow-legend-line.is-optional { background: repeating-linear-gradient(90deg, #647286 0 4px, transparent 4px 7px); }
 .flow-legend-line.is-rework { background: repeating-linear-gradient(90deg, #ffa25d 0 4px, transparent 4px 7px); }
+.flow-viewport { overflow-x: auto; }
 .flow-canvas {
   position: relative;
-  padding: 8px 16px 24px 46px;
+  box-sizing: border-box;
+  min-width: 86rem;
+  padding: 38px 24px 12px 6px;
 }
 .flow-wires {
   position: absolute;
@@ -889,9 +891,9 @@ dialog.doc-modal::backdrop {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   grid-auto-rows: auto;
-  gap: 28px 52px;
+  gap: 30px 44px;
   align-items: stretch;
 }
 .flow-slot { min-width: 0; display: flex; }
@@ -927,11 +929,6 @@ dialog.doc-modal::backdrop {
 .skill-node.is-compact .node-cmd-tag { color: #9de6c7; }
 .skill-node.is-compact .node-script-tag { color: #f6cd7a; }
 .skill-node.is-compact .node-gate-tag { color: #d6c5ff; }
-@media (max-width: 680px) {
-  .flow-canvas { padding: 8px 6px 12px 28px; }
-  .flow-dag { grid-template-columns: 1fr; gap: 16px; }
-  .flow-slot { grid-column: 1 !important; grid-row: auto !important; }
-}
 .flow-wire {
   fill: none;
   stroke: #6f829c;
